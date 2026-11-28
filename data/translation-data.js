@@ -34,7 +34,7 @@ window.TRANSLATION_DATA = {
             { term: 'thoughts, feelings, and behaviors', meaning: '思想、情感和行为' }
           ],
           analysis: '主干为 The influence ... refers to how ...。介词 to 后接 how 引导的宾语从句；从句主语 the clothes 后紧跟省略关系代词 that 的定语从句 we wear，翻译时前置为“我们所穿的衣服”。',
-          chunks: [["The influence / of wearables / on psychology","s"],["refers to","v"],["how / the clothes / we wear / affect / our thoughts, feelings, and behaviors","o"]]
+          annotations: [{"text":"The influence of wearables on psychology","type":"subject"},{"text":"of wearables","type":"attributive","head":"influence","note":"wearables 指穿戴衣物，非智能设备"},{"text":"on psychology","type":"attributive","head":"influence"},{"text":"refers to","type":"predicate"},{"text":"how the clothes we wear affect our thoughts, feelings, and behaviors","type":"object","form":"clause","head":"refers to"},{"text":"how","type":"connector"},{"text":"the clothes we wear","type":"subject"},{"text":"we wear","type":"attributive","form":"clause","head":"clothes","obstacle":"ellipsis","restore":"the clothes [that] we wear"},{"text":"wear","type":"predicate"},{"text":"affect","type":"predicate"},{"text":"our thoughts, feelings, and behaviors","type":"object"}]
         },
         {
           en: 'Clothing is not just about covering our bodies; it plays a significant role in shaping our self-perception and interactions with others.',
@@ -46,7 +46,7 @@ window.TRANSLATION_DATA = {
             { term: 'self-perception', meaning: '自我认知' }
           ],
           analysis: '分号连接递进两层含义（“不仅……而且……”）。in shaping ... 后并列两个宾语 self-perception 和 interactions with others，可译作“在塑造自我认知以及人际互动方面”。',
-          chunks: [["Clothing","s"],["is not just / about","v"],["covering / our bodies;","o"],["it","s"],["plays / a significant role","v"],["in shaping / our self-perception / and interactions with others","adv"]]
+          annotations: [{"text":"Clothing","type":"subject"},{"text":"is not just about","type":"predicate","obstacle":"negation"},{"text":"covering our bodies","type":"complement","form":"gerund"},{"text":"it","type":"subject","note":"指代前文 Clothing"},{"text":"plays","type":"predicate"},{"text":"a significant role","type":"object"},{"text":"in shaping our self-perception and interactions with others","type":"adverbial","form":"gerund","sense":"manner"},{"text":"with others","type":"attributive","head":"interactions"}]
         },
         {
           en: 'One aspect of this influence is self-expression.',
@@ -56,7 +56,7 @@ window.TRANSLATION_DATA = {
             { term: 'self-expression', meaning: '自我表达' }
           ],
           analysis: '段落主题短句，结构清晰；this influence 承接第一段，译为“这种影响”。',
-          chunks: [["One aspect / of this influence","s"],["is","v"],["self-expression","o"]]
+          annotations: [{"text":"One aspect of this influence","type":"subject"},{"text":"of this influence","type":"attributive","head":"aspect"},{"text":"is","type":"predicate"},{"text":"self-expression","type":"complement"}]
         },
         {
           en: 'The clothes we choose can reflect our personality, mood, and identity.',
@@ -67,7 +67,7 @@ window.TRANSLATION_DATA = {
             { term: 'identity', meaning: '身份' }
           ],
           analysis: 'The clothes 后省略关系词 that 引导定语从句 we choose，短定语前置译为“我们选择的衣物”。',
-          chunks: [["The clothes","s"],["we / choose","attr"],["can / reflect","v"],["our personality, mood, / and identity","o"]]
+          annotations: [{"text":"The clothes we choose","type":"subject"},{"text":"we choose","type":"attributive","form":"clause","head":"clothes","obstacle":"ellipsis","restore":"The clothes [that] we choose"},{"text":"choose","type":"predicate"},{"text":"can reflect","type":"predicate"},{"text":"our personality, mood, and identity","type":"object"}]
         },
         {
           en: 'Whether we opt for bold, colorful outfits or prefer more understated styles, our dress choices convey messages about who we are and how we want to be perceived.',
@@ -80,7 +80,7 @@ window.TRANSLATION_DATA = {
             { term: 'be perceived', meaning: '被看待 / 被感知' }
           ],
           analysis: 'Whether ... or ... 引导让步状语从句（“无论……还是……”）；主句介词 about 后并列两个名词性从句 who we are 和 how we want to be perceived，注意被动不定式 to be perceived 译为“希望被他人如何看待”。',
-          chunks: [["Whether / we opt for / bold, colorful outfits / or prefer / more understated styles,","adv"],["our dress choices","s"],["convey","v"],["messages","o"],["about / who we are / and how we want / to be perceived","attr"]]
+          annotations: [{"text":"Whether we opt for bold, colorful outfits or prefer more understated styles","type":"adverbial","form":"clause","sense":"concession"},{"text":"Whether","type":"connector"},{"text":"opt for","type":"predicate"},{"text":"bold, colorful outfits","type":"object"},{"text":"or","type":"connector"},{"text":"prefer","type":"predicate"},{"text":"more understated styles","type":"object","note":"understated 意为“低调简约的”"},{"text":"our dress choices","type":"subject"},{"text":"convey","type":"predicate"},{"text":"messages about who we are and how we want to be perceived","type":"object"},{"text":"who we are","type":"attributive","form":"clause","head":"messages"},{"text":"who","type":"connector"},{"text":"are","type":"predicate"},{"text":"and","type":"connector"},{"text":"how we want to be perceived","type":"attributive","form":"clause","head":"messages"},{"text":"how","type":"connector"},{"text":"want","type":"predicate"},{"text":"to be perceived","type":"object","form":"infinitive","obstacle":"passive","note":"转主动：希望被他人如何看待"}]
         },
         {
           en: 'Additionally, clothing can impact our confidence levels.',
@@ -90,7 +90,7 @@ window.TRANSLATION_DATA = {
             { term: 'confidence levels', meaning: '自信程度 / 自信心水平' }
           ],
           analysis: '段首过渡句，Additionally 译为“此外”。',
-          chunks: [["Additionally,","c"],["clothing","s"],["can / impact","v"],["our confidence levels","o"]]
+          annotations: [{"text":"Additionally","type":"adverbial"},{"text":"clothing","type":"subject"},{"text":"can impact","type":"predicate"},{"text":"our confidence levels","type":"object"}]
         },
         {
           en: 'When we wear clothes that make us feel comfortable and confident, it can positively affect our self-esteem and overall mood.',
@@ -101,7 +101,7 @@ window.TRANSLATION_DATA = {
             { term: 'overall mood', meaning: '整体情绪' }
           ],
           analysis: 'When 引导时间/条件状语从句，内嵌 that 引导的定语从句修饰 clothes；主句主语 it 指代前文“穿舒适自信的衣服”这件事，译为“这”比直译“它”更自然；副词 positively 可转译为“产生积极影响”。',
-          chunks: [["When / we wear / clothes","adv"],["that / make us feel / comfortable and confident,","attr"],["it","s"],["can / positively / affect","v"],["our self-esteem / and overall mood","o"]]
+          annotations: [{"text":"When we wear clothes that make us feel comfortable and confident","type":"adverbial","form":"clause","sense":"time"},{"text":"When","type":"connector"},{"text":"wear","type":"predicate"},{"text":"clothes that make us feel comfortable and confident","type":"object"},{"text":"that make us feel comfortable and confident","type":"attributive","form":"clause","head":"clothes"},{"text":"that","type":"connector"},{"text":"make","type":"predicate"},{"text":"feel comfortable and confident","type":"complement"},{"text":"it","type":"subject","note":"指代“穿舒适自信的衣服”这件事"},{"text":"can positively affect","type":"predicate"},{"text":"our self-esteem and overall mood","type":"object"}]
         },
         {
           en: 'Moreover, cultural and societal influences play a significant role in shaping our dress choices.',
@@ -112,7 +112,7 @@ window.TRANSLATION_DATA = {
             { term: 'dress choices', meaning: '着装选择' }
           ],
           analysis: '与第一段句式呼应，注意 Moreover 承接前文（“再者 / 此外”），保持与前段 Additionally 的衔接层次。',
-          chunks: [["Moreover,","c"],["cultural and societal / influences","s"],["play / a significant role","v"],["in shaping / our dress choices","adv"]]
+          annotations: [{"text":"Moreover","type":"adverbial"},{"text":"cultural and societal influences","type":"subject"},{"text":"play","type":"predicate"},{"text":"a significant role","type":"object"},{"text":"in shaping our dress choices","type":"adverbial","form":"gerund","sense":"manner"}]
         },
         {
           en: 'Different cultures have their norms and expectations regarding dress, which can influence the types of clothing people wear and the meanings attributed to them.',
@@ -124,7 +124,7 @@ window.TRANSLATION_DATA = {
             { term: 'attributed to', meaning: '赋予……的 / 归因于……的', tip: '此处为过去分词作后置定语修饰 meanings，译作“赋予衣物的含义”' }
           ],
           analysis: '全篇最易失分的收尾长句：which 引导非限制性定语从句指代前面整件事（或 norms and expectations），顺译为“这会影响……”；宾语部分并列两项：the types of clothing [that] people wear（省略关系词的定从）与 the meanings attributed to them（过去分词后置定语），them 指代前文的 clothing。',
-          chunks: [["Different cultures","s"],["have","v"],["their norms and expectations / regarding dress,","o"],["which / can influence / the types of clothing / people wear / and the meanings / attributed to them","attr"]]
+          annotations: [{"text":"Different cultures","type":"subject"},{"text":"have","type":"predicate"},{"text":"their norms and expectations regarding dress","type":"object"},{"text":"regarding dress","type":"attributive","head":"expectations"},{"text":"which can influence the types of clothing people wear and the meanings attributed to them","type":"attributive","form":"clause","head":"norms","obstacle":"parenthesis","note":"非限定定从，顺译拆句“这会影响……”"},{"text":"which","type":"connector"},{"text":"can influence","type":"predicate"},{"text":"the types of clothing people wear","type":"object"},{"text":"people wear","type":"attributive","form":"clause","head":"clothing","obstacle":"ellipsis","restore":"clothing [that] people wear"},{"text":"wear","type":"predicate"},{"text":"and","type":"connector"},{"text":"the meanings attributed to them","type":"object"},{"text":"attributed to them","type":"attributive","form":"past-participle","head":"meanings","note":"them 指代 clothing；译“赋予衣物的含义”"}]
         }
       ]
     },
@@ -159,7 +159,7 @@ window.TRANSLATION_DATA = {
             { term: 'pause', meaning: '停顿 / 暂停' }
           ],
           analysis: '破折号起解释说明作用，直接顺译展开；slows 此处作不及物动词，意为“慢下来 / 放缓”。',
-          chunks: [["You","s"],["know","v"],["the moment—","o"],["the conversation / slows,","adv"],["then","c"],["there’s / a pause","o"]]
+          annotations: [{"text":"You","type":"subject"},{"text":"know","type":"predicate"},{"text":"the moment","type":"object"},{"text":"the conversation","type":"subject"},{"text":"slows","type":"predicate"},{"text":"then","type":"connector"},{"text":"there’s","type":"predicate"},{"text":"a pause","type":"subject"}]
         },
         {
           en: 'It’s awkward, and so awkward that some people will panic and say anything.',
@@ -171,7 +171,7 @@ window.TRANSLATION_DATA = {
             { term: 'say anything', meaning: '什么都说 / 随便找话说' }
           ],
           analysis: 'and so awkward that ... 构成递进式结果状语从句，可译为“甚至尴尬到……”。say anything 结合语境意指“为了打破沉默而胡乱找话说”。',
-          chunks: [["It’s / awkward,","s"],["and / so awkward","c"],["that / some people / will panic / and say anything","adv"]]
+          annotations: [{"text":"It’s","type":"subject"},{"text":"awkward","type":"complement","occurrence":1},{"text":"and","type":"connector","occurrence":1},{"text":"so awkward","type":"complement"},{"text":"that some people will panic and say anything","type":"adverbial","form":"clause","sense":"result"},{"text":"that","type":"connector"},{"text":"some people","type":"subject"},{"text":"will panic","type":"predicate"},{"text":"and","type":"connector","occurrence":2},{"text":"say","type":"predicate"},{"text":"anything","type":"object"}]
         },
         {
           en: 'Do we all find such silences so stressful?',
@@ -182,7 +182,7 @@ window.TRANSLATION_DATA = {
             { term: 'stressful', meaning: '令人有压力的 / 紧张的' }
           ],
           analysis: 'find + 宾语 + 宾补（stressful）结构，一般疑问句起承上启下引出下文研究的作用。',
-          chunks: [["Do / we all","s"],["find","v"],["such silences / so stressful?","o"]]
+          annotations: [{"text":"Do","type":"predicate","obstacle":"inversion","restore":"we all find such silences so stressful"},{"text":"we all","type":"subject"},{"text":"find","type":"predicate","obstacle":"split"},{"text":"such silences","type":"object"},{"text":"so stressful","type":"complement"}]
         },
         {
           en: 'Researchers analysed the frequency and impact of gaps greater than 2 seconds during conversations, including an overview of previous studies which indicate that the fear of awkward silences can be so extreme that people avoid talking to strangers, even though doing so is likely to be an enjoyable experience.',
@@ -195,7 +195,7 @@ window.TRANSLATION_DATA = {
             { term: 'doing so', meaning: '这样做（指与陌生人交谈）', tip: '指代前文 talking to strangers' }
           ],
           analysis: '2025 年核心超长句（49 词，5 层嵌套）！切分技巧：1）主干 Researchers analysed ...（其中 greater than 2 seconds 为形容词短语后置定语修饰 gaps）；2）including ... 伴随补充；3）从 which indicate 起断句独立成句（“这些研究表明……”）；4）that 引导宾语从句中嵌套 so ... that ... 结果状语从句；5）even though 引导让步状语从句收尾。',
-          chunks: [["Researchers","s"],["analysed","v"],["the frequency and impact / of gaps","o"],["greater than 2 seconds / during conversations,","attr"],["including / an overview of previous studies","adv"],["which indicate / that the fear of awkward silences / can be so extreme","attr"],["that / people avoid / talking to strangers,","adv"],["even though / doing so / is likely to be / an enjoyable experience","adv"]]
+          annotations: [{"text":"Researchers","type":"subject"},{"text":"analysed","type":"predicate"},{"text":"the frequency and impact of gaps greater than 2 seconds","type":"object"},{"text":"greater than 2 seconds","type":"attributive","head":"gaps","obstacle":"comparison","note":"gaps 指对话中的停顿"},{"text":"during conversations","type":"adverbial","sense":"time"},{"text":"including an overview of previous studies which indicate that the fear of awkward silences can be so extreme that people avoid talking to strangers, even though doing so is likely to be an enjoyable experience","type":"adverbial","form":"present-participle"},{"text":"which indicate that the fear of awkward silences can be so extreme that people avoid talking to strangers, even though doing so is likely to be an enjoyable experience","type":"attributive","form":"clause","head":"studies"},{"text":"which","type":"connector"},{"text":"indicate","type":"predicate"},{"text":"that the fear of awkward silences can be so extreme that people avoid talking to strangers, even though doing so is likely to be an enjoyable experience","type":"object","form":"clause","head":"indicate"},{"text":"that","type":"connector","occurrence":1},{"text":"the fear of awkward silences","type":"subject"},{"text":"can be","type":"predicate"},{"text":"so extreme","type":"complement"},{"text":"that people avoid talking to strangers","type":"adverbial","form":"clause","sense":"result"},{"text":"that","type":"connector","occurrence":2},{"text":"people","type":"subject"},{"text":"avoid","type":"predicate"},{"text":"talking to strangers","type":"object","form":"gerund"},{"text":"even though doing so is likely to be an enjoyable experience","type":"adverbial","form":"clause","sense":"concession"},{"text":"even though","type":"connector"},{"text":"doing so","type":"subject","form":"gerund","note":"指代 talking to strangers"},{"text":"is likely to be","type":"predicate"},{"text":"an enjoyable experience","type":"complement"}]
         },
         {
           en: 'During conversations with short gaps, people feel more connected to their conversation partners.',
@@ -206,7 +206,7 @@ window.TRANSLATION_DATA = {
             { term: 'conversation partners', meaning: '交谈对象 / 聊天伙伴' }
           ],
           analysis: 'with short gaps 作后置定语修饰 conversations，前置译为“停顿较短的对话中”。',
-          chunks: [["During conversations / with short gaps,","adv"],["people","s"],["feel / more connected","v"],["to / their conversation partners","o"]]
+          annotations: [{"text":"During conversations with short gaps","type":"adverbial","sense":"time"},{"text":"with short gaps","type":"attributive","head":"conversations"},{"text":"people","type":"subject"},{"text":"feel","type":"predicate"},{"text":"more connected","type":"complement","obstacle":"comparison"},{"text":"to their conversation partners","type":"adverbial"}]
         },
         {
           en: 'But such feelings of connection markedly dip when entering a long gap.',
@@ -217,7 +217,7 @@ window.TRANSLATION_DATA = {
             { term: 'dip', meaning: '下降 / 骤降', tip: '熟词僻义！本义“蘸/浸”，此处作动词意为“下降”' }
           ],
           analysis: 'when entering a long gap 是时间状语从句的省略结构（省略主语和 be 动词），翻译时前置为“当进入长时间停顿时”；重点抓准熟词僻义 dip（下降）。',
-          chunks: [["But","c"],["such feelings / of connection","s"],["markedly / dip","v"],["when / entering / a long gap","adv"]]
+          annotations: [{"text":"But","type":"connector"},{"text":"such feelings of connection","type":"subject"},{"text":"markedly","type":"adverbial"},{"text":"dip","type":"predicate","note":"熟词僻义：下降/骤降"},{"text":"when entering a long gap","type":"adverbial","form":"present-participle","sense":"time","obstacle":"ellipsis","restore":"when [people are] entering a long gap"},{"text":"when","type":"connector"}]
         },
         {
           en: 'Long gaps between strangers are likely to be followed by a change in topic.',
@@ -229,7 +229,7 @@ window.TRANSLATION_DATA = {
             { term: 'a change in topic', meaning: '话题转换 / 换个话题' }
           ],
           analysis: '被动结构 be followed by 切忌生硬译成“被一个话题改变所跟随”，转换为汉语主动/顺承句“之后往往会转换话题”，名词 change 动词化更自然。',
-          chunks: [["Long gaps","s"],["between / strangers","attr"],["are likely / to be followed by","v"],["a change / in topic","o"]]
+          annotations: [{"text":"Long gaps between strangers","type":"subject"},{"text":"between strangers","type":"attributive","head":"gaps"},{"text":"are likely to be followed by","type":"predicate","obstacle":"passive","note":"转主动：之后往往会随之出现"},{"text":"a change in topic","type":"object"}]
         },
         {
           en: 'But the opposite seems to be true for conversations between friends.',
@@ -239,7 +239,7 @@ window.TRANSLATION_DATA = {
             { term: 'the opposite', meaning: '相反的情况' }
           ],
           analysis: '过渡转折句，可将 for conversations between friends 提前作话题状语，突出与上段“陌生人”的对比。',
-          chunks: [["But","c"],["the opposite","s"],["seems / to be true","v"],["for conversations / between friends","adv"]]
+          annotations: [{"text":"But","type":"connector"},{"text":"the opposite","type":"subject"},{"text":"seems to be","type":"predicate"},{"text":"true","type":"complement"},{"text":"for conversations between friends","type":"adverbial"},{"text":"between friends","type":"attributive","head":"conversations"}]
         },
         {
           en: 'Long gaps there saw increased connection.',
@@ -250,7 +250,7 @@ window.TRANSLATION_DATA = {
             { term: 'saw', meaning: '见证了 / 出现了 / 带来', tip: '经典无灵主语动词 see，切勿直译“看见”！' }
           ],
           analysis: '短小精悍的高分采分句！两大考点：1）there 指代前文“朋友间的对话”；2）无灵主语 + saw（Long gaps saw ...）转为汉语主动或存现句：“在那样的对话中，长停顿反而带来了更强的联结感”。',
-          chunks: [["Long gaps / there","s"],["saw","v"],["increased / connection","o"]]
+          annotations: [{"text":"Long gaps there","type":"subject","note":"there 指代“朋友间的对话”；无灵主语"},{"text":"saw","type":"predicate","obstacle":"idiom","note":"无灵主语动词：见证了/反而带来"},{"text":"increased connection","type":"object"}]
         },
         {
           en: 'Between friends, longer gaps seem to provide natural moments for reflection and expression.',
@@ -261,7 +261,7 @@ window.TRANSLATION_DATA = {
             { term: 'reflection', meaning: '思考 / 反思' }
           ],
           analysis: '句式平稳，将 for reflection and expression 提前修饰 moments（“为思考和表达提供了自然的时刻/契机”），符合中文“状语前置”习惯。',
-          chunks: [["Between / friends,","adv"],["longer gaps","s"],["seem / to provide","v"],["natural moments","o"],["for / reflection and expression","attr"]]
+          annotations: [{"text":"Between friends","type":"adverbial"},{"text":"longer gaps","type":"subject"},{"text":"seem to provide","type":"predicate"},{"text":"natural moments","type":"object"},{"text":"for reflection and expression","type":"attributive","head":"moments"}]
         }
       ]
     },
@@ -294,7 +294,7 @@ window.TRANSLATION_DATA = {
             { term: 'a feast for the senses', meaning: '一场感官盛宴' }
           ],
           analysis: '开篇经典 with 复合结构三重并列（1. smell ... floating；2. stalls bursting with ...；3. the buzz of ...），切忌死译成“随着……”，直接化为三个流畅的汉语场景小分句铺垫，最后落到主干“农贸市集就是一场感官盛宴”。',
-          chunks: [["With / the smell of coffee and fresh bread / floating in the air,","adv"],["stalls / bursting with / colourful vegetables and tempting cheeses,","adv"],["and / the buzz of friendly chats,","adv"],["farmers’ markets","s"],["are","v"],["a feast / for the senses","o"]]
+          annotations: [{"text":"With the smell of coffee and fresh bread floating in the air, stalls bursting with colourful vegetables and tempting cheeses, and the buzz of friendly chats","type":"adverbial","sense":"manner","obstacle":"fronting","note":"with 复合结构三重并列铺垫场景"},{"text":"With","type":"connector"},{"text":"floating in the air","type":"attributive","form":"present-participle","head":"smell"},{"text":"bursting with colourful vegetables and tempting cheeses","type":"attributive","form":"present-participle","head":"stalls"},{"text":"farmers’ markets","type":"subject"},{"text":"are","type":"predicate"},{"text":"a feast for the senses","type":"complement","obstacle":"idiom","note":"一场感官盛宴"}]
         },
         {
           en: 'They also provide an opportunity to talk to the people responsible for growing or raising your food, support your local economy and pick up fresh seasonal produce—all at the same time.',
@@ -306,7 +306,7 @@ window.TRANSLATION_DATA = {
             { term: 'seasonal produce', meaning: '时令农产品', tip: '极高频熟词僻义！produce 作不可数名词意为“农产品”，非动词“生产”' }
           ],
           analysis: '核心陷阱在结构识别：opportunity 后由 to 引导三个平行并列的不定式短语（to talk ..., [to] support ..., and [to] pick up ...）；responsible for ... 为形容词短语后置定语修饰 people；破折号后 all at the same time 单独强调。',
-          chunks: [["They","s"],["also / provide","v"],["an opportunity","o"],["to talk to / the people / responsible for growing or raising your food,","attr"],["support / your local economy / and pick up / fresh seasonal produce","attr"],["—all / at the same time","adv"]]
+          annotations: [{"text":"They","type":"subject"},{"text":"also provide","type":"predicate"},{"text":"an opportunity","type":"object"},{"text":"to talk to the people responsible for growing or raising your food","type":"attributive","form":"infinitive","head":"opportunity"},{"text":"responsible for growing or raising your food","type":"attributive","head":"people"},{"text":"support your local economy","type":"attributive","form":"infinitive","head":"opportunity","obstacle":"ellipsis","restore":"[to] support your local economy"},{"text":"and","type":"connector"},{"text":"pick up fresh seasonal produce","type":"attributive","form":"infinitive","head":"opportunity","obstacle":"ellipsis","restore":"[to] pick up fresh seasonal produce","note":"produce 名词：农产品"},{"text":"all at the same time","type":"adverbial","obstacle":"parenthesis"}]
         },
         {
           en: 'Farmers’ markets are usually weekly or monthly events, most often with outdoor stalls, which allow farmers or producers to sell their food directly to customers.',
@@ -317,7 +317,7 @@ window.TRANSLATION_DATA = {
             { term: 'outdoor stalls', meaning: '露天摊位 / 户外摊位' }
           ],
           analysis: '形容词 weekly / monthly 在中文里转为副词“每周或每月举办一次”更地道；with outdoor stalls 增译动词“设有露天摊位”；which 非限制性定语从句顺译拆成小句。',
-          chunks: [["Farmers’ markets","s"],["are usually","v"],["weekly or monthly / events,","o"],["most often / with outdoor stalls,","adv"],["which / allow farmers or producers / to sell their food / directly to customers","attr"]]
+          annotations: [{"text":"Farmers’ markets","type":"subject"},{"text":"are usually","type":"predicate"},{"text":"weekly or monthly events","type":"complement"},{"text":"most often with outdoor stalls","type":"adverbial","obstacle":"parenthesis"},{"text":"which allow farmers or producers to sell their food directly to customers","type":"attributive","form":"clause","head":"events"},{"text":"which","type":"connector"},{"text":"allow","type":"predicate"},{"text":"farmers or producers","type":"object"},{"text":"to sell their food directly to customers","type":"complement","form":"infinitive"}]
         },
         {
           en: 'The size or regularity of markets can vary from season to season, depending on the area’s agricultural calendar, and you’re likely to find different produce on sale at different times of the year.',
@@ -330,7 +330,7 @@ window.TRANSLATION_DATA = {
             { term: 'on sale', meaning: '在售 / 出售（此处非“打折促销”）', tip: '注意语境辨析 on sale' }
           ],
           analysis: 'and 连接前后两个并列分句，中间插入现在分词短语 depending on ... 作状语，翻译时补主语“这取决于……”自然衔接。',
-          chunks: [["The size or regularity / of markets","s"],["can / vary","v"],["from season to season,","adv"],["depending on / the area’s agricultural calendar,","adv"],["and","c"],["you’re likely / to find / different produce / on sale","v"],["at different times / of the year","adv"]]
+          annotations: [{"text":"The size or regularity of markets","type":"subject"},{"text":"can vary","type":"predicate"},{"text":"from season to season","type":"adverbial"},{"text":"depending on the area’s agricultural calendar","type":"adverbial","form":"present-participle","sense":"condition","obstacle":"parenthesis"},{"text":"and","type":"connector"},{"text":"you’re likely to find","type":"predicate"},{"text":"different produce","type":"object","note":"produce 不可数名词：农产品"},{"text":"on sale","type":"complement","obstacle":"idiom","note":"在售/出售，非打折促销"},{"text":"at different times of the year","type":"adverbial","sense":"time"}]
         },
         {
           en: 'By cutting out the middlemen, the farmers secure more profit for their produce.',
@@ -342,7 +342,7 @@ window.TRANSLATION_DATA = {
             { term: 'secure', meaning: '获得 / 确保得到', tip: '熟词僻义！作动词不是“保护安全”，而是“获得、确保”' }
           ],
           analysis: 'By doing 表示方式手段（“通过省去中间商”）；重点得分点在于熟词僻义 secure（获得）与 produce（农产品）。',
-          chunks: [["By / cutting out / the middlemen,","adv"],["the farmers","s"],["secure","v"],["more profit","o"],["for / their produce","adv"]]
+          annotations: [{"text":"By cutting out the middlemen","type":"adverbial","form":"gerund","sense":"manner"},{"text":"the farmers","type":"subject"},{"text":"secure","type":"predicate","note":"熟词僻义：获得/赢得"},{"text":"more profit","type":"object"},{"text":"for their produce","type":"adverbial"}]
         },
         {
           en: 'Shoppers also benefit from seeing exactly where—and to who—their money is going.',
@@ -353,7 +353,7 @@ window.TRANSLATION_DATA = {
             { term: 'where—and to who—their money is going', meaning: '钱花到了哪里、付给了谁' }
           ],
           analysis: 'from 后接动名词 seeing，其宾语从句中间用破折号插入并列疑问词 and to who，翻译时拆顺为“清楚地看到自己的钱花到了哪里、付给了谁”，避免语序缠绕。',
-          chunks: [["Shoppers","s"],["also / benefit from","v"],["seeing / exactly","o"],["where—and to who— / their money / is going","o"]]
+          annotations: [{"text":"Shoppers","type":"subject"},{"text":"also benefit from","type":"predicate"},{"text":"seeing exactly where—and to who—their money is going","type":"object","form":"gerund"},{"text":"where—and to who—their money is going","type":"object","form":"clause","head":"seeing"},{"text":"where","type":"connector"},{"text":"and to who","type":"connector","obstacle":"parenthesis","note":"破折号插入并列疑问词"},{"text":"their money","type":"subject"},{"text":"is going","type":"predicate"}]
         }
       ]
     },
@@ -386,7 +386,7 @@ window.TRANSLATION_DATA = {
             { term: 'became famous for', meaning: '因……而闻名' }
           ],
           analysis: '结构简单，about nature 作后置定语前置译为“关于自然的 / 自然题材的”。',
-          chunks: [["In / the late 18th century,","adv"],["William Wordsworth","s"],["became / famous","v"],["for / his poems","adv"],["about / nature","attr"]]
+          annotations: [{"text":"In the late 18th century","type":"adverbial","sense":"time"},{"text":"William Wordsworth","type":"subject"},{"text":"became","type":"predicate"},{"text":"famous","type":"complement"},{"text":"for his poems about nature","type":"adverbial","sense":"cause"},{"text":"about nature","type":"attributive","head":"poems"}]
         },
         {
           en: 'And he was one of the founders of a movement called Romanticism, which celebrated the wonders of the natural world.',
@@ -398,7 +398,7 @@ window.TRANSLATION_DATA = {
             { term: 'wonders', meaning: '奇观 / 奇妙之处' }
           ],
           analysis: 'called Romanticism 为过去分词短语作后置定语；which 引导非限制性定语从句修饰 movement，拆成独立分句“这场运动歌颂了……”更流畅。',
-          chunks: [["And","c"],["he","s"],["was","v"],["one of the founders / of a movement","o"],["called / Romanticism,","attr"],["which / celebrated / the wonders / of the natural world","attr"]]
+          annotations: [{"text":"And","type":"connector"},{"text":"he","type":"subject"},{"text":"was","type":"predicate"},{"text":"one of the founders of a movement called Romanticism","type":"complement"},{"text":"called Romanticism","type":"attributive","form":"past-participle","head":"movement"},{"text":"which celebrated the wonders of the natural world","type":"attributive","form":"clause","head":"movement","obstacle":"parenthesis"},{"text":"which","type":"connector"},{"text":"celebrated","type":"predicate","note":"熟词僻义：歌颂/赞美"},{"text":"the wonders of the natural world","type":"object"}]
         },
         {
           en: 'Poetry is powerful.',
@@ -408,7 +408,7 @@ window.TRANSLATION_DATA = {
             { term: 'powerful', meaning: '充满力量的 / 富有感染力的' }
           ],
           analysis: '短小有力的段首中心句，可灵活译作“诗歌蕴含着强大的力量”或“诗歌极具感染力”。',
-          chunks: [["Poetry","s"],["is","v"],["powerful","o"]]
+          annotations: [{"text":"Poetry","type":"subject"},{"text":"is","type":"predicate"},{"text":"powerful","type":"complement"}]
         },
         {
           en: 'Its energy and rhythm can capture a reader, transport them to another world and make them see things differently.',
@@ -419,7 +419,7 @@ window.TRANSLATION_DATA = {
             { term: 'transport', meaning: '带入 / 使如临其境', tip: '熟词僻义！非“交通运输”' }
           ],
           analysis: 'can 后带三个动词原形并列（capture ..., transport ..., and make ...），顺序流畅；注意单数 a reader 后用 them 代指是英语现代性别中立用法，中文译“读者……他们”即可。',
-          chunks: [["Its energy / and rhythm","s"],["can / capture / a reader,","v"],["transport / them / to another world","v"],["and / make them / see things differently","v"]]
+          annotations: [{"text":"Its energy and rhythm","type":"subject"},{"text":"can capture","type":"predicate","note":"熟词僻义：吸引/俘获人心"},{"text":"a reader","type":"object"},{"text":"transport","type":"predicate","note":"熟词僻义：带入/使如临其境"},{"text":"to another world","type":"adverbial","sense":"place"},{"text":"and","type":"connector","occurrence":2},{"text":"make","type":"predicate"},{"text":"see things differently","type":"complement"}]
         },
         {
           en: 'Through carefully selected words and phrases, poems can be dramatic, funny, beautiful, moving and inspiring.',
@@ -430,7 +430,7 @@ window.TRANSLATION_DATA = {
             { term: 'dramatic / moving / inspiring', meaning: '富有戏剧性的 / 感人的 / 鼓舞人心的' }
           ],
           analysis: '五个并列表语形容词，翻译时可用汉语四字格或两字词错落搭配，避免一连串“……的、……的”堆砌。',
-          chunks: [["Through / carefully selected / words and phrases,","adv"],["poems","s"],["can / be","v"],["dramatic, funny, beautiful, / moving and inspiring","o"]]
+          annotations: [{"text":"Through carefully selected words and phrases","type":"adverbial","sense":"manner"},{"text":"poems","type":"subject"},{"text":"can be","type":"predicate"},{"text":"dramatic, funny, beautiful, moving and inspiring","type":"complement"}]
         },
         {
           en: 'No one knows for sure when poetry began but it has been around for thousands of years, even before people could write.',
@@ -441,7 +441,7 @@ window.TRANSLATION_DATA = {
             { term: 'be around', meaning: '存在 / 流传' }
           ],
           analysis: 'when 引导宾语从句；but 连接转折分句；even before ... 时间状语从句递进补充。',
-          chunks: [["No one","s"],["knows / for sure","v"],["when / poetry began","o"],["but","c"],["it / has been around","v"],["for thousands of years, / even before people could write","adv"]]
+          annotations: [{"text":"No one","type":"subject","obstacle":"negation"},{"text":"knows","type":"predicate"},{"text":"for sure","type":"adverbial","obstacle":"idiom"},{"text":"when poetry began","type":"object","form":"clause","head":"knows"},{"text":"when","type":"connector"},{"text":"poetry","type":"subject"},{"text":"began","type":"predicate"},{"text":"but","type":"connector"},{"text":"has been around","type":"predicate","obstacle":"idiom","note":"存在/流传"},{"text":"for thousands of years","type":"adverbial","sense":"time"},{"text":"even before people could write","type":"adverbial","form":"clause","sense":"time"},{"text":"even before","type":"connector"},{"text":"people","type":"subject"},{"text":"could write","type":"predicate"}]
         },
         {
           en: 'It was a way to tell stories and pass down history.',
@@ -451,7 +451,7 @@ window.TRANSLATION_DATA = {
             { term: 'pass down', meaning: '传承 / 代代相传' }
           ],
           analysis: '不定式并列作后置定语修饰 way（to tell stories and [to] pass down history），前置译为“讲述故事和传承历史的方式”。',
-          chunks: [["It","s"],["was","v"],["a way","o"],["to tell stories / and pass down history","attr"]]
+          annotations: [{"text":"It","type":"subject"},{"text":"was","type":"predicate"},{"text":"a way","type":"complement"},{"text":"to tell stories and pass down history","type":"attributive","form":"infinitive","head":"way"}]
         },
         {
           en: 'It is closely related to song and even when written it is usually created to be performed out loud.',
@@ -462,7 +462,7 @@ window.TRANSLATION_DATA = {
             { term: 'perform out loud', meaning: '大声朗诵 / 高声吟诵' }
           ],
           analysis: '高能考点句：even when [it is] written 是状语从句省略；is created to be performed out loud 连续两处被动语态，转换为汉语主动/判断句“即使以文字写就，通常也是为了高声朗诵而创作的”，彻底消除“被……被……”的翻译腔！',
-          chunks: [["It","s"],["is closely related / to song","v"],["and","c"],["even when / written","adv"],["it / is usually created","v"],["to be performed / out loud","adv"]]
+          annotations: [{"text":"It","type":"subject"},{"text":"is closely related to","type":"predicate"},{"text":"song","type":"object"},{"text":"and","type":"connector"},{"text":"even when written","type":"adverbial","form":"past-participle","sense":"concession","obstacle":"ellipsis","restore":"even when [it is] written"},{"text":"even when","type":"connector"},{"text":"is usually created","type":"predicate","obstacle":"passive","note":"双重被动宜转无主句/主动句"},{"text":"to be performed out loud","type":"adverbial","form":"infinitive","sense":"purpose","obstacle":"passive"}]
         },
         {
           en: 'Poems really come to life when they are recited.',
@@ -473,7 +473,7 @@ window.TRANSLATION_DATA = {
             { term: 'recite', meaning: '朗诵 / 背诵' }
           ],
           analysis: 'when 引导时间状语从句前置更符合中文习惯，are recited 可译为“被朗诵时”或无主句“朗诵出来时”。',
-          chunks: [["Poems","s"],["really / come to life","v"],["when / they are recited","adv"]]
+          annotations: [{"text":"Poems","type":"subject"},{"text":"really come to life","type":"predicate","obstacle":"idiom","note":"焕发生机/活起来"},{"text":"when they are recited","type":"adverbial","form":"clause","sense":"time"},{"text":"when","type":"connector"},{"text":"are recited","type":"predicate","obstacle":"passive"}]
         },
         {
           en: 'This can also help with understanding them too, because the rhythm and sounds of the words become clearer.',
@@ -484,7 +484,7 @@ window.TRANSLATION_DATA = {
             { term: 'rhythm and sounds', meaning: '节奏和音韵/读音' }
           ],
           analysis: 'This 指代前句“朗诵诗歌”，them 指代 poems（译出“诗歌”比译“它们”更清晰）；because 引导原因状语从句顺译。',
-          chunks: [["This","s"],["can also / help with","v"],["understanding / them too,","o"],["because / the rhythm and sounds / of the words / become clearer","adv"]]
+          annotations: [{"text":"This","type":"subject","note":"指代前句“朗诵诗歌”"},{"text":"can also help with","type":"predicate"},{"text":"understanding them","type":"object","form":"gerund","note":"them 指代 poems（诗歌）"},{"text":"because the rhythm and sounds of the words become clearer","type":"adverbial","form":"clause","sense":"cause"},{"text":"because","type":"connector"},{"text":"the rhythm and sounds of the words","type":"subject"},{"text":"become","type":"predicate"},{"text":"clearer","type":"complement"}]
         }
       ]
     },
@@ -517,7 +517,7 @@ window.TRANSLATION_DATA = {
             { term: 'as originally planned', meaning: '像最初计划的那样' }
           ],
           analysis: 'Although 引导让步状语从句；as originally planned 是方式状语从句省略（as they were originally planned）。',
-          chunks: [["Although / we try our best,","adv"],["sometimes","adv"],["our paintings","s"],["rarely / turn out","v"],["as / originally planned","adv"]]
+          annotations: [{"text":"Although we try our best","type":"adverbial","form":"clause","sense":"concession"},{"text":"Although","type":"connector"},{"text":"try","type":"predicate"},{"text":"our best","type":"object"},{"text":"sometimes","type":"adverbial"},{"text":"our paintings","type":"subject"},{"text":"rarely turn out","type":"predicate","obstacle":"negation","note":"turn out 意为“结果是/呈现”"},{"text":"as originally planned","type":"adverbial","form":"past-participle","sense":"manner","obstacle":"ellipsis","restore":"as [they were] originally planned"},{"text":"as","type":"connector"}]
         },
         {
           en: 'Changes in the light, the limitations of your painting materials, and the lack of experience and technique mean that what you start out trying to achieve may not come to life the way that you expected.',
@@ -529,7 +529,7 @@ window.TRANSLATION_DATA = {
             { term: 'come to life', meaning: '呈现出来 / 变为现实 / 栩栩如生' }
           ],
           analysis: '2022 年最难长句（36 词）！主语为三个名词短语并列（Changes..., limitations..., and lack...）；谓语 mean 后接 that 宾语从句；宾语从句内部又嵌套 what 引导的主语从句（what you start out trying to achieve）作主语；句尾 the way that you expected 是定语从句作方式状语（“以你预期的方式”）。',
-          chunks: [["Changes in the light, / the limitations of your painting materials, / and the lack of experience and technique","s"],["mean","v"],["that / what you start out / trying to achieve","o"],["may not / come to life","v"],["the way / that you expected","adv"]]
+          annotations: [{"text":"Changes in the light, the limitations of your painting materials, and the lack of experience and technique","type":"subject"},{"text":"mean","type":"predicate"},{"text":"that what you start out trying to achieve may not come to life the way that you expected","type":"object","form":"clause","head":"mean"},{"text":"that","type":"connector","occurrence":1},{"text":"what you start out trying to achieve","type":"subject","form":"clause"},{"text":"what","type":"connector"},{"text":"start out trying to achieve","type":"predicate"},{"text":"may not come to life","type":"predicate","obstacle":"idiom","note":"呈现出来/变为现实"},{"text":"the way that you expected","type":"adverbial","sense":"manner"},{"text":"that you expected","type":"attributive","form":"clause","head":"way"},{"text":"that","type":"connector","occurrence":2},{"text":"expected","type":"predicate"}]
         },
         {
           en: 'Although this can be frustrating and disappointing, it turns out that this can actually be good for you.',
@@ -540,7 +540,7 @@ window.TRANSLATION_DATA = {
             { term: 'it turns out that', meaning: '结果证明 / 事实证明' }
           ],
           analysis: 'it turns out that ... 为形式主语句型（“结果证明……”）；两个 this 均指代前文“画作不如预期”。',
-          chunks: [["Although / this can be / frustrating and disappointing,","adv"],["it / turns out","v"],["that / this / can actually be / good for you","o"]]
+          annotations: [{"text":"Although this can be frustrating and disappointing","type":"adverbial","form":"clause","sense":"concession"},{"text":"Although","type":"connector"},{"text":"can be","type":"predicate"},{"text":"frustrating and disappointing","type":"complement"},{"text":"it","type":"subject","obstacle":"dummy-it"},{"text":"turns out","type":"predicate","obstacle":"idiom","note":"事实证明/结果发现"},{"text":"that this can actually be good for you","type":"subject","form":"clause","obstacle":"postponed-subject"},{"text":"that","type":"connector"},{"text":"can actually be","type":"predicate"},{"text":"good for you","type":"complement"}]
         },
         {
           en: 'Unexpected results have two benefits: you pretty quickly learn to deal with disappointment and realise that when one door closes, another opens.',
@@ -552,7 +552,7 @@ window.TRANSLATION_DATA = {
             { term: 'when one door closes, another opens', meaning: '当一扇门关闭时，另一扇门会打开（塞翁失马 / 天无绝人之路）' }
           ],
           analysis: '冒号引出具体解释；learn to deal with 与 [learn to] realise 并列；realise 后接 that 宾语从句，内嵌 when 引导的时间状语从句。',
-          chunks: [["Unexpected results","s"],["have","v"],["two benefits:","o"],["you / pretty quickly / learn to deal with disappointment","adv"],["and / realise / that / when one door closes, / another opens","o"]]
+          annotations: [{"text":"Unexpected results","type":"subject"},{"text":"have","type":"predicate"},{"text":"two benefits","type":"object"},{"text":"you","type":"subject"},{"text":"pretty quickly","type":"adverbial"},{"text":"learn to deal with","type":"predicate"},{"text":"disappointment","type":"object"},{"text":"and","type":"connector"},{"text":"realise","type":"predicate"},{"text":"that when one door closes, another opens","type":"object","form":"clause","head":"realise"},{"text":"that","type":"connector"},{"text":"when one door closes","type":"adverbial","form":"clause","sense":"time"},{"text":"when","type":"connector"},{"text":"one door","type":"subject"},{"text":"closes","type":"predicate"},{"text":"another","type":"subject"},{"text":"opens","type":"predicate"}]
         },
         {
           en: 'You also quickly learn to adapt and come up with creative solutions to the problems the painting presents, and thinking outside the box will become your second nature.',
@@ -565,7 +565,7 @@ window.TRANSLATION_DATA = {
             { term: 'second nature', meaning: '第二天性 / 自然而然的习惯' }
           ],
           analysis: 'the problems 后省略关系词 that 引导定语从句 the painting presents，前置译为“画作带来的问题”；后半句动名词短语 thinking outside the box 作主语。',
-          chunks: [["You","s"],["also quickly / learn to adapt / and come up with","v"],["creative solutions / to the problems","o"],["the painting / presents,","attr"],["and","c"],["thinking outside the box","s"],["will / become / your second nature","v"]]
+          annotations: [{"text":"You","type":"subject"},{"text":"also quickly learn to adapt","type":"predicate"},{"text":"and","type":"connector","occurrence":1},{"text":"come up with","type":"predicate","obstacle":"idiom"},{"text":"creative solutions to the problems the painting presents","type":"object"},{"text":"the painting presents","type":"attributive","form":"clause","head":"problems","obstacle":"ellipsis","restore":"the problems [that] the painting presents","note":"present 动词：带来/呈现"},{"text":"presents","type":"predicate"},{"text":"and","type":"connector","occurrence":2},{"text":"thinking outside the box","type":"subject","form":"gerund","obstacle":"idiom","note":"跳出思维定式"},{"text":"will become","type":"predicate"},{"text":"your second nature","type":"complement","obstacle":"idiom","note":"第二天性/自然习惯"}]
         },
         {
           en: 'In fact, creative problem-solving skills are incredibly useful in daily life, with which you’re more likely to be able to find a solution when a problem arises.',
@@ -577,7 +577,7 @@ window.TRANSLATION_DATA = {
             { term: 'arise', meaning: '出现 / 产生' }
           ],
           analysis: '典型“介词 + which”非限制性定语从句：with which 指代前面的 skills，拆句并还原先行词译为“凭借这种能力”；后接 when 引导的时间状语从句前置调整语序。',
-          chunks: [["In fact,","c"],["creative / problem-solving skills","s"],["are / incredibly useful","v"],["in / daily life,","adv"],["with which / you’re more likely / to be able to find a solution","attr"],["when / a problem arises","adv"]]
+          annotations: [{"text":"In fact","type":"adverbial","obstacle":"parenthesis"},{"text":"creative problem-solving skills","type":"subject"},{"text":"are","type":"predicate"},{"text":"incredibly useful","type":"complement"},{"text":"in daily life","type":"adverbial"},{"text":"with which you’re more likely to be able to find a solution when a problem arises","type":"attributive","form":"clause","head":"skills","obstacle":"parenthesis","note":"介词+which 非限定从句，还原为“凭借这种能力”"},{"text":"with which","type":"connector"},{"text":"you’re more likely to be able to find","type":"predicate"},{"text":"a solution","type":"object"},{"text":"when a problem arises","type":"adverbial","form":"clause","sense":"time"},{"text":"when","type":"connector"},{"text":"a problem","type":"subject"},{"text":"arises","type":"predicate"}]
         }
       ]
     },
@@ -608,7 +608,7 @@ window.TRANSLATION_DATA = {
             { term: 'connection', meaning: '联结感 / 情感联系' }
           ],
           analysis: 'tend to think 后接 that 宾语从句，结构工整，connection 结合 laughter 和 warmth 宜译为“联结感 / 归属联系”而非机械的“连接”。',
-          chunks: [["We","s"],["tend / to think","v"],["that / friends and family members / are / our biggest sources","o"],["of / connection, laughter, and warmth","attr"]]
+          annotations: [{"text":"We","type":"subject"},{"text":"tend to think","type":"predicate"},{"text":"that friends and family members are our biggest sources of connection, laughter, and warmth","type":"object","form":"clause","head":"think"},{"text":"that","type":"connector"},{"text":"friends and family members","type":"subject"},{"text":"are","type":"predicate"},{"text":"our biggest sources of connection, laughter, and warmth","type":"complement"},{"text":"of connection, laughter, and warmth","type":"attributive","head":"sources"}]
         },
         {
           en: 'While that may well be true, researchers have also recently found that interacting with strangers actually brings a boost in mood and feelings of belonging that we didn’t expect.',
@@ -621,7 +621,7 @@ window.TRANSLATION_DATA = {
             { term: 'feelings of belonging', meaning: '归属感' }
           ],
           analysis: '高频多考点长句：1）While 引导让步状语从句（“尽管……”）；2）found 后接 that 宾语从句；3）从句主语为动名词短语 interacting with strangers；4）句尾 that we didn’t expect 为定语从句修饰前面的宾语，可前置译为“意想不到的”。',
-          chunks: [["While / that may well be true,","adv"],["researchers","s"],["have also recently / found","v"],["that / interacting with strangers / actually brings","o"],["a boost in mood / and feelings of belonging","o"],["that / we didn’t expect","attr"]]
+          annotations: [{"text":"While that may well be true","type":"adverbial","form":"clause","sense":"concession"},{"text":"While","type":"connector","note":"句首 While 表让步“尽管”，非“当……时”"},{"text":"may well be","type":"predicate"},{"text":"true","type":"complement"},{"text":"researchers","type":"subject"},{"text":"have also recently found","type":"predicate"},{"text":"that interacting with strangers actually brings a boost in mood and feelings of belonging that we didn’t expect","type":"object","form":"clause","head":"found"},{"text":"that","type":"connector","occurrence":2},{"text":"interacting with strangers","type":"subject","form":"gerund"},{"text":"actually brings","type":"predicate"},{"text":"a boost in mood and feelings of belonging","type":"object"},{"text":"that we didn’t expect","type":"attributive","form":"clause","head":"boost"},{"text":"that","type":"connector","occurrence":3},{"text":"didn’t expect","type":"predicate"}]
         },
         {
           en: 'In one series of studies, researchers instructed Chicago-area commuters using public transportation to strike up a conversation with someone near them.',
@@ -633,7 +633,7 @@ window.TRANSLATION_DATA = {
             { term: 'strike up a conversation', meaning: '搭讪 / 开启交谈 / 聊起来' }
           ],
           analysis: '主干为 researchers instructed commuters to strike up a conversation；中间夹杂现在分词短语 using public transportation 作后置定语修饰 commuters，前置译为“乘坐公共交通的通勤者”。',
-          chunks: [["In / one series of studies,","adv"],["researchers","s"],["instructed","v"],["Chicago-area / commuters","o"],["using / public transportation","attr"],["to strike up / a conversation / with someone near them","o"]]
+          annotations: [{"text":"In one series of studies","type":"adverbial"},{"text":"researchers","type":"subject"},{"text":"instructed","type":"predicate"},{"text":"Chicago-area commuters using public transportation","type":"object"},{"text":"using public transportation","type":"attributive","form":"present-participle","head":"commuters"},{"text":"to strike up a conversation with someone near them","type":"complement","form":"infinitive","obstacle":"idiom","note":"strike up a conversation 开启交谈/搭话"}]
         },
         {
           en: 'On average, participants who followed this instruction felt better than those who had been told to stand or sit in silence.',
@@ -644,7 +644,7 @@ window.TRANSLATION_DATA = {
             { term: 'in silence', meaning: '静静地 / 保持沉默' }
           ],
           analysis: '两个平行 who 定语从句分别修饰 participants 和 those，对比清晰；had been told to 为过去完成时被动语态，译作“被告知 / 被要求”。',
-          chunks: [["On average,","adv"],["participants","s"],["who / followed / this instruction","attr"],["felt / better","v"],["than / those","adv"],["who / had been told / to stand or sit / in silence","attr"]]
+          annotations: [{"text":"On average","type":"adverbial","obstacle":"parenthesis"},{"text":"participants who followed this instruction","type":"subject"},{"text":"who followed this instruction","type":"attributive","form":"clause","head":"participants"},{"text":"who","type":"connector","occurrence":1},{"text":"followed","type":"predicate"},{"text":"this instruction","type":"object"},{"text":"felt","type":"predicate"},{"text":"better","type":"complement","obstacle":"comparison"},{"text":"than those who had been told to stand or sit in silence","type":"adverbial","sense":"comparison","obstacle":"comparison"},{"text":"who had been told to stand or sit in silence","type":"attributive","form":"clause","head":"those"},{"text":"who","type":"connector","occurrence":2},{"text":"had been told","type":"predicate","obstacle":"passive"},{"text":"to stand or sit in silence","type":"complement","form":"infinitive"}]
         },
         {
           en: 'The researchers also argued that when we shy away from casual interactions with strangers, it is often due to a misplaced anxiety that they might not want to talk to us.',
@@ -656,7 +656,7 @@ window.TRANSLATION_DATA = {
             { term: 'misplaced anxiety', meaning: '不必要的焦虑 / 庸人自扰的担忧', tip: 'misplaced 本义“放错地方的”，修饰 anxiety 译为“不必要的 / 无谓的”' }
           ],
           analysis: '多层从句经典例句：argued that 宾语从句中先套入 when 时间状语从句，后半句 due to a misplaced anxiety 后接 that 引导的同位语从句（解释 anxiety 的具体内容），翻译时在“焦虑”后加逗号用“即担心……”顺势展开最自然！',
-          chunks: [["The researchers","s"],["also / argued","v"],["that / when we shy away from / casual interactions with strangers,","adv"],["it / is often due to / a misplaced anxiety","o"],["that / they might not want / to talk to us","attr"]]
+          annotations: [{"text":"The researchers","type":"subject"},{"text":"also argued","type":"predicate"},{"text":"that when we shy away from casual interactions with strangers, it is often due to a misplaced anxiety that they might not want to talk to us","type":"object","form":"clause","head":"argued"},{"text":"that","type":"connector","occurrence":1},{"text":"when we shy away from casual interactions with strangers","type":"adverbial","form":"clause","sense":"time"},{"text":"when","type":"connector"},{"text":"shy away from","type":"predicate","obstacle":"idiom","note":"回避/怯于"},{"text":"casual interactions with strangers","type":"object"},{"text":"is often due to","type":"predicate"},{"text":"a misplaced anxiety","type":"complement","note":"misplaced 意为“不必要的/无谓的”"},{"text":"that they might not want to talk to us","type":"appositive","form":"clause","head":"anxiety","note":"同位语从句解释焦虑内容，宜拆句后置"},{"text":"that","type":"connector","occurrence":2},{"text":"might not want to talk","type":"predicate"}]
         },
         {
           en: 'Much of the time, however, this belief is false.',
@@ -667,7 +667,7 @@ window.TRANSLATION_DATA = {
             { term: 'this belief', meaning: '这种想法 / 这种认知' }
           ],
           analysis: '插入副词 however 提到句首译为“然而”；this belief 指代前句“认为对方不想说话”的念头。',
-          chunks: [["Much / of the time,","adv"],["however,","c"],["this belief","s"],["is","v"],["false","o"]]
+          annotations: [{"text":"Much of the time","type":"adverbial","sense":"time"},{"text":"however","type":"connector","obstacle":"parenthesis"},{"text":"this belief","type":"subject","note":"指代前文“对方不想说话”的念头"},{"text":"is","type":"predicate"},{"text":"false","type":"complement"}]
         },
         {
           en: 'As it turns out, many people are actually perfectly willing to talk—and may even be flattered to receive your attention.',
@@ -679,7 +679,7 @@ window.TRANSLATION_DATA = {
             { term: 'be flattered', meaning: '感到荣幸 / 受宠若惊' }
           ],
           analysis: '破折号表递进补充；be flattered 切勿直译“被奉承”，意译为“感到荣幸”或“受宠若惊”最贴合语境。',
-          chunks: [["As / it turns out,","adv"],["many people","s"],["are actually / perfectly willing / to talk","v"],["—and / may even be flattered","v"],["to receive / your attention","adv"]]
+          annotations: [{"text":"As it turns out","type":"adverbial","form":"clause","obstacle":"idiom","note":"事实证明/结果发现"},{"text":"As","type":"connector"},{"text":"turns out","type":"predicate"},{"text":"many people","type":"subject"},{"text":"are actually perfectly willing to talk","type":"predicate"},{"text":"and","type":"connector"},{"text":"may even be flattered","type":"predicate","obstacle":"passive","note":"受宠若惊/感到荣幸，非“被奉承”"},{"text":"to receive your attention","type":"adverbial","form":"infinitive","sense":"cause"}]
         }
       ]
     }

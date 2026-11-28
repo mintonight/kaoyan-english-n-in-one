@@ -448,7 +448,7 @@ h1{font-size:clamp(24px,3.4vw,34px);margin:12px 0 0;letter-spacing:-.02em;line-h
   background:var(--subtle);border:1px solid var(--line);border-radius:5px;padding:1px 5px;
 }
 
-/* Back (Revealed) Answer & Syntactic Chunk Breakdown */
+/* Back (Revealed) Answer & Read Frog Style Sentence Analysis */
 .study-back{
   margin-top:22px;padding-top:20px;border-top:1px solid var(--line);
   animation:popFade .18s ease-out;
@@ -457,7 +457,7 @@ h1{font-size:clamp(24px,3.4vw,34px);margin:12px 0 0;letter-spacing:-.02em;line-h
 .sb-sec:last-of-type{margin-bottom:0}
 .sb-head{
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  margin-bottom:10px;
+  margin-bottom:8px;
 }
 .sb-label{
   display:inline-flex;align-items:center;gap:6px;
@@ -465,37 +465,173 @@ h1{font-size:clamp(24px,3.4vw,34px);margin:12px 0 0;letter-spacing:-.02em;line-h
 }
 .sb-label svg{color:var(--blue)}
 .sb-cn{
-  margin:0;font-size:16px;line-height:1.85;color:#2b251f;font-weight:500;
+  margin:0;padding:10px 14px;border-radius:11px;
+  background:var(--subtle);border-left:3px solid var(--accent);
+  font-size:15.2px;line-height:1.85;color:#2b251f;font-weight:500;
 }
-.chunk-legend{
-  display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;
-  font-size:11px;color:var(--light);font-weight:600;
-}
-.chunk-legend span{display:inline-flex;align-items:center;gap:4px}
-.cl-dot{width:8px;height:8px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.08)}
-.cl-dot.role-s{background:#fef5cc}
-.cl-dot.role-v{background:#dcf4e6}
-.cl-dot.role-o{background:#fce4e1}
-.cl-dot.role-attr{background:#f4e3fa}
-.cl-dot.role-adv{background:#e4ebfc}
 
-.study-chunks{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chunk-pill{
-  display:inline-flex;align-items:center;flex-wrap:wrap;
-  font-size:14px;line-height:1.45;font-weight:550;
-  padding:6px 12px;border-radius:10px;border:1px solid transparent;
-  transition:transform .14s;
+/* Read Frog Sentence Analysis (Teacher Hand-Drawn Pen Markup) */
+@keyframes rf-draw{from{stroke-dasharray:1 2;stroke-dashoffset:1;visibility:hidden}to{stroke-dasharray:1 2}}
+@keyframes rf-loop{from{stroke-dasharray:1.3 3;stroke-dashoffset:1.3;visibility:hidden}to{stroke-dasharray:1.3 3}}
+@keyframes rf-in{from{opacity:0}}
+.rf-sa{
+  --rf-sa-blue:#24528a;
+  --rf-sa-faded:#8a7f72;
+  --rf-sa-green:#177a53;
+  --rf-sa-red:#c43d27;
+  --rf-sa-t1:rgba(23,122,83,.075);
+  --rf-sa-t2:rgba(23,122,83,.115);
+  --rf-sa-t3:rgba(23,122,83,.155);
+  --rf-m-sub:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5 Q50 5 99 6.2' fill='none' stroke='%235f564c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --rf-m-obj:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M1 4.5 Q50 3.5 99 4.8 M1 10 Q50 9 99 10.2' fill='none' stroke='%235f564c' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");
+  --rf-m-comp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 H98' fill='none' stroke='%235f564c' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='2 5'/%3E%3C/svg%3E");
+  --rf-m-pred:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6 Q6 2 11 6 T21 6 T31 6 T41 6 T51 6 T61 6 T71 6 T79 6' fill='none' stroke='%2324528a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --rf-q-sub:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5 Q50 5 99 6.2' fill='none' stroke='%238a7f7288' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  --rf-q-obj:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M1 4.5 Q50 3.5 99 4.8 M1 10 Q50 9 99 10.2' fill='none' stroke='%238a7f7288' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --rf-q-comp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 H98' fill='none' stroke='%238a7f7288' stroke-width='2' stroke-linecap='round' stroke-dasharray='2 5'/%3E%3C/svg%3E");
+  --rf-q-pred:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6 Q6 2 11 6 T21 6 T31 6 T41 6 T51 6 T61 6 T71 6 T79 6' fill='none' stroke='%2324528a88' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  --rf-q-adv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 H98' fill='none' stroke='%238a7f7288' stroke-width='1.8' stroke-linecap='round' stroke-dasharray='6 5'/%3E%3C/svg%3E");
+  --rf-m-hl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Crect x='0' y='2' width='100' height='16' rx='3' fill='%23fde04788'/%3E%3C/svg%3E");
+  position:relative;
+  background:#fffdf9;border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px 13px;
 }
-.chunk-pill:hover{transform:translateY(-1px)}
-.chunk-pill.role-s{background:#fef6d2;border-color:#ebda8e;color:#3d300f}
-.chunk-pill.role-v{background:#dff5e9;border-color:#a8dcb9;color:#144428}
-.chunk-pill.role-o{background:#fde7e5;border-color:#f0b9b4;color:#5a1d19}
-.chunk-pill.role-attr{background:#f5e5fb;border-color:#dcb9e8;color:#462058}
-.chunk-pill.role-adv{background:#e6ecfc;border-color:#bac8ef;color:#1f3364}
-.chunk-pill.role-c{background:#f2ece2;border-color:#d9cebc;color:#574a3c}
-.chunk-slash{color:#3567a8;font-weight:800;margin:0 4px;opacity:.82}
+.rf-sa-sentence{
+  margin:0;font-family:var(--serif);font-size:17px;line-height:2.45;
+  color:var(--ink);overflow-wrap:anywhere;
+}
+.rf-t{
+  --rf-m:none;--rf-mp:0 calc(100% - 0.04em);
+  padding-bottom:0.42em;
+  background-image:var(--rf-m);background-repeat:no-repeat;
+  background-position:var(--rf-mp);background-size:100% var(--rf-mh,0.46em);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  transition:opacity .15s,background-color .15s;
+}
+.rf-p,.rf-cl{--rf-mh:0.46em;cursor:pointer;outline:none}
+.r-object{--rf-mh:0.64em}
+.r-subject>.rf-t{--rf-m:var(--rf-m-sub)}
+.r-object>.rf-t{--rf-m:var(--rf-m-obj);--rf-mp:0 100%}
+.r-complement>.rf-t{--rf-m:var(--rf-m-comp)}
+.r-predicate>.rf-t{--rf-m:var(--rf-m-pred);color:var(--rf-sa-blue)}
+.rf-p:is(.r-subject,.r-predicate,.r-object,.r-complement)>.rf-t{font-weight:650}
+:is(.rf-cl,.rf-mod) .rf-p{--rf-m-sub:var(--rf-q-sub);--rf-m-obj:var(--rf-q-obj);--rf-m-comp:var(--rf-q-comp);--rf-m-pred:var(--rf-q-pred)}
+:is(.rf-cl,.rf-mod) .rf-p>.rf-t{font-weight:400}
+.rf-mod.r-adverbial>.rf-t{--rf-m:var(--rf-q-adv)}
+.rf-mod .rf-t{color:var(--rf-sa-faded)}
+.rf-mod .r-predicate>.rf-t{color:var(--rf-sa-blue)}
+.r-connector .rf-t{color:var(--rf-sa-green);font-weight:650}
+.rf-mk{overflow:visible;pointer-events:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.rf-o{position:relative;padding:0 0.28em;margin:0 0.08em;white-space:nowrap}
+.rf-oc{position:absolute;top:-0.08em;left:0;width:100%;height:1.25em;color:var(--rf-sa-green)}
+.rf-oc>path{stroke-width:1.65;vector-effect:non-scaling-stroke}
+.rf-oc>path+path{stroke-width:1.05;opacity:.45}
+.rf-long>.rf-t{text-decoration:underline;text-decoration-color:var(--rf-sa-green);text-underline-offset:4px}
+.rf-bk,.rf-star{position:relative;display:inline}
+.rf-bk-l{margin-right:0.34em}
+.rf-bk-r{margin-left:0.34em}
+.rf-bk>svg{position:absolute;top:-0.12em;width:0.36em;height:1.35em;stroke-width:2.3;color:var(--rf-sa-faded)}
+.rf-bk-l>svg{left:0}
+.rf-bk-r>svg{right:0}
+.rf-star{margin-right:0.62em}
+.rf-star>svg{position:absolute;left:0.05em;top:-0.08em;width:0.58em;height:0.58em;stroke-width:2.4;color:var(--rf-sa-red)}
+.rf-cl{
+  --rf-tint:var(--rf-sa-t1);
+  border-radius:6px;padding:2px 2px;
+  background-color:var(--rf-tint);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  transition:background-color .15s,box-shadow .15s;
+}
+.rf-cl .rf-cl{--rf-tint:var(--rf-sa-t2)}
+.rf-cl .rf-cl .rf-cl{--rf-tint:var(--rf-sa-t3)}
+.rf-chip{
+  display:inline;margin:0 3px 0 1px;padding:1.5px 5px;
+  border:1px solid rgba(23,122,83,.38);border-radius:5px;
+  background:var(--card);color:var(--rf-sa-green);
+  font-family:var(--sans);font-size:10.5px;line-height:1;font-weight:700;
+  vertical-align:2px;white-space:nowrap;user-select:none;
+}
+.rf-chip>b{margin-left:2px;color:var(--rf-sa-red)}
+.rf-ta{position:relative;display:inline;padding-left:0.01px;font-size:0;vertical-align:-1.25em}
+.rf-tg{
+  position:absolute;left:0;bottom:0;
+  font-family:var(--sans);color:var(--rf-sa-faded);font-size:10px;line-height:1;font-weight:600;
+  letter-spacing:.02em;white-space:nowrap;pointer-events:none;user-select:none;
+}
+.r-predicate>.rf-ta>.rf-tg{color:var(--rf-sa-blue)}
+.rf-cl>.rf-ta>.rf-tg{color:var(--rf-sa-green)}
+.rf-tg.rf-tg-ob{color:var(--rf-sa-red)}
+.rf-sl{
+  display:none;width:0.46em;height:1.15em;margin:0 0.14em;vertical-align:-0.24em;
+  overflow:visible;fill:none;stroke:var(--rf-sa-faded);stroke-width:1.65;stroke-linecap:round;
+}
+.rf-sl2{width:0.8em}
+.rf-sa[data-sa-slashes="1"] .rf-sl{display:inline-block}
+.rf-sa[data-sa-trunk="1"] .rf-cl>:not(.rf-chip){display:none}
+.rf-sa[data-sa-trunk="1"] .rf-cl>.rf-chip::after{content:" …";opacity:.75}
+.rf-sa[data-sa-trunk="1"] .rf-mod>*{display:none}
+.rf-sa[data-sa-trunk="1"] .rf-mod::after{content:" … ";color:var(--rf-sa-faded);font-family:var(--sans);font-size:13px}
 
-.study-extra-bar{margin-top:16px}
+/* Active Hover / Focus Dimming + Head Linking + Curved SVG Arrow */
+.rf-sa[data-tip-active="1"] .rf-sa-sentence :is(.rf-t,.rf-chip,.rf-o,.rf-star,.rf-bk,.rf-tg,.rf-sl){opacity:.30}
+.rf-sa[data-tip-active="1"] .rf-sa-sentence :is([data-tip-state="active"] :is(.rf-t,.rf-chip,.rf-o,.rf-star,.rf-bk,.rf-tg,.rf-sl),.rf-cl:has([data-tip-state="active"])>.rf-chip,.rf-t[data-tip-state="linked"]){opacity:1}
+.rf-sa[data-tip-active="1"] .rf-p[data-tip-state="active"] .rf-t:not(.rf-p[data-tip-state="active"] .rf-cl .rf-t){
+  background-image:var(--rf-m),var(--rf-m-hl);
+  background-size:100% var(--rf-mh,0.46em),100% 1.18em;
+  background-position:var(--rf-mp),0 0.12em;
+}
+.rf-t[data-tip-state="linked"]{
+  border-radius:4px;background-color:rgba(23,122,83,.20);color:var(--ink) !important;font-weight:750 !important;
+}
+.rf-sa[data-tip-active="1"] .rf-cl{background-color:rgba(23,122,83,.03)}
+.rf-sa[data-tip-active="1"] :is(.rf-cl:has([data-tip-state="active"]),[data-tip-state="active"] .rf-cl){background-color:var(--rf-tint)}
+.rf-sa[data-tip-active="1"] .rf-cl[data-tip-state="active"]{
+  background-color:rgba(23,122,83,.15);
+  box-shadow:0 0 0 1.5px rgba(23,122,83,.65);
+}
+.rf-cl[data-tip-state="active"]>.rf-chip{border-color:var(--rf-sa-green);background:var(--rf-sa-green);color:#fff}
+.rf-cl[data-tip-state="active"]>.rf-chip>b{color:#fff}
+
+.rf-arrows{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  overflow:visible;pointer-events:none;z-index:6;
+  fill:none;stroke:var(--rf-sa-green);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;
+}
+.rf-tip-bubble{
+  position:absolute;z-index:20;width:max-content;max-width:min(310px,calc(100% - 12px));
+  padding:8px 11px;border:1px solid var(--line-strong);border-radius:10px;
+  background:var(--card);color:var(--ink);box-shadow:var(--shadow-lg);
+  font-family:var(--sans);font-size:12.5px;line-height:1.55;pointer-events:none;
+}
+.rf-tip-bubble .rf-tr{margin-right:4px;font-weight:750}
+.rf-tip-bubble .rf-tr.r-predicate{color:var(--rf-sa-blue)}
+.rf-tip-bubble .rf-tr-cl,.rf-tip-bubble .rf-tr.r-connector{color:var(--rf-sa-green)}
+.rf-tip-bubble .rf-tm{color:var(--muted)}
+.rf-tip-bubble .rf-to{margin-left:5px;color:var(--rf-sa-red);font-weight:700}
+.rf-tip-bubble .rf-tl{display:block;margin-top:3px;color:var(--muted)}
+.rf-tip-bubble .rf-tl>i{color:var(--light);font-style:normal}
+.rf-tip-bubble .rf-tl>strong{color:var(--ink);font-weight:650}
+
+.rf-sa-tools{
+  display:flex;flex-wrap:wrap;align-items:center;gap:7px;
+  margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);
+}
+.rf-sa-tool{
+  margin:0;padding:4px 10px;border:1px solid var(--line);border-radius:7px;
+  background:var(--subtle);color:var(--muted);font-family:inherit;font-size:12px;font-weight:650;
+  cursor:pointer;transition:all .14s;
+}
+.rf-sa-tool:hover{color:var(--ink);border-color:var(--line-strong);background:#fff}
+.rf-sa-tool[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+.rf-sa-keys{
+  display:flex;flex-wrap:wrap;gap:0 11px;margin-left:auto;
+  font-family:var(--sans);font-size:11.5px;line-height:22px;color:var(--muted);
+}
+.rf-sa-keys .rf-p{cursor:default}
+.rf-sa-keys .rf-p>.rf-t{font-weight:550;padding-bottom:0.32em}
+.rf-sa-hint{font-size:11.5px;color:var(--light);margin-top:6px}
+
+.study-extra-bar{margin-top:14px}
 .study-extra-toggle{
   display:inline-flex;align-items:center;gap:6px;
   border:0;background:transparent;padding:4px 2px;cursor:pointer;
@@ -507,37 +643,57 @@ h1{font-size:clamp(24px,3.4vw,34px);margin:12px 0 0;letter-spacing:-.02em;line-h
   background:var(--subtle);border:1px solid var(--line);
 }
 
-/* Floating 3-Button Self-Rating Tray (aligned with reference screenshot) */
+/* FSRS 4-Button Spaced Repetition Rating Tray */
 .study-rate-tray{
-  margin-top:24px;padding:10px;border-radius:18px;
+  margin-top:22px;padding:10px;border-radius:18px;
   background:#fff;border:1px solid var(--line);
   box-shadow:0 6px 24px -10px rgba(45,30,14,.18),var(--shadow-sm);
-  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:9px;
 }
 .rate-btn{
-  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  border:0;border-radius:12px;padding:13px 14px;cursor:pointer;
-  font-family:inherit;font-size:15px;font-weight:750;color:#fff;
-  letter-spacing:.02em;transition:transform .14s ease,filter .14s ease,box-shadow .14s ease;
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  border:0;border-radius:12px;padding:11px 10px 10px;cursor:pointer;
+  font-family:inherit;color:#fff;
+  transition:transform .14s ease,filter .14s ease,box-shadow .14s ease;
 }
-.rate-btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.rate-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
 .rate-btn:active{transform:translateY(0) scale(.985)}
+.rate-top{display:inline-flex;align-items:center;gap:5px;font-size:14.5px;font-weight:750;letter-spacing:.02em}
+.rate-int{font-size:11.5px;font-weight:600;opacity:.92;font-variant-numeric:tabular-nums}
+.rate-btn.r-again{
+  background:linear-gradient(180deg,#ef604d 0%,#d44332 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 10px -3px rgba(212,67,50,.45);
+}
+.rate-btn.r-hard{
+  background:linear-gradient(180deg,#ec9432 0%,#d2781a 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 10px -3px rgba(210,120,26,.45);
+}
 .rate-btn.r-good{
-  background:linear-gradient(180deg,#52b61a 0%,#3e9c0f 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 10px -3px rgba(62,156,15,.45);
+  background:linear-gradient(180deg,#3d9e38 0%,#2b8227 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 10px -3px rgba(43,130,39,.45);
 }
-.rate-btn.r-warn{
-  background:linear-gradient(180deg,#f09c3b 0%,#de8422 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 10px -3px rgba(222,132,34,.45);
-}
-.rate-btn.r-bad{
-  background:linear-gradient(180deg,#fa6b57 0%,#e5523d 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 10px -3px rgba(229,82,61,.45);
+.rate-btn.r-easy{
+  background:linear-gradient(180deg,#3275a8 0%,#245b88 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 10px -3px rgba(36,91,136,.45);
 }
 .rate-btn .rk{
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:11px;font-weight:700;padding:1px 5px;border-radius:5px;
+  font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:5px;
   background:rgba(255,255,255,.22);color:#fff;
+}
+.fsrs-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid transparent;
+  font-variant-numeric:tabular-nums;
+}
+.fsrs-pill.st-new{background:var(--blue-soft);color:var(--blue);border-color:var(--blue-border)}
+.fsrs-pill.st-learning,.fsrs-pill.st-relearning{background:#fef5e7;color:#b45309;border-color:#f2d29b}
+.fsrs-pill.st-review{background:var(--ok-soft);color:var(--ok);border-color:var(--ok-border)}
+.due-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:18px;height:18px;padding:0 5px;border-radius:99px;
+  font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums;
+  background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);
 }
 .study-kbd-hint{
   margin-top:12px;text-align:center;font-size:12px;color:var(--light);
@@ -784,9 +940,11 @@ table.vtable tbody tr:hover{background:#fbf7f1}
   .panel-card,.exam-head,.sent-card,.struct-card,.clinic-card{padding:16px 15px;border-radius:14px}
   .freq-row{grid-template-columns:96px 1fr 58px;gap:8px}
   .study-card{padding:20px 16px 18px;border-radius:16px}
-  .study-rate-tray{grid-template-columns:1fr;gap:8px}
+  .study-rate-tray{grid-template-columns:repeat(2,1fr);gap:8px}
   .rate-btn .rk,.study-kbd-hint{display:none}
-  .chunk-legend{display:none}
+  .rf-sa{padding:13px 13px 11px}
+  .rf-sa-sentence{font-size:15.5px;line-height:2.35}
+  .rf-sa-keys{margin-left:0;width:100%}
 }
 </style>
 </head>
@@ -887,8 +1045,11 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     <!-- Sentence-by-sentence analysis view -->
     <div id="view-sentences" hidden>
       <div class="sent-toolbar">
-        <span style="font-size:12.5px;color:var(--muted)">点击蓝色语法标签可直接跳转到「句型语法分析」对应精讲；隐藏译文可做口译自测。</span>
-        <button class="tbtn" id="btn-mask-all">隐藏全部译文</button>
+        <span style="font-size:12.5px;color:var(--muted)">悬停/点击句中成分可查看语法角色、难点还原与修饰箭头；点击蓝色标签跳转语法精讲。</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="tbtn active" id="btn-toggle-sa">长难句批注：开</button>
+          <button class="tbtn" id="btn-mask-all">隐藏全部译文</button>
+        </div>
       </div>
       <div class="sent-list" id="sent-list"></div>
     </div>
@@ -1071,15 +1232,18 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     examMode: 'full',      // 'full' | 'sentences' | 'study'
     refVisible: false,
     maskAll: false,
+    sentShowSA: true,
     unmasked: {},          // sentence index -> true when revealed while maskAll is true
-    studyScope: 'year',    // 'year' | 'all' | 'review'
+    studyScope: 'fsrs',    // 'fsrs' (今日待复习) | 'year' | 'all'
     studyShuffle: false,
     studyDeck: [],
     studyPos: 0,
     studyRevealed: false,
     studyExtraOpen: false,
+    studyTrunk: false,
+    studySlashes: false,
     studyDone: false,
-    studySessionCounts: { good: 0, warn: 0, bad: 0 },
+    studySessionCounts: { again: 0, hard: 0, good: 0, easy: 0 },
     selectedFreq: '',
     clinicCat: '全部',
     checkedItems: {},
@@ -1125,13 +1289,8 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     updateYearStripDots();
   }
 
-  function saveStudyRating(key, rating) {
-    var prev = studyLog[key];
-    studyLog[key] = {
-      rating: rating,
-      count: ((prev && prev.count) || 0) + 1,
-      updatedAt: Date.now()
-    };
+  function saveStudyCard(key, nextCard) {
+    studyLog[key] = nextCard;
     if (Sync && Sync.saveTranslationStudy) {
       Sync.saveTranslationStudy(studyLog);
       Sync.markDirty();
@@ -1230,7 +1389,7 @@ table.vtable tbody tr:hover{background:#fbf7f1}
           '<div class="seg" role="tablist" aria-label="练习模式">' +
             '<button id="mode-full" class="' + (state.examMode === 'full' ? 'active' : '') + '">全篇自测</button>' +
             '<button id="mode-sent" class="' + (state.examMode === 'sentences' ? 'active' : '') + '">逐句精析</button>' +
-            '<button id="mode-study" class="' + (state.examMode === 'study' ? 'active' : '') + '">单句精学</button>' +
+            '<button id="mode-study" class="' + (state.examMode === 'study' ? 'active' : '') + '"><span>单句闪卡</span>' + (function () { var st = computeFsrsStats(); return st.dueTotal ? (' <span class="due-badge" title="今日待学与待复习">' + st.dueTotal + '</span>') : ''; })() + '</button>' +
           '</div>' +
           '<button class="tbtn' + (state.timerRunning ? ' active' : '') + '" id="btn-timer" title="点击开始/暂停 25 分钟考场倒计时">' +
             (state.timerRunning ? '暂停 ' : '计时 ') + fmtTime(state.timerSec) +
@@ -1310,6 +1469,11 @@ table.vtable tbody tr:hover{background:#fbf7f1}
 
   function renderSentencesView(ex) {
     $('btn-mask-all').textContent = state.maskAll ? '显示全部译文' : '隐藏全部译文';
+    var saToggle = $('btn-toggle-sa');
+    if (saToggle) {
+      saToggle.classList.toggle('active', state.sentShowSA);
+      saToggle.textContent = state.sentShowSA ? '长难句批注：开' : '长难句批注：关';
+    }
     var html = ex.sentences.map(function (s, idx) {
       var tagsHtml = (s.structures || []).map(function (st) {
         return '<button class="stag" data-jump-struct="' + esc(st) + '" title="点击查看「' + esc(st) + '」专项精讲">' + esc(st) + '</button>';
@@ -1324,10 +1488,13 @@ table.vtable tbody tr:hover{background:#fbf7f1}
       var nk = ex.id + '::' + idx;
       var sentNote = (notes[nk] && notes[nk].text) ? notes[nk].text : '';
       var hasSentNote = !!sentNote.trim();
+      var enBlock = state.sentShowSA && Array.isArray(s.annotations) && s.annotations.length
+        ? ('<div style="margin-bottom:12px">' + renderSentenceAnalysisHtml(s, { trunk: false, slashes: false }) + '</div>')
+        : ('<p class="sent-en">' + esc(s.en) + '</p>');
       return '<article class="sent-card">' +
         '<div class="sent-head"><span class="sent-num">第 ' + (idx + 1) + ' / ' + ex.sentences.length + ' 句</span>' +
         '<div class="sent-tags">' + tagsHtml + '</div></div>' +
-        '<p class="sent-en">' + esc(s.en) + '</p>' +
+        enBlock +
         vocabHtml +
         '<div class="sent-note"><b>结构与译法点拨：</b>' + esc(s.analysis) + '</div>' +
         '<div class="sent-cn-wrap' + (isMasked ? ' masked' : '') + '" data-sent-idx="' + idx + '">' +
@@ -1346,19 +1513,600 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     $('sent-list').innerHTML = html;
   }
 
-  /* ---------- Single-Sentence Interactive Study Mode ---------- */
-  var ROLE_LABELS = {
-    s: '主语',
-    v: '谓语',
-    o: '宾语 / 表语',
-    attr: '定语 / 定语从句',
-    adv: '状语 / 状语从句',
-    c: '连接 / 过渡'
+  /* ---------- Read Frog Style Sentence Analysis Renderer ---------- */
+  var SA_ROLES = {
+    subject: '主语',
+    predicate: '谓语',
+    object: '宾语',
+    complement: '补语',
+    attributive: '定语',
+    adverbial: '状语',
+    appositive: '同位语',
+    connector: '连接词'
   };
-  var RATING_LABELS = {
-    good: '全对',
-    warn: '1-2 处有误',
-    bad: '多处不懂'
+  var SA_CLAUSES = {
+    subject: '主语从句',
+    object: '宾语从句',
+    complement: '表语从句',
+    attributive: '定语从句',
+    adverbial: '状语从句',
+    appositive: '同位语从句',
+    clause: '从句'
+  };
+  var SA_ADV_CLAUSES = {
+    time: '时间状从',
+    place: '地点状从',
+    cause: '原因状从',
+    condition: '条件状从',
+    concession: '让步状从',
+    purpose: '目的状从',
+    result: '结果状从',
+    manner: '方式状从',
+    comparison: '比较状从'
+  };
+  var SA_FORMS = {
+    infinitive: '不定式',
+    gerund: '动名词',
+    'present-participle': '现在分词',
+    'past-participle': '过去分词'
+  };
+  var SA_SENSES = {
+    time: '时间',
+    place: '地点',
+    cause: '原因',
+    condition: '条件',
+    concession: '让步',
+    purpose: '目的',
+    result: '结果',
+    manner: '方式',
+    comparison: '比较'
+  };
+  var SA_OBSTACLES = {
+    inversion: '倒装',
+    fronting: '前置',
+    ellipsis: '省略',
+    passive: '被动',
+    subjunctive: '虚拟',
+    parenthesis: '插入',
+    'dummy-it': '形式主语',
+    'postponed-subject': '真主语',
+    cleft: '强调句',
+    comparison: '比较',
+    negation: '否定',
+    split: '拆分',
+    idiom: '习语'
+  };
+
+  var SVG_OVAL = '<svg class="rf-mk rf-oc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M12 10 C32 2 76 2 92 12 C99 18 96 31 82 36 C60 40 24 39 9 30 C1 24 3 14 14 9"/>' +
+    '<path d="M18 7 C40 2 72 3 88 11"/></svg>';
+  var SVG_STAR = '<svg class="rf-mk" viewBox="0 0 20 20" aria-hidden="true">' +
+    '<path d="M10 2 L12.4 7.6 L18.2 8.1 L13.8 12 L15.2 17.8 L10 14.6 L4.8 17.8 L6.2 12 L1.8 8.1 L7.6 7.6 Z"/></svg>';
+  var SVG_BK_L = '<svg class="rf-mk" viewBox="0 0 10 28" aria-hidden="true"><path d="M8 2 Q2 14 8 26"/></svg>';
+  var SVG_BK_R = '<svg class="rf-mk" viewBox="0 0 10 28" aria-hidden="true"><path d="M2 2 Q8 14 2 26"/></svg>';
+  var SVG_SLASH1 = '<svg class="rf-sl" viewBox="0 0 8 20" aria-hidden="true"><path d="M6.4 1.5 Q3.6 10 1.8 18.5"/></svg>';
+  var SVG_SLASH2 = '<svg class="rf-sl rf-sl2" viewBox="0 0 14 20" aria-hidden="true"><path d="M6.4 1.5 Q3.6 10 1.8 18.5"/><path d="M12.2 1.5 Q9.4 10 7.6 18.5"/></svg>';
+
+  function findSpanInSentence(sentence, needle, occ) {
+    if (!sentence || !needle) return null;
+    occ = occ || 1;
+    var isW = function (ch) { return /[A-Za-z0-9]/.test(ch || ''); };
+    var needL = isW(needle[0]);
+    var needR = isW(needle[needle.length - 1]);
+    var exact = [], loose = [];
+    var pos = 0;
+    while (true) {
+      var idx = sentence.indexOf(needle, pos);
+      if (idx === -1) break;
+      loose.push(idx);
+      if ((!needL || !isW(sentence[idx - 1])) && (!needR || !isW(sentence[idx + needle.length]))) {
+        exact.push(idx);
+      }
+      pos = idx + 1;
+    }
+    var pool = exact.length ? exact : loose;
+    if (occ < 1 || occ > pool.length) return null;
+    return { start: pool[occ - 1], end: pool[occ - 1] + needle.length };
+  }
+
+  function countWordsSimple(str) {
+    var m = String(str || '').trim().match(/[A-Za-z0-9'-]+/g);
+    return m ? m.length : 0;
+  }
+
+  function buildAnnotatedEvents(sentence, annotations) {
+    var spans = [];
+    var headSpans = [];
+    (annotations || []).forEach(function (ann, idx) {
+      if (!ann || !ann.text) return;
+      var sp = findSpanInSentence(sentence, ann.text, ann.occurrence || 1);
+      if (sp) spans.push({ index: idx, item: ann, start: sp.start, end: sp.end });
+      if (ann.head) {
+        var hsp = findSpanInSentence(sentence, ann.head, 1);
+        if (hsp) headSpans.push({ index: idx, start: hsp.start, end: hsp.end });
+      }
+    });
+
+    // Sort spans: start asc, then longer spans first so nesting is strict
+    spans.sort(function (a, b) {
+      if (a.start !== b.start) return a.start - b.start;
+      return (b.end - b.start) - (a.end - a.start);
+    });
+
+    // Filter out any accidental partial overlaps to guarantee valid HTML nesting
+    var valid = [];
+    for (var i = 0; i < spans.length; i++) {
+      var cur = spans[i];
+      var ok = true;
+      for (var j = 0; j < valid.length; j++) {
+        var prev = valid[j];
+        var disjoint = cur.end <= prev.start || prev.end <= cur.start;
+        var inside = prev.start <= cur.start && cur.end <= prev.end;
+        if (!disjoint && !inside) { ok = false; break; }
+      }
+      if (ok) valid.push(cur);
+    }
+
+    // Build nested tree of spans
+    var root = { start: 0, end: sentence.length, children: [] };
+    var stack = [root];
+    for (var vi = 0; vi < valid.length; vi++) {
+      var node = { index: valid[vi].index, item: valid[vi].item, start: valid[vi].start, end: valid[vi].end, children: [] };
+      while (stack.length > 1 && stack[stack.length - 1].end <= node.start) stack.pop();
+      stack[stack.length - 1].children.push(node);
+      stack.push(node);
+    }
+
+    // Flatten tree + head boundaries into linear enter/exit/text events
+    var headCuts = Object.create(null);
+    headSpans.forEach(function (h) { headCuts[h.start] = 1; headCuts[h.end] = 1; });
+
+    function emitText(from, to, out) {
+      if (from >= to) return;
+      var pts = [from, to];
+      for (var hi = 0; hi < headSpans.length; hi++) {
+        var hs = headSpans[hi];
+        if (hs.start > from && hs.start < to) pts.push(hs.start);
+        if (hs.end > from && hs.end < to) pts.push(hs.end);
+      }
+      pts.sort(function (a, b) { return a - b; });
+      for (var p = 0; p < pts.length - 1; p++) {
+        var a = pts[p], b = pts[p + 1];
+        if (a >= b) continue;
+        var headKeys = [];
+        for (var k = 0; k < headSpans.length; k++) {
+          if (headSpans[k].start <= a && b <= headSpans[k].end) headKeys.push('h' + headSpans[k].index);
+        }
+        out.push({ kind: 'text', text: sentence.slice(a, b), headKeys: headKeys });
+      }
+    }
+
+    var events = [];
+    function walk(n) {
+      var cursor = n.start;
+      for (var ci = 0; ci < n.children.length; ci++) {
+        var ch = n.children[ci];
+        emitText(cursor, ch.start, events);
+        events.push({ kind: 'enter', index: ch.index, item: ch.item });
+        walk(ch);
+        events.push({ kind: 'exit', index: ch.index, item: ch.item });
+        cursor = ch.end;
+      }
+      emitText(cursor, n.end, events);
+    }
+    walk(root);
+    return events;
+  }
+
+  function renderSentenceAnalysisHtml(sent, opts) {
+    opts = opts || {};
+    var sentence = sent ? sent.en : '';
+    var anns = (sent && Array.isArray(sent.annotations)) ? sent.annotations : [];
+    var events = buildAnnotatedEvents(sentence, anns);
+
+    var usedRoles = Object.create(null);
+    var out = '';
+    var openStack = [];
+    var wordsSinceSlash = 0;
+    var pendingSlash = 0;
+    var prevEndedPunct = true;
+    var prevKind = '';
+    var lastTagText = '';
+
+    for (var i = 0; i < events.length; i++) {
+      var ev = events[i];
+      if (ev.kind === 'text') {
+        var lkAttr = ev.headKeys && ev.headKeys.length ? (' data-tip-key="' + ev.headKeys.join(' ') + '"') : '';
+        out += '<span class="rf-t"' + lkAttr + '>' + esc(ev.text) + '</span>';
+        var trimmed = ev.text.trim();
+        if (trimmed) {
+          lastTagText = '';
+          pendingSlash = 0;
+          wordsSinceSlash += countWordsSimple(trimmed);
+          var lastCh = trimmed.charAt(trimmed.length - 1);
+          prevEndedPunct = ',.;:!?)]}"\'—–…'.indexOf(lastCh) !== -1;
+        }
+      } else if (ev.kind === 'enter') {
+        var a = ev.item;
+        var ty = String(a.type || '').toLowerCase();
+        var fm = String(a.form || '').toLowerCase();
+        var se = String(a.sense || '').toLowerCase();
+        var ob = String(a.obstacle || '').toLowerCase();
+        var isClause = fm === 'clause' || ty === 'clause';
+        var isMod = !isClause && (ty === 'attributive' || ty === 'adverbial' || ty === 'appositive');
+        var isHard = !!ob;
+        var roleLabel = SA_ROLES[ty] || ty;
+        var formLabel = SA_FORMS[fm] || '';
+        var senseLabel = SA_SENSES[se] || '';
+        var obLabel = SA_OBSTACLES[ob] || '';
+        if (isClause) {
+          roleLabel = (ty === 'adverbial' && SA_ADV_CLAUSES[se]) ? SA_ADV_CLAUSES[se] : (SA_CLAUSES[ty] || '从句');
+        }
+        var subTag = obLabel;
+        if (!subTag && !isClause && formLabel) {
+          subTag = (ty === 'adverbial' && senseLabel) ? senseLabel : formLabel;
+        }
+        if (subTag) {
+          if (subTag === lastTagText) subTag = '';
+          else lastTagText = subTag;
+        }
+
+        var isLongMod = isMod && countWordsSimple(a.text) >= 3;
+        var beforeSlash = 0;
+        if (isClause) beforeSlash = 2;
+        else if (isLongMod) beforeSlash = 1;
+        else if (ty === 'connector' && prevKind !== 'enter') beforeSlash = 1;
+        if (pendingSlash > beforeSlash) beforeSlash = pendingSlash;
+        pendingSlash = 0;
+        if (beforeSlash > 0 && wordsSinceSlash >= 2 && !prevEndedPunct) {
+          out += beforeSlash === 2 ? SVG_SLASH2 : SVG_SLASH1;
+          wordsSinceSlash = 0;
+        }
+
+        if (!isClause) usedRoles[ty] = true;
+
+        var isOvalConn = ty === 'connector' && a.text.length <= 18;
+        var linkAttr = a.head ? (' data-tip-link="h' + ev.index + '"') : '';
+
+        // Hidden rich tooltip payload (read by interactive hover/click handler)
+        var tipParts = '<b class="rf-tr' + (isClause ? ' rf-tr-cl' : '') + ' r-' + esc(ty) + '">' + esc(roleLabel) + '</b>';
+        if (formLabel) tipParts += '<span class="rf-tm"> · ' + esc(formLabel) + '</span>';
+        if (senseLabel && !isClause) tipParts += '<span class="rf-tm"> · ' + esc(senseLabel) + '</span>';
+        if (obLabel) tipParts += '<span class="rf-to">★ ' + esc(obLabel) + '</span>';
+        if (a.head) tipParts += '<span class="rf-tl">→ 修饰/补全 <strong>' + esc(a.head) + '</strong></span>';
+        if (a.restore) tipParts += '<span class="rf-tl"><i>还原：</i>' + esc(a.restore) + '</span>';
+        if (a.note) tipParts += '<span class="rf-tl">' + esc(a.note) + '</span>';
+        var tipBody = '<span data-tip-body hidden>' + tipParts + '</span>';
+        var subTagHtml = subTag ? ('<span class="rf-ta"><span class="rf-tg' + (obLabel ? ' rf-tg-ob' : '') + '">' + esc(subTag) + '</span></span>') : '';
+
+        if (isClause) {
+          out += '<span class="rf-cl r-' + esc(ty) + '" data-tip tabindex="0"' + linkAttr + '>' + tipBody +
+            '<span class="rf-chip" data-tip-anchor>' + esc(roleLabel) + (isHard ? '<b>★</b>' : '') + '</span>' + subTagHtml;
+        } else {
+          var cls = 'rf-p r-' + esc(ty) + (isMod ? ' rf-mod' : '') + (ty === 'connector' && !isOvalConn ? ' rf-long' : '');
+          out += '<span class="' + cls + '" data-tip tabindex="0"' + linkAttr + '>' + tipBody + subTagHtml;
+          if (ty === 'appositive') out += '<span class="rf-bk rf-bk-l">' + SVG_BK_L + '</span>';
+          if (isOvalConn) out += '<span class="rf-o">';
+        }
+
+        openStack.push({ isClause: isClause, ty: ty, isOvalConn: isOvalConn, isHard: isHard, afterSlash: isClause ? 2 : (isLongMod ? 1 : 0) });
+      } else if (ev.kind === 'exit') {
+        var st = openStack.pop();
+        if (st) {
+          if (st.isClause) {
+            out += '</span>';
+          } else {
+            if (st.isOvalConn) out += SVG_OVAL + '</span>';
+            if (st.ty === 'appositive') out += '<span class="rf-bk rf-bk-r">' + SVG_BK_R + '</span>';
+            if (st.isHard) out += '<span class="rf-star">' + SVG_STAR + '</span>';
+            out += '</span>';
+          }
+          if (st.afterSlash > pendingSlash) pendingSlash = st.afterSlash;
+        }
+      }
+      prevKind = ev.kind;
+    }
+
+    var keyRoles = ['subject', 'predicate', 'object', 'complement'];
+    var keysHtml = keyRoles.filter(function (r) { return usedRoles[r]; }).map(function (r) {
+      return '<span class="rf-p r-' + r + '"><span class="rf-t">' + SA_ROLES[r] + '</span></span>';
+    }).join('');
+
+    return (
+      '<div class="rf-sa" data-sa-trunk="' + (opts.trunk ? '1' : '0') + '" data-sa-slashes="' + (opts.slashes ? '1' : '0') + '">' +
+        '<svg class="rf-arrows" aria-hidden="true"></svg>' +
+        '<p class="rf-sa-sentence">' + out + '</p>' +
+        '<div class="rf-tip-bubble" hidden></div>' +
+        '<div class="rf-sa-tools">' +
+          '<button type="button" class="rf-sa-tool" data-sa-toggle="trunk" aria-pressed="' + (opts.trunk ? 'true' : 'false') + '">只看主干</button>' +
+          '<button type="button" class="rf-sa-tool" data-sa-toggle="slashes" aria-pressed="' + (opts.slashes ? 'true' : 'false') + '">断句</button>' +
+          '<span class="rf-sa-keys">' + keysHtml + '</span>' +
+        '</div>' +
+        '<div class="rf-sa-hint">悬停或点击句中任意下划线/从句色块，可高亮修饰中心词并查看难点与语序还原</div>' +
+      '</div>'
+    );
+  }
+
+  /* Interactive Hover / Focus / Click Inspector + Curved SVG Arrow for .rf-sa */
+  function clearSATip(sa) {
+    if (!sa) return;
+    sa.removeAttribute('data-tip-active');
+    var prev = sa.querySelectorAll('[data-tip-state]');
+    for (var i = 0; i < prev.length; i++) prev[i].removeAttribute('data-tip-state');
+    var svg = sa.querySelector('.rf-arrows');
+    if (svg) svg.innerHTML = '';
+    var bub = sa.querySelector('.rf-tip-bubble');
+    if (bub) bub.hidden = true;
+  }
+
+  function showSATip(sa, target) {
+    if (!sa || !target) return;
+    clearSATip(sa);
+    sa.setAttribute('data-tip-active', '1');
+    target.setAttribute('data-tip-state', 'active');
+
+    var saRect = sa.getBoundingClientRect();
+    var anchorEl = target.querySelector(':scope > [data-tip-anchor]') || target;
+    var tRect = anchorEl.getBoundingClientRect();
+
+    // Highlight linked head word(s) and draw curved SVG arrow
+    var linkKey = target.getAttribute('data-tip-link');
+    var svg = sa.querySelector('.rf-arrows');
+    if (linkKey && svg) {
+      var linked = sa.querySelectorAll('.rf-t[data-tip-key~="' + linkKey + '"]');
+      var headRect = null;
+      for (var i = 0; i < linked.length; i++) {
+        linked[i].setAttribute('data-tip-state', 'linked');
+        var r = linked[i].getBoundingClientRect();
+        if (!headRect) headRect = { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+        else {
+          headRect.left = Math.min(headRect.left, r.left);
+          headRect.top = Math.min(headRect.top, r.top);
+          headRect.right = Math.max(headRect.right, r.right);
+          headRect.bottom = Math.max(headRect.bottom, r.bottom);
+        }
+      }
+      if (headRect && saRect.width > 0) {
+        var sx = (tRect.left + tRect.right) / 2 - saRect.left;
+        var sy = tRect.top - saRect.top + 2;
+        var ex = (headRect.left + headRect.right) / 2 - saRect.left;
+        var ey = headRect.top - saRect.top + 2;
+        var dist = Math.hypot(ex - sx, ey - sy);
+        if (dist > 14) {
+          var arc = Math.min(26, Math.max(12, dist * 0.16));
+          var cx = (sx + ex) / 2;
+          var cy = Math.min(sy, ey) - arc;
+          // Arrowhead tangent at end
+          var angle = Math.atan2(ey - cy, ex - cx);
+          var hl = 6.5;
+          var a1x = ex - hl * Math.cos(angle - 0.52);
+          var a1y = ey - hl * Math.sin(angle - 0.52);
+          var a2x = ex - hl * Math.cos(angle + 0.52);
+          var a2y = ey - hl * Math.sin(angle + 0.52);
+          svg.innerHTML =
+            '<path d="M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1) + '"/>' +
+            '<path d="M' + a1x.toFixed(1) + ' ' + a1y.toFixed(1) + ' L' + ex.toFixed(1) + ' ' + ey.toFixed(1) + ' L' + a2x.toFixed(1) + ' ' + a2y.toFixed(1) + '"/>';
+        }
+      }
+    }
+
+    // Position grammar tutor bubble
+    var bodyEl = target.querySelector(':scope > [data-tip-body]');
+    var bub = sa.querySelector('.rf-tip-bubble');
+    if (bodyEl && bub) {
+      bub.innerHTML = bodyEl.innerHTML;
+      bub.hidden = false;
+      var bw = bub.offsetWidth || 220;
+      var bh = bub.offsetHeight || 54;
+      var left = Math.max(6, Math.min((tRect.left + tRect.right) / 2 - saRect.left - bw / 2, saRect.width - bw - 6));
+      var top = tRect.bottom - saRect.top + 8;
+      if (top + bh > saRect.height + 60 && tRect.top - saRect.top - bh - 10 > 0) {
+        top = tRect.top - saRect.top - bh - 10;
+      }
+      bub.style.left = Math.round(left) + 'px';
+      bub.style.top = Math.round(top) + 'px';
+    }
+  }
+
+  function bindSentenceAnalysisInteractions(container) {
+    if (!container || container.dataset.saBound) return;
+    container.dataset.saBound = '1';
+
+    container.addEventListener('mouseover', function (e) {
+      var tip = e.target.closest ? e.target.closest('[data-tip]') : null;
+      var sa = tip && tip.closest ? tip.closest('.rf-sa') : null;
+      if (sa && tip) showSATip(sa, tip);
+    });
+    container.addEventListener('mouseout', function (e) {
+      var sa = e.target.closest ? e.target.closest('.rf-sa') : null;
+      if (!sa) return;
+      var rel = e.relatedTarget;
+      if (rel && sa.contains(rel) && rel.closest && rel.closest('[data-tip]')) return;
+      clearSATip(sa);
+    });
+    container.addEventListener('focusin', function (e) {
+      var tip = e.target.closest ? e.target.closest('[data-tip]') : null;
+      var sa = tip && tip.closest ? tip.closest('.rf-sa') : null;
+      if (sa && tip) showSATip(sa, tip);
+    });
+    container.addEventListener('focusout', function (e) {
+      var sa = e.target.closest ? e.target.closest('.rf-sa') : null;
+      if (sa) clearSATip(sa);
+    });
+    container.addEventListener('click', function (e) {
+      var tbtn = e.target.closest ? e.target.closest('[data-sa-toggle]') : null;
+      if (tbtn) {
+        var sa = tbtn.closest('.rf-sa');
+        if (!sa) return;
+        var kind = tbtn.getAttribute('data-sa-toggle');
+        var attr = kind === 'trunk' ? 'data-sa-trunk' : 'data-sa-slashes';
+        var on = sa.getAttribute(attr) !== '1';
+        sa.setAttribute(attr, on ? '1' : '0');
+        tbtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (container === $('view-study')) {
+          if (kind === 'trunk') state.studyTrunk = on;
+          else state.studySlashes = on;
+        }
+        clearSATip(sa);
+        return;
+      }
+      var tip = e.target.closest ? e.target.closest('[data-tip]') : null;
+      var sa = tip && tip.closest ? tip.closest('.rf-sa') : null;
+      if (sa && tip) {
+        if (tip.getAttribute('data-tip-state') === 'active') clearSATip(sa);
+        else showSATip(sa, tip);
+      }
+    });
+  }
+
+  /* ---------- FSRS-4.5 Spaced Repetition Scheduler (Read Frog Style) ---------- */
+  var FSRS = (function () {
+    var W = [0.4072, 1.1829, 3.1262, 15.4722, 7.2102, 0.5316, 1.0651, 0.0234, 1.616, 0.1544, 1.0824, 1.9813, 0.0953, 0.2975, 2.2042, 0.2407, 2.9466];
+    var FACTOR = 19 / 81;
+    var DECAY = -0.5;
+    var RETENTION = 0.90;
+    var DAY_MS = 86400000;
+    var MIN_MS = 60000;
+    var GRADE = { again: 1, hard: 2, good: 3, easy: 4 };
+
+    function clampD(d) { return Math.min(10, Math.max(1, d)); }
+    function initD(g) { return clampD(W[4] - Math.exp(W[5] * (g - 1)) + 1); }
+    function initS(g) { return Math.max(0.1, W[g - 1]); }
+    function nextD(d, g) {
+      var d0 = initD(3);
+      var nd = d - W[6] * (g - 3);
+      return clampD(W[7] * d0 + (1 - W[7]) * nd);
+    }
+    function retrievability(elapsedDays, s) {
+      return Math.pow(1 + FACTOR * Math.max(0, elapsedDays) / Math.max(0.1, s), DECAY);
+    }
+    function nextRecallS(d, s, r, g) {
+      var hardPen = g === 2 ? W[15] : 1;
+      var easyBonus = g === 4 ? W[16] : 1;
+      var inc = Math.exp(W[8]) * (11 - d) * Math.pow(s, -W[9]) * (Math.exp((1 - r) * W[10]) - 1) * hardPen * easyBonus;
+      return Math.max(0.1, s * (1 + inc));
+    }
+    function nextForgetS(d, s, r) {
+      return Math.max(0.1, W[11] * Math.pow(d, -W[12]) * (Math.pow(s + 1, W[13]) - 1) * Math.exp((1 - r) * W[14]));
+    }
+    function nextIntervalDays(s) {
+      var ivl = (s / FACTOR) * (Math.pow(RETENTION, 1 / DECAY) - 1);
+      return Math.min(365, Math.max(1, Math.round(ivl)));
+    }
+
+    function schedule(prevCard, rating, now) {
+      now = now || Date.now();
+      var g = GRADE[rating] || 3;
+      var isNew = !prevCard || prevCard.state === 'new';
+      var reps = ((prevCard && prevCard.reps) || 0) + 1;
+      var lapses = (prevCard && prevCard.lapses) || 0;
+      var s, d, nextState, due, scheduledDays;
+
+      if (isNew) {
+        d = initD(g);
+        s = initS(g);
+        if (rating === 'again') {
+          nextState = 'learning';
+          scheduledDays = 1 / 1440;
+          due = now + 1 * MIN_MS;
+          lapses += 1;
+        } else if (rating === 'hard') {
+          nextState = 'learning';
+          scheduledDays = 10 / 1440;
+          due = now + 10 * MIN_MS;
+        } else if (rating === 'good') {
+          nextState = 'review';
+          scheduledDays = 1;
+          due = now + 1 * DAY_MS;
+        } else {
+          nextState = 'review';
+          scheduledDays = 4;
+          due = now + 4 * DAY_MS;
+        }
+      } else if (prevCard.state === 'learning' || prevCard.state === 'relearning') {
+        d = nextD(prevCard.difficulty || 5, g);
+        s = Math.max(0.1, prevCard.stability || initS(g));
+        if (rating === 'again') {
+          nextState = prevCard.state;
+          scheduledDays = 1 / 1440;
+          due = now + 1 * MIN_MS;
+          lapses += 1;
+        } else if (rating === 'hard') {
+          nextState = prevCard.state;
+          scheduledDays = 10 / 1440;
+          due = now + 10 * MIN_MS;
+        } else if (rating === 'good') {
+          nextState = 'review';
+          scheduledDays = Math.max(1, nextIntervalDays(s));
+          due = now + scheduledDays * DAY_MS;
+        } else {
+          nextState = 'review';
+          s = Math.max(s * 1.35, initS(4));
+          scheduledDays = Math.max(4, nextIntervalDays(s));
+          due = now + scheduledDays * DAY_MS;
+        }
+      } else {
+        var elapsed = Math.max(0, (now - (prevCard.lastReview || now)) / DAY_MS);
+        var r = retrievability(elapsed, prevCard.stability || 1);
+        d = nextD(prevCard.difficulty || 5, g);
+        if (rating === 'again') {
+          s = nextForgetS(d, prevCard.stability || 1, r);
+          nextState = 'relearning';
+          scheduledDays = 5 / 1440;
+          due = now + 5 * MIN_MS;
+          lapses += 1;
+        } else {
+          s = nextRecallS(d, prevCard.stability || 1, r, g);
+          nextState = 'review';
+          scheduledDays = nextIntervalDays(s);
+          if (rating === 'hard') scheduledDays = Math.max(1, Math.min(scheduledDays, Math.max(1, Math.round((prevCard.scheduledDays || 1) * 1.2))));
+          if (rating === 'easy') scheduledDays = Math.max(scheduledDays, (prevCard.scheduledDays || 1) + 2);
+          due = now + scheduledDays * DAY_MS;
+        }
+      }
+
+      return {
+        state: nextState,
+        due: due,
+        stability: Math.round(s * 1000) / 1000,
+        difficulty: Math.round(d * 1000) / 1000,
+        scheduledDays: Math.round(scheduledDays * 1000) / 1000,
+        reps: reps,
+        lapses: lapses,
+        lastReview: now,
+        rating: rating,
+        updatedAt: now
+      };
+    }
+
+    function formatInterval(ms) {
+      if (ms < 60 * 60000) return Math.max(1, Math.round(ms / 60000)) + ' 分钟';
+      if (ms < DAY_MS) return Math.round(ms / 3600000) + ' 小时';
+      var days = Math.round(ms / DAY_MS);
+      if (days < 30) return days + ' 天';
+      if (days < 365) return (days / 30).toFixed(1).replace(/\.0$/, '') + ' 个月';
+      return (days / 365).toFixed(1).replace(/\.0$/, '') + ' 年';
+    }
+
+    function preview(prevCard, now) {
+      now = now || Date.now();
+      return {
+        again: formatInterval(schedule(prevCard, 'again', now).due - now),
+        hard: formatInterval(schedule(prevCard, 'hard', now).due - now),
+        good: formatInterval(schedule(prevCard, 'good', now).due - now),
+        easy: formatInterval(schedule(prevCard, 'easy', now).due - now)
+      };
+    }
+
+    return { schedule: schedule, preview: preview, formatInterval: formatInterval };
+  })();
+
+  /* ---------- Single-Sentence Flashcard + FSRS Study Mode ---------- */
+  var STATE_LABELS = {
+    'new': '新卡',
+    learning: '学习中',
+    relearning: '重学中',
+    review: '复习卡'
   };
 
   var wordPopEl = null;
@@ -1406,26 +2154,46 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     return list;
   }
 
-  function countReviewPool() {
-    var all = allSentenceEntries();
-    var n = 0;
-    for (var i = 0; i < all.length; i++) {
-      var st = studyLog[all[i].key];
-      if (st && (st.rating === 'bad' || st.rating === 'warn')) n++;
+  function computeFsrsStats(entries) {
+    var list = entries || allSentenceEntries();
+    var now = Date.now();
+    var st = { newCount: 0, learningCount: 0, reviewDueCount: 0, scheduledCount: 0, dueTotal: 0, nextDueAt: Infinity };
+    for (var i = 0; i < list.length; i++) {
+      var rec = studyLog[list[i].key];
+      if (!rec || rec.state === 'new') {
+        st.newCount++;
+      } else if (rec.state === 'learning' || rec.state === 'relearning') {
+        st.learningCount++;
+      } else if (rec.due <= now) {
+        st.reviewDueCount++;
+      } else {
+        st.scheduledCount++;
+        if (rec.due < st.nextDueAt) st.nextDueAt = rec.due;
+      }
     }
-    return n;
+    st.dueTotal = st.newCount + st.learningCount + st.reviewDueCount;
+    return st;
   }
 
   function rebuildStudyDeck(resetPos) {
     var all = allSentenceEntries();
+    var now = Date.now();
     var deck;
-    if (state.studyScope === 'all') {
-      deck = all;
-    } else if (state.studyScope === 'review') {
-      deck = all.filter(function (it) {
-        var st = studyLog[it.key];
-        return st && (st.rating === 'bad' || st.rating === 'warn');
+    if (state.studyScope === 'fsrs') {
+      var learning = [], dueRev = [], fresh = [];
+      all.forEach(function (it) {
+        var rec = studyLog[it.key];
+        if (!rec || rec.state === 'new') fresh.push(it);
+        else if (rec.state === 'learning' || rec.state === 'relearning') learning.push({ it: it, due: rec.due || 0 });
+        else if (rec.due <= now) dueRev.push({ it: it, due: rec.due || 0 });
       });
+      learning.sort(function (a, b) { return a.due - b.due; });
+      dueRev.sort(function (a, b) { return a.due - b.due; });
+      deck = learning.map(function (x) { return x.it; })
+        .concat(dueRev.map(function (x) { return x.it; }))
+        .concat(fresh);
+    } else if (state.studyScope === 'all') {
+      deck = all;
     } else {
       deck = all.filter(function (it) { return it.yearId === state.yearId; });
     }
@@ -1442,7 +2210,7 @@ table.vtable tbody tr:hover{background:#fbf7f1}
       state.studyRevealed = false;
       state.studyExtraOpen = false;
       state.studyDone = false;
-      state.studySessionCounts = { good: 0, warn: 0, bad: 0 };
+      state.studySessionCounts = { again: 0, hard: 0, good: 0, easy: 0 };
     }
   }
 
@@ -1547,22 +2315,6 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     });
   }
 
-  function renderChunksHtml(sent) {
-    var chunks = sent && Array.isArray(sent.chunks) ? sent.chunks : [];
-    if (!chunks.length) {
-      return '<span class="chunk-pill role-c">' + esc(sent ? sent.en : '') + '</span>';
-    }
-    return chunks.map(function (pair) {
-      var text = pair[0] || '';
-      var role = pair[1] || 'c';
-      var roleTitle = ROLE_LABELS[role] || '意群';
-      var inner = text.split('/').map(function (part) {
-        return esc(part.trim());
-      }).join('<span class="chunk-slash">/</span>');
-      return '<span class="chunk-pill role-' + esc(role) + '" title="' + esc(roleTitle) + '">' + inner + '</span>';
-    }).join('');
-  }
-
   function renderStudyView() {
     closeWordPop();
     var box = $('view-study');
@@ -1570,49 +2322,41 @@ table.vtable tbody tr:hover{background:#fbf7f1}
 
     var ex = currentExam();
     var yearCount = ex ? ex.sentences.length : 0;
-    var totalAll = allSentenceEntries().length;
-    var reviewCount = countReviewPool();
-
-    // Compute mastery breakdown across current deck
+    var allEntries = allSentenceEntries();
+    var fs = computeFsrsStats(allEntries);
     var deck = state.studyDeck || [];
-    var cGood = 0, cWarn = 0, cBad = 0;
-    for (var i = 0; i < deck.length; i++) {
-      var r = studyLog[deck[i].key];
-      if (!r) continue;
-      if (r.rating === 'good') cGood++;
-      else if (r.rating === 'warn') cWarn++;
-      else if (r.rating === 'bad') cBad++;
-    }
 
     var barHtml =
       '<div class="study-bar">' +
         '<div class="study-bar-left">' +
-          '<div class="seg" role="tablist" aria-label="学习范围">' +
+          '<div class="seg" role="tablist" aria-label="闪卡队列">' +
+            '<button type="button" data-study-scope="fsrs" class="' + (state.studyScope === 'fsrs' ? 'active' : '') + '">今日复习 (' + fs.dueTotal + ')</button>' +
             '<button type="button" data-study-scope="year" class="' + (state.studyScope === 'year' ? 'active' : '') + '">本年 (' + yearCount + ')</button>' +
-            '<button type="button" data-study-scope="all" class="' + (state.studyScope === 'all' ? 'active' : '') + '">全部六年 (' + totalAll + ')</button>' +
-            '<button type="button" data-study-scope="review" class="' + (state.studyScope === 'review' ? 'active' : '') + '">待攻克 (' + reviewCount + ')</button>' +
+            '<button type="button" data-study-scope="all" class="' + (state.studyScope === 'all' ? 'active' : '') + '">全部 (' + allEntries.length + ')</button>' +
           '</div>' +
           '<button type="button" class="tbtn' + (state.studyShuffle ? ' active' : '') + '" data-study-shuffle="1" style="padding:5px 10px;font-size:12px">' +
             (state.studyShuffle ? '已乱序' : '乱序') +
           '</button>' +
         '</div>' +
         '<div class="study-bar-right">' +
-          '<span class="study-stats">' +
-            '<span>全对 <b class="st-g">' + cGood + '</b></span>' +
-            '<span>有误 <b class="st-w">' + cWarn + '</b></span>' +
-            '<span>不懂 <b class="st-b">' + cBad + '</b></span>' +
+          '<span class="study-stats" title="FSRS 记忆队列实时统计">' +
+            '<span>新学 <b style="color:var(--blue)">' + fs.newCount + '</b></span>' +
+            '<span>学习中 <b class="st-w">' + fs.learningCount + '</b></span>' +
+            '<span>待复习 <b class="st-g">' + fs.reviewDueCount + '</b></span>' +
+            '<span>已排期 <b>' + fs.scheduledCount + '</b></span>' +
           '</span>' +
         '</div>' +
       '</div>';
 
     if (!deck.length) {
+      var nextWait = isFinite(fs.nextDueAt) ? ('下一张卡片将在 ' + FSRS.formatInterval(Math.max(60000, fs.nextDueAt - Date.now())) + ' 后到期。') : '';
       box.innerHTML = barHtml +
         '<div class="study-card study-done">' +
-          '<h3>' + (state.studyScope === 'review' ? '太棒了，目前没有待攻克的句子！' : '暂无可学习句子') + '</h3>' +
-          '<p>' + (state.studyScope === 'review' ? '你在学习中标记为「1-2 处有误」或「多处不懂」的句子会自动收集到这里，方便集中二刷。' : '请先选择一个真题年份开始单句学习。') + '</p>' +
+          '<h3>今日 FSRS 复习队列已清空！</h3>' +
+          '<p>全部到期句子都已按遗忘曲线安排好下次复习。' + esc(nextWait) + '</p>' +
           '<div class="study-done-actions">' +
-            '<button type="button" class="tbtn primary" data-study-scope="year">学习本年真题 (' + yearCount + ' 句)</button>' +
-            '<button type="button" class="tbtn" data-study-scope="all">学习全部六年 (' + totalAll + ' 句)</button>' +
+            '<button type="button" class="tbtn primary" data-study-scope="year">自由刷本年真题 (' + yearCount + ' 句)</button>' +
+            '<button type="button" class="tbtn" data-study-scope="all">提前复习全部六年 (' + allEntries.length + ' 句)</button>' +
           '</div>' +
         '</div>';
       return;
@@ -1623,20 +2367,20 @@ table.vtable tbody tr:hover{background:#fbf7f1}
 
     if (state.studyDone) {
       var sc = state.studySessionCounts;
-      var retryNeed = sc.warn + sc.bad;
+      var refreshedFs = computeFsrsStats(allEntries);
       box.innerHTML = barHtml + progHtml +
         '<div class="study-card study-done">' +
-          '<h3>本轮 ' + deck.length + ' 句学习完成！</h3>' +
-          '<p>持续把「有误 / 不懂」的句子反复过到一次看懂，考场遇到长难句就能条件反射切分出主干。</p>' +
+          '<h3>本轮闪卡学习完成！</h3>' +
+          '<p>FSRS 算法已根据你的作答反馈动态更新了每句的记忆稳定性与下次复习时间。</p>' +
           '<div class="study-done-stats">' +
-            '<span class="study-prev-rate r-good">全对 · ' + sc.good + ' 句</span>' +
-            '<span class="study-prev-rate r-warn">1-2 处有误 · ' + sc.warn + ' 句</span>' +
-            '<span class="study-prev-rate r-bad">多处不懂 · ' + sc.bad + ' 句</span>' +
+            '<span class="fsrs-pill st-review">良好/简单 · ' + (sc.good + sc.easy) + ' 次</span>' +
+            '<span class="fsrs-pill st-learning">困难 · ' + sc.hard + ' 次</span>' +
+            '<span class="study-prev-rate r-bad">重来 · ' + sc.again + ' 次</span>' +
           '</div>' +
           '<div class="study-done-actions">' +
-            (retryNeed ? '<button type="button" class="tbtn primary" data-study-scope="review">专项复习未全对 (' + countReviewPool() + ' 句)</button>' : '') +
-            '<button type="button" class="tbtn' + (retryNeed ? '' : ' primary') + '" data-study-restart="1">再刷一遍本组</button>' +
-            (state.studyScope === 'year' ? '<button type="button" class="tbtn" data-study-scope="all">挑战全部六年 (48 句)</button>' : '') +
+            (refreshedFs.dueTotal ? '<button type="button" class="tbtn primary" data-study-scope="fsrs">继续今日队列 (' + refreshedFs.dueTotal + ' 句)</button>' : '') +
+            '<button type="button" class="tbtn' + (refreshedFs.dueTotal ? '' : ' primary') + '" data-study-restart="1">再刷一遍本组</button>' +
+            '<button type="button" class="tbtn" data-study-scope="all">浏览全部六年 (48 句)</button>' +
           '</div>' +
         '</div>';
       return;
@@ -1644,29 +2388,32 @@ table.vtable tbody tr:hover{background:#fbf7f1}
 
     var entry = deck[state.studyPos];
     var s = entry.sent;
-    var prevRec = studyLog[entry.key];
-    var prevBadge = prevRec
-      ? ('<span class="study-prev-rate r-' + prevRec.rating + '">上次：' + RATING_LABELS[prevRec.rating] + '</span>')
-      : '';
+    var cardRec = studyLog[entry.key];
+    var cardState = (cardRec && cardRec.state) ? cardRec.state : 'new';
+    var fsrsPillText = STATE_LABELS[cardState] || '新卡';
+    if (cardRec && cardRec.stability && cardState === 'review') {
+      fsrsPillText += ' · 稳定 ' + cardRec.stability.toFixed(1) + '天';
+    }
+    var fsrsPillHtml = '<span class="fsrs-pill st-' + esc(cardState) + '" title="FSRS 记忆状态与稳定性">' + esc(fsrsPillText) + '</span>';
 
     var gradSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>';
     var speakSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
     var prevSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
     var nextSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
     var cnSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>';
-    var splitSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 11 15.5 7"/><path d="M8.5 13 15.5 17"/></svg>';
+    var splitSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>';
 
     var topHtml =
       '<div class="study-card-top">' +
         '<div class="study-top-left">' +
           '<span class="study-year-badge">' + gradSvg + '<span>' + entry.year + ' 真题</span></span>' +
-          '<span class="study-counter">第 ' + (state.studyPos + 1) + ' / ' + deck.length + ' 句</span>' +
-          prevBadge +
+          '<span class="study-counter">第 ' + (state.studyPos + 1) + ' / ' + deck.length + ' 张</span>' +
+          fsrsPillHtml +
         '</div>' +
         '<div class="study-top-right">' +
           '<button type="button" class="study-ico-btn" data-study-speak="1" title="朗读整句">' + speakSvg + '<span>朗读</span></button>' +
-          '<button type="button" class="study-ico-btn sq" data-study-nav="-1" title="上一句 (←)" aria-label="上一句"' + (state.studyPos <= 0 ? ' disabled' : '') + '>' + prevSvg + '</button>' +
-          '<button type="button" class="study-ico-btn sq" data-study-nav="1" title="下一句 (→)" aria-label="下一句"' + (state.studyPos >= deck.length - 1 ? ' disabled' : '') + '>' + nextSvg + '</button>' +
+          '<button type="button" class="study-ico-btn sq" data-study-nav="-1" title="上一张 (←)" aria-label="上一张"' + (state.studyPos <= 0 ? ' disabled' : '') + '>' + prevSvg + '</button>' +
+          '<button type="button" class="study-ico-btn sq" data-study-nav="1" title="下一张 (→)" aria-label="下一张"' + (state.studyPos >= deck.length - 1 ? ' disabled' : '') + '>' + nextSvg + '</button>' +
         '</div>' +
       '</div>';
 
@@ -1678,10 +2425,10 @@ table.vtable tbody tr:hover{background:#fbf7f1}
         '<div class="study-front" data-study-reveal="1" role="button" tabindex="0">' +
           '<div class="sf-lines">' +
             '<div class="sf-line"><span>读懂这句话！</span></div>' +
-            '<div class="sf-line sub"><span>领会意思（不翻译更棒）</span></div>' +
-            '<div class="sf-line sub"><span class="sf-sos">SOS</span><span>遇到生词别慌！点它！</span></div>' +
+            '<div class="sf-line sub"><span>先在脑中抓出主干、理清修饰关系（不逐字硬译）</span></div>' +
+            '<div class="sf-line sub"><span class="sf-sos">SOS</span><span>遇到生词别慌！直接点上方虚线单词查义</span></div>' +
           '</div>' +
-          '<span class="sf-reveal-cue"><span>点击显示答案</span><span class="sf-kbd">Space</span></span>' +
+          '<span class="sf-reveal-cue"><span>点击显示长难句批注与答案</span><span class="sf-kbd">Space</span></span>' +
         '</div>';
     } else {
       var noteVal = (notes[entry.key] && notes[entry.key].text) ? notes[entry.key].text : '';
@@ -1689,29 +2436,21 @@ table.vtable tbody tr:hover{background:#fbf7f1}
       var tagsHtml = (s.structures || []).map(function (st) {
         return '<button type="button" class="stag" data-jump-struct="' + esc(st) + '">' + esc(st) + '</button>';
       }).join('');
+      var ivl = FSRS.preview(cardRec, Date.now());
 
       bodyHtml =
         '<div class="study-back">' +
           '<div class="sb-sec">' +
-            '<div class="sb-head"><span class="sb-label">' + cnSvg + '<span>中文</span></span></div>' +
-            '<p class="sb-cn">' + esc(s.cn) + '</p>' +
+            '<div class="sb-head"><span class="sb-label">' + splitSvg + '<span>长难句批注（主干 · 从句 · 难点）</span></span></div>' +
+            renderSentenceAnalysisHtml(s, { trunk: state.studyTrunk, slashes: state.studySlashes }) +
           '</div>' +
           '<div class="sb-sec">' +
-            '<div class="sb-head">' +
-              '<span class="sb-label">' + splitSvg + '<span>句子拆解</span></span>' +
-              '<div class="chunk-legend" aria-label="成分图例">' +
-                '<span><i class="cl-dot role-s"></i>主</span>' +
-                '<span><i class="cl-dot role-v"></i>谓</span>' +
-                '<span><i class="cl-dot role-o"></i>宾/表</span>' +
-                '<span><i class="cl-dot role-attr"></i>定</span>' +
-                '<span><i class="cl-dot role-adv"></i>状</span>' +
-              '</div>' +
-            '</div>' +
-            '<div class="study-chunks">' + renderChunksHtml(s) + '</div>' +
+            '<div class="sb-head"><span class="sb-label">' + cnSvg + '<span>参考译文</span></span></div>' +
+            '<p class="sb-cn">' + esc(s.cn) + '</p>' +
           '</div>' +
           '<div class="study-extra-bar">' +
             '<button type="button" class="study-extra-toggle" data-study-extra="1">' +
-              '<span>' + (state.studyExtraOpen ? '收起结构点拨与本句笔记 ▴' : ('展开结构点拨与本句笔记' + (hasNote ? '（含笔记）' : '') + ' ▾')) + '</span>' +
+              '<span>' + (state.studyExtraOpen ? '收起文字点拨与本句笔记 ▴' : ('展开文字点拨与本句笔记' + (hasNote ? '（含笔记）' : '') + ' ▾')) + '</span>' +
             '</button>' +
             (state.studyExtraOpen ? (
               '<div class="study-extra-box">' +
@@ -1728,30 +2467,46 @@ table.vtable tbody tr:hover{background:#fbf7f1}
             ) : '') +
           '</div>' +
           '<div class="study-rate-tray">' +
-            '<button type="button" class="rate-btn r-good" data-study-rate="good"><span>全对</span><span class="rk">1</span></button>' +
-            '<button type="button" class="rate-btn r-warn" data-study-rate="warn"><span>1-2 处有误</span><span class="rk">2</span></button>' +
-            '<button type="button" class="rate-btn r-bad" data-study-rate="bad"><span>多处不懂</span><span class="rk">3</span></button>' +
+            '<button type="button" class="rate-btn r-again" data-study-rate="again"><span class="rate-top"><span>重来</span><span class="rk">1</span></span><span class="rate-int">' + esc(ivl.again) + '</span></button>' +
+            '<button type="button" class="rate-btn r-hard" data-study-rate="hard"><span class="rate-top"><span>困难</span><span class="rk">2</span></span><span class="rate-int">' + esc(ivl.hard) + '</span></button>' +
+            '<button type="button" class="rate-btn r-good" data-study-rate="good"><span class="rate-top"><span>良好</span><span class="rk">3</span></span><span class="rate-int">' + esc(ivl.good) + '</span></button>' +
+            '<button type="button" class="rate-btn r-easy" data-study-rate="easy"><span class="rate-top"><span>简单</span><span class="rk">4</span></span><span class="rate-int">' + esc(ivl.easy) + '</span></button>' +
           '</div>' +
         '</div>';
     }
 
     box.innerHTML = barHtml + progHtml +
       '<article class="study-card">' + topHtml + enHtml + bodyHtml + '</article>' +
-      '<div class="study-kbd-hint">快捷键：Space 显示答案 · 1 / 2 / 3 掌握度自评 · ← / → 切换句子 · 点击英文单词查词</div>';
+      '<div class="study-kbd-hint">快捷键：Space 显示答案 · 1 重来 / 2 困难 / 3 良好 / 4 简单（FSRS 排期）· ← / → 切卡</div>';
   }
 
   function rateCurrentSentence(rating) {
     var deck = state.studyDeck || [];
     var entry = deck[state.studyPos];
     if (!entry) return;
-    saveStudyRating(entry.key, rating);
+    var now = Date.now();
+    var nextCard = FSRS.schedule(studyLog[entry.key], rating, now);
+    saveStudyCard(entry.key, nextCard);
     state.studySessionCounts[rating] = (state.studySessionCounts[rating] || 0) + 1;
+
+    // Intra-day re-queue for 'again' / short 'learning' cards so they return within the same session
+    if (nextCard.state === 'learning' || nextCard.state === 'relearning') {
+      var insertAt = Math.min(deck.length, state.studyPos + (rating === 'again' ? 3 : 5));
+      deck.splice(insertAt, 0, entry);
+    }
+
     state.studyRevealed = false;
     state.studyExtraOpen = false;
     if (state.studyPos + 1 < deck.length) {
       state.studyPos++;
     } else {
       state.studyDone = true;
+    }
+    // Refresh due badge in exam-head too
+    var modeBtn = $('mode-study');
+    if (modeBtn) {
+      var st = computeFsrsStats();
+      modeBtn.innerHTML = '<span>单句闪卡</span>' + (st.dueTotal ? (' <span class="due-badge" title="今日待学与待复习">' + st.dueTotal + '</span>') : '');
     }
     renderStudyView();
   }
@@ -2063,6 +2818,12 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     if (ex) renderSentencesView(ex);
   };
 
+  $('btn-toggle-sa').onclick = function () {
+    state.sentShowSA = !state.sentShowSA;
+    var ex = currentExam();
+    if (ex) renderSentencesView(ex);
+  };
+
   $('sent-list').addEventListener('click', function (e) {
     var stag = e.target.closest ? e.target.closest('.stag') : null;
     if (stag && stag.dataset.jumpStruct) {
@@ -2179,9 +2940,10 @@ table.vtable tbody tr:hover{background:#fbf7f1}
       e.preventDefault();
       state.studyRevealed = true;
       renderStudyView();
-    } else if (state.studyRevealed && (e.key === '1' || e.key === '2' || e.key === '3')) {
+    } else if (state.studyRevealed && (e.key === '1' || e.key === '2' || e.key === '3' || e.key === '4')) {
       e.preventDefault();
-      rateCurrentSentence(e.key === '1' ? 'good' : (e.key === '2' ? 'warn' : 'bad'));
+      var rMap = { '1': 'again', '2': 'hard', '3': 'good', '4': 'easy' };
+      rateCurrentSentence(rMap[e.key]);
     } else if (e.key === 'ArrowLeft' && state.studyPos > 0) {
       e.preventDefault();
       state.studyPos--;
@@ -2244,6 +3006,8 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     }, { passive: true });
   })();
 
+  bindSentenceAnalysisInteractions($('view-study'));
+  bindSentenceAnalysisInteractions($('sent-list'));
   renderGuide();
   renderExam();
 })();

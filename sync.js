@@ -106,11 +106,43 @@
     Object.keys(raw).forEach(function (k) {
       var v = raw[k];
       if (!v || typeof v !== 'object') return;
-      var r = v.rating;
-      if (r !== 'good' && r !== 'warn' && r !== 'bad') return;
       var ts = toTs(v.updatedAt, fallbackTs || 1);
-      var count = Math.max(1, Number(v.count) || 1);
-      out[k] = { rating: r, count: count, updatedAt: ts };
+      // Migrate legacy 3-tier ratings (good/warn/bad) into FSRS card schema
+      var rawRating = v.rating;
+      var rating = rawRating === 'warn' ? 'hard' : (rawRating === 'bad' ? 'again' : rawRating);
+      if (rating !== 'again' && rating !== 'hard' && rating !== 'good' && rating !== 'easy') {
+        if (!v.state) return;
+        rating = 'good';
+      }
+      var st = v.state;
+      if (st !== 'new' && st !== 'learning' && st !== 'review' && st !== 'relearning') {
+        st = (rating === 'again' || rating === 'hard') ? 'learning' : 'review';
+      }
+      var reps = Math.max(0, Number(v.reps !== undefined ? v.reps : v.count) || 0);
+      var lapses = Math.max(0, Number(v.lapses) || (rating === 'again' ? 1 : 0));
+      var stability = Number(v.stability);
+      if (!isFinite(stability) || stability < 0) {
+        stability = rating === 'again' ? 0.4 : (rating === 'hard' ? 1.2 : (rating === 'easy' ? 4 : 1.8));
+      }
+      var difficulty = Number(v.difficulty);
+      if (!isFinite(difficulty) || difficulty <= 0) {
+        difficulty = rating === 'again' ? 7.2 : (rating === 'hard' ? 6.0 : (rating === 'easy' ? 3.5 : 5.0));
+      }
+      var scheduledDays = Math.max(0, Number(v.scheduledDays) || 0);
+      var lastReview = toTs(v.lastReview, ts);
+      var due = toTs(v.due, lastReview + Math.round(scheduledDays * 86400000));
+      out[k] = {
+        state: st,
+        due: due,
+        stability: Math.round(stability * 1000) / 1000,
+        difficulty: Math.round(Math.min(10, Math.max(1, difficulty)) * 1000) / 1000,
+        scheduledDays: Math.round(scheduledDays * 1000) / 1000,
+        reps: reps,
+        lapses: lapses,
+        lastReview: lastReview,
+        rating: rating,
+        updatedAt: ts
+      };
     });
     return out;
   }
@@ -585,10 +617,17 @@
       var sa = a && a[k], sb = b && b[k];
       if (!sa) { out[k] = sb; return; }
       if (!sb) { out[k] = sa; return; }
-      var latest = sb.updatedAt > sa.updatedAt ? sb : sa;
+      var win = sb.updatedAt > sa.updatedAt ? sb : (sa.updatedAt > sb.updatedAt ? sa : ((sb.reps || 0) >= (sa.reps || 0) ? sb : sa));
       out[k] = {
-        rating: latest.rating,
-        count: Math.max(sa.count || 1, sb.count || 1),
+        state: win.state,
+        due: win.due,
+        stability: win.stability,
+        difficulty: win.difficulty,
+        scheduledDays: win.scheduledDays,
+        reps: Math.max(sa.reps || 0, sb.reps || 0),
+        lapses: Math.max(sa.lapses || 0, sb.lapses || 0),
+        lastReview: Math.max(sa.lastReview || 0, sb.lastReview || 0),
+        rating: win.rating,
         updatedAt: Math.max(sa.updatedAt || 0, sb.updatedAt || 0)
       };
     });
