@@ -311,6 +311,247 @@ h1{font-size:clamp(24px,3.4vw,34px);margin:12px 0 0;letter-spacing:-.02em;line-h
 }
 .sent-cn-toggle:hover{color:var(--accent)}
 
+/* Single-Sentence Flashcard Study Mode */
+.study-shell{max-width:800px;margin:0 auto}
+.study-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.study-bar-left,.study-bar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.study-stats{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;
+}
+.study-stats b{font-weight:750}
+.study-stats .st-g{color:var(--ok)}
+.study-stats .st-w{color:#c26a12}
+.study-stats .st-b{color:var(--warn)}
+.study-prog{
+  height:4px;border-radius:99px;background:rgba(45,34,22,.09);overflow:hidden;margin-bottom:16px;
+}
+.study-prog-fill{
+  height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#c96a1c,#a84a0c);transition:width .28s ease;
+}
+
+.study-card{
+  position:relative;
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:28px 32px 26px;box-shadow:var(--shadow-md);
+}
+.study-card-top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.study-top-left,.study-top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.study-year-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:700;color:var(--blue);
+  background:var(--blue-soft);border:1px solid var(--blue-border);
+  padding:4px 11px;border-radius:99px;white-space:nowrap;
+}
+.study-counter{
+  font-size:12px;font-weight:650;color:var(--light);font-variant-numeric:tabular-nums;
+}
+.study-prev-rate{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11.5px;font-weight:650;padding:3px 9px;border-radius:99px;border:1px solid transparent;
+}
+.study-prev-rate.r-good{background:var(--ok-soft);color:var(--ok);border-color:var(--ok-border)}
+.study-prev-rate.r-warn{background:#fef5e7;color:#b45309;border-color:#f2d29b}
+.study-prev-rate.r-bad{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-border)}
+.study-ico-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  height:30px;padding:0 10px;border-radius:8px;
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;
+  transition:all .15s;box-shadow:var(--shadow-sm);
+}
+.study-ico-btn:hover:not(:disabled){color:var(--ink);border-color:var(--line-strong);background:var(--subtle)}
+.study-ico-btn:disabled{opacity:.38;cursor:not-allowed}
+.study-ico-btn.sq{width:30px;padding:0}
+.study-ico-btn.speaking{color:var(--accent);border-color:var(--accent-border);background:var(--accent-soft)}
+
+.study-en{
+  font-family:var(--sans);font-size:clamp(19px,2.2vw,22.5px);line-height:1.95;
+  color:#1f242c;margin:0;letter-spacing:-.005em;word-spacing:.03em;
+}
+.study-word{
+  display:inline;padding:1px 1px 2px;margin:0;border:0;background:transparent;
+  font:inherit;color:inherit;cursor:pointer;border-radius:4px;
+  border-bottom:1.5px dashed rgba(36,82,138,.42);
+  transition:background .14s,border-color .14s,color .14s;
+}
+.study-word:hover{background:var(--blue-soft);border-bottom-color:var(--blue);color:#143661}
+.study-word.active{background:var(--accent-soft);border-bottom-color:var(--accent);color:var(--accent)}
+
+/* Word Lookup Popover */
+@keyframes popFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.study-word-pop{
+  position:fixed;z-index:120;width:min(320px,calc(100vw - 24px));
+  background:var(--card);border:1px solid var(--line-strong);border-radius:14px;
+  padding:13px 15px;box-shadow:var(--shadow-lg);animation:popFade .14s ease-out;
+}
+.wp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.wp-term{font-family:var(--serif);font-size:16px;font-weight:750;color:var(--ink)}
+.wp-actions{display:flex;align-items:center;gap:4px}
+.wp-btn{
+  width:26px;height:26px;border-radius:7px;border:1px solid var(--line);
+  background:var(--subtle);color:var(--muted);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;transition:all .14s;
+}
+.wp-btn:hover{color:var(--ink);border-color:var(--line-strong);background:#fff}
+.wp-ctx-box{
+  background:#fbf5eb;border:1px solid var(--accent-border);border-radius:10px;
+  padding:8px 10px;margin-bottom:8px;
+}
+.wp-ctx-tag{
+  display:inline-block;font-size:10.5px;font-weight:750;color:var(--accent);
+  margin-bottom:3px;letter-spacing:.03em;
+}
+.wp-ctx-phrase{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--ink)}
+.wp-ctx-mean{font-size:13px;color:var(--ink);margin-top:2px;line-height:1.55}
+.wp-ctx-tip{font-size:11.5px;color:var(--accent);margin-top:4px;line-height:1.5}
+.wp-base{font-size:13px;color:var(--muted);line-height:1.6}
+.wp-base b{color:var(--ink);font-weight:650}
+
+/* Front (Unrevealed) Prompt */
+.study-front{
+  margin-top:24px;padding:38px 20px 30px;border-radius:16px;
+  border:1px dashed var(--line-strong);background:linear-gradient(180deg,rgba(246,240,230,.32) 0%,rgba(246,240,230,.62) 100%);
+  text-align:center;cursor:pointer;transition:border-color .18s,background .18s;
+  user-select:none;
+}
+.study-front:hover{border-color:var(--accent-border);background:linear-gradient(180deg,rgba(251,245,235,.55) 0%,rgba(246,240,230,.85) 100%)}
+.sf-lines{display:flex;flex-direction:column;align-items:center;gap:11px;margin-bottom:22px}
+.sf-line{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:15.5px;font-weight:750;color:#8e4c14;line-height:1.45;
+}
+.sf-line.sub{font-size:14.5px;color:#99581f}
+.sf-sos{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:800;letter-spacing:.04em;
+  padding:2px 6px;border-radius:5px;color:#fff;
+  background:linear-gradient(180deg,#e04b68 0%,#c73350 100%);
+}
+.sf-reveal-cue{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:13px;font-weight:650;color:var(--blue);
+  padding:6px 14px;border-radius:99px;background:#fff;border:1px solid var(--blue-border);
+  box-shadow:var(--shadow-sm);transition:all .15s;
+}
+.study-front:hover .sf-reveal-cue{border-color:var(--blue);transform:translateY(-1px)}
+.sf-kbd{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:10.5px;font-weight:700;color:var(--light);
+  background:var(--subtle);border:1px solid var(--line);border-radius:5px;padding:1px 5px;
+}
+
+/* Back (Revealed) Answer & Syntactic Chunk Breakdown */
+.study-back{
+  margin-top:22px;padding-top:20px;border-top:1px solid var(--line);
+  animation:popFade .18s ease-out;
+}
+.sb-sec{margin-bottom:18px}
+.sb-sec:last-of-type{margin-bottom:0}
+.sb-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.sb-label{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13.5px;font-weight:800;color:var(--ink);
+}
+.sb-label svg{color:var(--blue)}
+.sb-cn{
+  margin:0;font-size:16px;line-height:1.85;color:#2b251f;font-weight:500;
+}
+.chunk-legend{
+  display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;
+  font-size:11px;color:var(--light);font-weight:600;
+}
+.chunk-legend span{display:inline-flex;align-items:center;gap:4px}
+.cl-dot{width:8px;height:8px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.08)}
+.cl-dot.role-s{background:#fef5cc}
+.cl-dot.role-v{background:#dcf4e6}
+.cl-dot.role-o{background:#fce4e1}
+.cl-dot.role-attr{background:#f4e3fa}
+.cl-dot.role-adv{background:#e4ebfc}
+
+.study-chunks{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chunk-pill{
+  display:inline-flex;align-items:center;flex-wrap:wrap;
+  font-size:14px;line-height:1.45;font-weight:550;
+  padding:6px 12px;border-radius:10px;border:1px solid transparent;
+  transition:transform .14s;
+}
+.chunk-pill:hover{transform:translateY(-1px)}
+.chunk-pill.role-s{background:#fef6d2;border-color:#ebda8e;color:#3d300f}
+.chunk-pill.role-v{background:#dff5e9;border-color:#a8dcb9;color:#144428}
+.chunk-pill.role-o{background:#fde7e5;border-color:#f0b9b4;color:#5a1d19}
+.chunk-pill.role-attr{background:#f5e5fb;border-color:#dcb9e8;color:#462058}
+.chunk-pill.role-adv{background:#e6ecfc;border-color:#bac8ef;color:#1f3364}
+.chunk-pill.role-c{background:#f2ece2;border-color:#d9cebc;color:#574a3c}
+.chunk-slash{color:#3567a8;font-weight:800;margin:0 4px;opacity:.82}
+
+.study-extra-bar{margin-top:16px}
+.study-extra-toggle{
+  display:inline-flex;align-items:center;gap:6px;
+  border:0;background:transparent;padding:4px 2px;cursor:pointer;
+  font-family:inherit;font-size:12.5px;font-weight:650;color:var(--muted);transition:color .14s;
+}
+.study-extra-toggle:hover{color:var(--accent)}
+.study-extra-box{
+  margin-top:10px;padding:13px 15px;border-radius:13px;
+  background:var(--subtle);border:1px solid var(--line);
+}
+
+/* Floating 3-Button Self-Rating Tray (aligned with reference screenshot) */
+.study-rate-tray{
+  margin-top:24px;padding:10px;border-radius:18px;
+  background:#fff;border:1px solid var(--line);
+  box-shadow:0 6px 24px -10px rgba(45,30,14,.18),var(--shadow-sm);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+}
+.rate-btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:0;border-radius:12px;padding:13px 14px;cursor:pointer;
+  font-family:inherit;font-size:15px;font-weight:750;color:#fff;
+  letter-spacing:.02em;transition:transform .14s ease,filter .14s ease,box-shadow .14s ease;
+}
+.rate-btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.rate-btn:active{transform:translateY(0) scale(.985)}
+.rate-btn.r-good{
+  background:linear-gradient(180deg,#52b61a 0%,#3e9c0f 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 10px -3px rgba(62,156,15,.45);
+}
+.rate-btn.r-warn{
+  background:linear-gradient(180deg,#f09c3b 0%,#de8422 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 10px -3px rgba(222,132,34,.45);
+}
+.rate-btn.r-bad{
+  background:linear-gradient(180deg,#fa6b57 0%,#e5523d 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 10px -3px rgba(229,82,61,.45);
+}
+.rate-btn .rk{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:11px;font-weight:700;padding:1px 5px;border-radius:5px;
+  background:rgba(255,255,255,.22);color:#fff;
+}
+.study-kbd-hint{
+  margin-top:12px;text-align:center;font-size:12px;color:var(--light);
+}
+.study-done{
+  text-align:center;padding:28px 16px 20px;
+}
+.study-done h3{margin:0 0 8px;font-size:20px;font-weight:800;color:var(--ink)}
+.study-done p{margin:0 0 18px;font-size:13.5px;color:var(--muted);line-height:1.7}
+.study-done-stats{
+  display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:22px;
+}
+.study-done-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
 /* Per-question & Per-sentence Notes (aligned with reading.html) */
 .q-note{border-top:1px dashed var(--line-strong);margin-top:15px;padding-top:12px}
 .q-note-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
@@ -542,6 +783,10 @@ table.vtable tbody tr:hover{background:#fbf7f1}
   .year-strip{grid-template-columns:repeat(2,1fr);gap:8px}
   .panel-card,.exam-head,.sent-card,.struct-card,.clinic-card{padding:16px 15px;border-radius:14px}
   .freq-row{grid-template-columns:96px 1fr 58px;gap:8px}
+  .study-card{padding:20px 16px 18px;border-radius:16px}
+  .study-rate-tray{grid-template-columns:1fr;gap:8px}
+  .rate-btn .rk,.study-kbd-hint{display:none}
+  .chunk-legend{display:none}
 }
 </style>
 </head>
@@ -647,6 +892,9 @@ table.vtable tbody tr:hover{background:#fbf7f1}
       </div>
       <div class="sent-list" id="sent-list"></div>
     </div>
+
+    <!-- Single-sentence interactive flashcard study view -->
+    <div id="view-study" class="study-shell" hidden></div>
   </section>
 
   <!-- BLOCK 2: SYNTAX & GRAMMAR ANALYSIS -->
@@ -814,14 +1062,24 @@ table.vtable tbody tr:hover{background:#fbf7f1}
 
   var drafts = Sync && Sync.loadTranslationDrafts ? Sync.loadTranslationDrafts() : {};
   var notes = Sync && Sync.loadTranslationNotes ? Sync.loadTranslationNotes() : {};
+  var studyLog = Sync && Sync.loadTranslationStudy ? Sync.loadTranslationStudy() : {};
+  var WORD_GLOSSARY = DATA.WORD_GLOSSARY || {};
   var SVG_NOTE_PEN = '<svg class="lucide" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>';
   var state = {
     mainTab: 'exams',      // 'exams' | 'grammar' | 'methods' | 'pitfalls'
     yearId: YEARS[0] ? YEARS[0].id : '',
-    examMode: 'full',      // 'full' | 'sentences'
+    examMode: 'full',      // 'full' | 'sentences' | 'study'
     refVisible: false,
     maskAll: false,
     unmasked: {},          // sentence index -> true when revealed while maskAll is true
+    studyScope: 'year',    // 'year' | 'all' | 'review'
+    studyShuffle: false,
+    studyDeck: [],
+    studyPos: 0,
+    studyRevealed: false,
+    studyExtraOpen: false,
+    studyDone: false,
+    studySessionCounts: { good: 0, warn: 0, bad: 0 },
     selectedFreq: '',
     clinicCat: '全部',
     checkedItems: {},
@@ -865,6 +1123,19 @@ table.vtable tbody tr:hover{background:#fbf7f1}
       Sync.markDirty();
     }
     updateYearStripDots();
+  }
+
+  function saveStudyRating(key, rating) {
+    var prev = studyLog[key];
+    studyLog[key] = {
+      rating: rating,
+      count: ((prev && prev.count) || 0) + 1,
+      updatedAt: Date.now()
+    };
+    if (Sync && Sync.saveTranslationStudy) {
+      Sync.saveTranslationStudy(studyLog);
+      Sync.markDirty();
+    }
   }
 
   function fmtTime(sec) {
@@ -959,6 +1230,7 @@ table.vtable tbody tr:hover{background:#fbf7f1}
           '<div class="seg" role="tablist" aria-label="练习模式">' +
             '<button id="mode-full" class="' + (state.examMode === 'full' ? 'active' : '') + '">全篇自测</button>' +
             '<button id="mode-sent" class="' + (state.examMode === 'sentences' ? 'active' : '') + '">逐句精析</button>' +
+            '<button id="mode-study" class="' + (state.examMode === 'study' ? 'active' : '') + '">单句精学</button>' +
           '</div>' +
           '<button class="tbtn' + (state.timerRunning ? ' active' : '') + '" id="btn-timer" title="点击开始/暂停 25 分钟考场倒计时">' +
             (state.timerRunning ? '暂停 ' : '计时 ') + fmtTime(state.timerSec) +
@@ -970,17 +1242,27 @@ table.vtable tbody tr:hover{background:#fbf7f1}
         (ex.highlights || []).map(function (h) { return '<span class="pill blue">' + esc(h) + '</span>'; }).join('') +
       '</div>';
 
-    $('mode-full').onclick = function () { state.examMode = 'full'; renderExam(); };
-    $('mode-sent').onclick = function () { state.examMode = 'sentences'; renderExam(); };
+    $('mode-full').onclick = function () { closeWordPop(); state.examMode = 'full'; renderExam(); };
+    $('mode-sent').onclick = function () { closeWordPop(); state.examMode = 'sentences'; renderExam(); };
+    $('mode-study').onclick = function () {
+      closeWordPop();
+      state.examMode = 'study';
+      rebuildStudyDeck(true);
+      renderExam();
+    };
     $('btn-timer').onclick = toggleTimer;
     $('btn-timer-reset').onclick = resetTimer;
 
     var isFull = state.examMode === 'full';
+    var isSent = state.examMode === 'sentences';
+    var isStudy = state.examMode === 'study';
     $('view-full').hidden = !isFull;
-    $('view-sentences').hidden = isFull;
+    $('view-sentences').hidden = !isSent;
+    $('view-study').hidden = !isStudy;
 
     if (isFull) renderFullView(ex);
-    else renderSentencesView(ex);
+    else if (isSent) renderSentencesView(ex);
+    else renderStudyView();
   }
 
   function renderFullView(ex) {
@@ -1062,6 +1344,416 @@ table.vtable tbody tr:hover{background:#fbf7f1}
       '</article>';
     }).join('');
     $('sent-list').innerHTML = html;
+  }
+
+  /* ---------- Single-Sentence Interactive Study Mode ---------- */
+  var ROLE_LABELS = {
+    s: '主语',
+    v: '谓语',
+    o: '宾语 / 表语',
+    attr: '定语 / 定语从句',
+    adv: '状语 / 状语从句',
+    c: '连接 / 过渡'
+  };
+  var RATING_LABELS = {
+    good: '全对',
+    warn: '1-2 处有误',
+    bad: '多处不懂'
+  };
+
+  var wordPopEl = null;
+  var activeWordBtn = null;
+
+  function closeWordPop() {
+    if (wordPopEl && wordPopEl.parentNode) wordPopEl.parentNode.removeChild(wordPopEl);
+    wordPopEl = null;
+    if (activeWordBtn) {
+      activeWordBtn.classList.remove('active');
+      activeWordBtn = null;
+    }
+  }
+
+  function speakEnglish(text, btnEl) {
+    if (!window.speechSynthesis) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.94;
+      if (btnEl) {
+        btnEl.classList.add('speaking');
+        u.onend = u.onerror = function () { btnEl.classList.remove('speaking'); };
+      }
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function allSentenceEntries() {
+    var list = [];
+    YEARS.forEach(function (y) {
+      (y.sentences || []).forEach(function (s, idx) {
+        list.push({
+          key: y.id + '::' + idx,
+          yearId: y.id,
+          year: y.year,
+          topic: y.topic,
+          idx: idx,
+          totalInYear: y.sentences.length,
+          sent: s
+        });
+      });
+    });
+    return list;
+  }
+
+  function countReviewPool() {
+    var all = allSentenceEntries();
+    var n = 0;
+    for (var i = 0; i < all.length; i++) {
+      var st = studyLog[all[i].key];
+      if (st && (st.rating === 'bad' || st.rating === 'warn')) n++;
+    }
+    return n;
+  }
+
+  function rebuildStudyDeck(resetPos) {
+    var all = allSentenceEntries();
+    var deck;
+    if (state.studyScope === 'all') {
+      deck = all;
+    } else if (state.studyScope === 'review') {
+      deck = all.filter(function (it) {
+        var st = studyLog[it.key];
+        return st && (st.rating === 'bad' || st.rating === 'warn');
+      });
+    } else {
+      deck = all.filter(function (it) { return it.yearId === state.yearId; });
+    }
+    if (state.studyShuffle && deck.length > 1) {
+      deck = deck.slice();
+      for (var i = deck.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+      }
+    }
+    state.studyDeck = deck;
+    if (resetPos || state.studyPos >= deck.length) {
+      state.studyPos = 0;
+      state.studyRevealed = false;
+      state.studyExtraOpen = false;
+      state.studyDone = false;
+      state.studySessionCounts = { good: 0, warn: 0, bad: 0 };
+    }
+  }
+
+  function tokenizeSentenceHtml(en) {
+    var re = /[A-Za-z0-9]+(?:['’][A-Za-z]+)*(?:-[A-Za-z]+)*/g;
+    var out = '';
+    var last = 0;
+    var m;
+    while ((m = re.exec(en)) !== null) {
+      if (m.index > last) out += esc(en.slice(last, m.index));
+      var raw = m[0];
+      var norm = raw.toLowerCase().replace(/’/g, "'");
+      out += '<button type="button" class="study-word" data-word="' + esc(norm) + '" data-raw="' + esc(raw) + '">' + esc(raw) + '</button>';
+      last = m.index + raw.length;
+    }
+    if (last < en.length) out += esc(en.slice(last));
+    return out;
+  }
+
+  function findSentenceVocabMatches(sent, normWord) {
+    var matches = [];
+    var list = (sent && sent.vocab) || [];
+    for (var i = 0; i < list.length; i++) {
+      var v = list[i];
+      var termNorm = String(v.term || '').toLowerCase().replace(/’/g, "'");
+      var toks = termNorm.match(/[a-z0-9]+(?:'[a-z]+)*(?:-[a-z]+)*/g) || [];
+      var hit = termNorm === normWord || toks.indexOf(normWord) !== -1;
+      if (!hit && normWord.length >= 4) {
+        for (var j = 0; j < toks.length; j++) {
+          if (toks[j].length >= 4 && (normWord.indexOf(toks[j]) === 0 || toks[j].indexOf(normWord) === 0)) {
+            hit = true;
+            break;
+          }
+        }
+      }
+      if (hit) matches.push(v);
+    }
+    return matches;
+  }
+
+  function openWordPop(btn, entry) {
+    if (activeWordBtn === btn) { closeWordPop(); return; }
+    closeWordPop();
+    activeWordBtn = btn;
+    btn.classList.add('active');
+
+    var normWord = btn.getAttribute('data-word') || '';
+    var rawWord = btn.getAttribute('data-raw') || normWord;
+    var vocabMatches = findSentenceVocabMatches(entry.sent, normWord);
+    var baseDef = WORD_GLOSSARY[normWord] || WORD_GLOSSARY[normWord.replace(/'s$/, '')] || '';
+
+    var ctxHtml = vocabMatches.map(function (v) {
+      return '<div class="wp-ctx-box">' +
+        '<div class="wp-ctx-tag">本句语境 / 考点</div>' +
+        '<div class="wp-ctx-phrase">' + esc(v.term) + '</div>' +
+        '<div class="wp-ctx-mean">' + esc(v.meaning) + '</div>' +
+        (v.tip ? '<div class="wp-ctx-tip">提示：' + esc(v.tip) + '</div>' : '') +
+      '</div>';
+    }).join('');
+
+    var baseHtml = baseDef
+      ? ('<div class="wp-base"><b>词典释义：</b>' + esc(baseDef) + '</div>')
+      : (vocabMatches.length ? '' : '<div class="wp-base">常见基础词，请结合句子语境理解。</div>');
+
+    var pop = document.createElement('div');
+    pop.className = 'study-word-pop';
+    pop.setAttribute('role', 'dialog');
+    pop.innerHTML =
+      '<div class="wp-head">' +
+        '<span class="wp-term">' + esc(rawWord) + '</span>' +
+        '<div class="wp-actions">' +
+          '<button type="button" class="wp-btn" data-wp-speak="1" title="朗读该词" aria-label="朗读该词">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>' +
+          '</button>' +
+          '<button type="button" class="wp-btn" data-wp-close="1" title="关闭" aria-label="关闭">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+      ctxHtml +
+      baseHtml;
+
+    document.body.appendChild(pop);
+    wordPopEl = pop;
+
+    var rect = btn.getBoundingClientRect();
+    var pw = pop.offsetWidth || 300;
+    var ph = pop.offsetHeight || 120;
+    var left = Math.max(12, Math.min(rect.left + rect.width / 2 - pw / 2, window.innerWidth - pw - 12));
+    var top = rect.bottom + 8;
+    if (top + ph > window.innerHeight - 12 && rect.top - ph - 8 > 12) {
+      top = rect.top - ph - 8;
+    }
+    pop.style.left = Math.round(left) + 'px';
+    pop.style.top = Math.round(top) + 'px';
+
+    pop.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (ev.target.closest('[data-wp-close]')) { closeWordPop(); return; }
+      var sp = ev.target.closest('[data-wp-speak]');
+      if (sp) speakEnglish(rawWord, sp);
+    });
+  }
+
+  function renderChunksHtml(sent) {
+    var chunks = sent && Array.isArray(sent.chunks) ? sent.chunks : [];
+    if (!chunks.length) {
+      return '<span class="chunk-pill role-c">' + esc(sent ? sent.en : '') + '</span>';
+    }
+    return chunks.map(function (pair) {
+      var text = pair[0] || '';
+      var role = pair[1] || 'c';
+      var roleTitle = ROLE_LABELS[role] || '意群';
+      var inner = text.split('/').map(function (part) {
+        return esc(part.trim());
+      }).join('<span class="chunk-slash">/</span>');
+      return '<span class="chunk-pill role-' + esc(role) + '" title="' + esc(roleTitle) + '">' + inner + '</span>';
+    }).join('');
+  }
+
+  function renderStudyView() {
+    closeWordPop();
+    var box = $('view-study');
+    if (!box) return;
+
+    var ex = currentExam();
+    var yearCount = ex ? ex.sentences.length : 0;
+    var totalAll = allSentenceEntries().length;
+    var reviewCount = countReviewPool();
+
+    // Compute mastery breakdown across current deck
+    var deck = state.studyDeck || [];
+    var cGood = 0, cWarn = 0, cBad = 0;
+    for (var i = 0; i < deck.length; i++) {
+      var r = studyLog[deck[i].key];
+      if (!r) continue;
+      if (r.rating === 'good') cGood++;
+      else if (r.rating === 'warn') cWarn++;
+      else if (r.rating === 'bad') cBad++;
+    }
+
+    var barHtml =
+      '<div class="study-bar">' +
+        '<div class="study-bar-left">' +
+          '<div class="seg" role="tablist" aria-label="学习范围">' +
+            '<button type="button" data-study-scope="year" class="' + (state.studyScope === 'year' ? 'active' : '') + '">本年 (' + yearCount + ')</button>' +
+            '<button type="button" data-study-scope="all" class="' + (state.studyScope === 'all' ? 'active' : '') + '">全部六年 (' + totalAll + ')</button>' +
+            '<button type="button" data-study-scope="review" class="' + (state.studyScope === 'review' ? 'active' : '') + '">待攻克 (' + reviewCount + ')</button>' +
+          '</div>' +
+          '<button type="button" class="tbtn' + (state.studyShuffle ? ' active' : '') + '" data-study-shuffle="1" style="padding:5px 10px;font-size:12px">' +
+            (state.studyShuffle ? '已乱序' : '乱序') +
+          '</button>' +
+        '</div>' +
+        '<div class="study-bar-right">' +
+          '<span class="study-stats">' +
+            '<span>全对 <b class="st-g">' + cGood + '</b></span>' +
+            '<span>有误 <b class="st-w">' + cWarn + '</b></span>' +
+            '<span>不懂 <b class="st-b">' + cBad + '</b></span>' +
+          '</span>' +
+        '</div>' +
+      '</div>';
+
+    if (!deck.length) {
+      box.innerHTML = barHtml +
+        '<div class="study-card study-done">' +
+          '<h3>' + (state.studyScope === 'review' ? '太棒了，目前没有待攻克的句子！' : '暂无可学习句子') + '</h3>' +
+          '<p>' + (state.studyScope === 'review' ? '你在学习中标记为「1-2 处有误」或「多处不懂」的句子会自动收集到这里，方便集中二刷。' : '请先选择一个真题年份开始单句学习。') + '</p>' +
+          '<div class="study-done-actions">' +
+            '<button type="button" class="tbtn primary" data-study-scope="year">学习本年真题 (' + yearCount + ' 句)</button>' +
+            '<button type="button" class="tbtn" data-study-scope="all">学习全部六年 (' + totalAll + ' 句)</button>' +
+          '</div>' +
+        '</div>';
+      return;
+    }
+
+    var pct = state.studyDone ? 100 : Math.round(((state.studyPos + (state.studyRevealed ? 0.5 : 0)) / deck.length) * 100);
+    var progHtml = '<div class="study-prog"><div class="study-prog-fill" style="width:' + Math.min(100, Math.max(4, pct)) + '%"></div></div>';
+
+    if (state.studyDone) {
+      var sc = state.studySessionCounts;
+      var retryNeed = sc.warn + sc.bad;
+      box.innerHTML = barHtml + progHtml +
+        '<div class="study-card study-done">' +
+          '<h3>本轮 ' + deck.length + ' 句学习完成！</h3>' +
+          '<p>持续把「有误 / 不懂」的句子反复过到一次看懂，考场遇到长难句就能条件反射切分出主干。</p>' +
+          '<div class="study-done-stats">' +
+            '<span class="study-prev-rate r-good">全对 · ' + sc.good + ' 句</span>' +
+            '<span class="study-prev-rate r-warn">1-2 处有误 · ' + sc.warn + ' 句</span>' +
+            '<span class="study-prev-rate r-bad">多处不懂 · ' + sc.bad + ' 句</span>' +
+          '</div>' +
+          '<div class="study-done-actions">' +
+            (retryNeed ? '<button type="button" class="tbtn primary" data-study-scope="review">专项复习未全对 (' + countReviewPool() + ' 句)</button>' : '') +
+            '<button type="button" class="tbtn' + (retryNeed ? '' : ' primary') + '" data-study-restart="1">再刷一遍本组</button>' +
+            (state.studyScope === 'year' ? '<button type="button" class="tbtn" data-study-scope="all">挑战全部六年 (48 句)</button>' : '') +
+          '</div>' +
+        '</div>';
+      return;
+    }
+
+    var entry = deck[state.studyPos];
+    var s = entry.sent;
+    var prevRec = studyLog[entry.key];
+    var prevBadge = prevRec
+      ? ('<span class="study-prev-rate r-' + prevRec.rating + '">上次：' + RATING_LABELS[prevRec.rating] + '</span>')
+      : '';
+
+    var gradSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>';
+    var speakSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+    var prevSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+    var nextSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+    var cnSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>';
+    var splitSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 11 15.5 7"/><path d="M8.5 13 15.5 17"/></svg>';
+
+    var topHtml =
+      '<div class="study-card-top">' +
+        '<div class="study-top-left">' +
+          '<span class="study-year-badge">' + gradSvg + '<span>' + entry.year + ' 真题</span></span>' +
+          '<span class="study-counter">第 ' + (state.studyPos + 1) + ' / ' + deck.length + ' 句</span>' +
+          prevBadge +
+        '</div>' +
+        '<div class="study-top-right">' +
+          '<button type="button" class="study-ico-btn" data-study-speak="1" title="朗读整句">' + speakSvg + '<span>朗读</span></button>' +
+          '<button type="button" class="study-ico-btn sq" data-study-nav="-1" title="上一句 (←)" aria-label="上一句"' + (state.studyPos <= 0 ? ' disabled' : '') + '>' + prevSvg + '</button>' +
+          '<button type="button" class="study-ico-btn sq" data-study-nav="1" title="下一句 (→)" aria-label="下一句"' + (state.studyPos >= deck.length - 1 ? ' disabled' : '') + '>' + nextSvg + '</button>' +
+        '</div>' +
+      '</div>';
+
+    var enHtml = '<p class="study-en">' + tokenizeSentenceHtml(s.en) + '</p>';
+
+    var bodyHtml = '';
+    if (!state.studyRevealed) {
+      bodyHtml =
+        '<div class="study-front" data-study-reveal="1" role="button" tabindex="0">' +
+          '<div class="sf-lines">' +
+            '<div class="sf-line"><span>读懂这句话！</span></div>' +
+            '<div class="sf-line sub"><span>领会意思（不翻译更棒）</span></div>' +
+            '<div class="sf-line sub"><span class="sf-sos">SOS</span><span>遇到生词别慌！点它！</span></div>' +
+          '</div>' +
+          '<span class="sf-reveal-cue"><span>点击显示答案</span><span class="sf-kbd">Space</span></span>' +
+        '</div>';
+    } else {
+      var noteVal = (notes[entry.key] && notes[entry.key].text) ? notes[entry.key].text : '';
+      var hasNote = !!noteVal.trim();
+      var tagsHtml = (s.structures || []).map(function (st) {
+        return '<button type="button" class="stag" data-jump-struct="' + esc(st) + '">' + esc(st) + '</button>';
+      }).join('');
+
+      bodyHtml =
+        '<div class="study-back">' +
+          '<div class="sb-sec">' +
+            '<div class="sb-head"><span class="sb-label">' + cnSvg + '<span>中文</span></span></div>' +
+            '<p class="sb-cn">' + esc(s.cn) + '</p>' +
+          '</div>' +
+          '<div class="sb-sec">' +
+            '<div class="sb-head">' +
+              '<span class="sb-label">' + splitSvg + '<span>句子拆解</span></span>' +
+              '<div class="chunk-legend" aria-label="成分图例">' +
+                '<span><i class="cl-dot role-s"></i>主</span>' +
+                '<span><i class="cl-dot role-v"></i>谓</span>' +
+                '<span><i class="cl-dot role-o"></i>宾/表</span>' +
+                '<span><i class="cl-dot role-attr"></i>定</span>' +
+                '<span><i class="cl-dot role-adv"></i>状</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="study-chunks">' + renderChunksHtml(s) + '</div>' +
+          '</div>' +
+          '<div class="study-extra-bar">' +
+            '<button type="button" class="study-extra-toggle" data-study-extra="1">' +
+              '<span>' + (state.studyExtraOpen ? '收起结构点拨与本句笔记 ▴' : ('展开结构点拨与本句笔记' + (hasNote ? '（含笔记）' : '') + ' ▾')) + '</span>' +
+            '</button>' +
+            (state.studyExtraOpen ? (
+              '<div class="study-extra-box">' +
+                (tagsHtml ? '<div class="sent-tags" style="margin-bottom:10px">' + tagsHtml + '</div>' : '') +
+                '<div style="font-size:13px;line-height:1.75;color:var(--muted)"><b style="color:var(--ink)">结构与译法点拨：</b>' + esc(s.analysis) + '</div>' +
+                '<div class="q-note' + (hasNote ? ' saved' : '') + '" style="margin-top:12px;padding-top:10px">' +
+                  '<div class="q-note-head">' +
+                    '<span class="q-note-label">' + SVG_NOTE_PEN + '<span>本句笔记</span></span>' +
+                    '<span class="q-note-hint">' + (hasNote ? '已保存' : '自动保存并同步') + '</span>' +
+                  '</div>' +
+                  '<textarea class="q-note-input" rows="2" data-study-note-key="' + esc(entry.key) + '" placeholder="记录本句生词、语序或易错点…（自动保存并同步）">' + esc(noteVal) + '</textarea>' +
+                '</div>' +
+              '</div>'
+            ) : '') +
+          '</div>' +
+          '<div class="study-rate-tray">' +
+            '<button type="button" class="rate-btn r-good" data-study-rate="good"><span>全对</span><span class="rk">1</span></button>' +
+            '<button type="button" class="rate-btn r-warn" data-study-rate="warn"><span>1-2 处有误</span><span class="rk">2</span></button>' +
+            '<button type="button" class="rate-btn r-bad" data-study-rate="bad"><span>多处不懂</span><span class="rk">3</span></button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    box.innerHTML = barHtml + progHtml +
+      '<article class="study-card">' + topHtml + enHtml + bodyHtml + '</article>' +
+      '<div class="study-kbd-hint">快捷键：Space 显示答案 · 1 / 2 / 3 掌握度自评 · ← / → 切换句子 · 点击英文单词查词</div>';
+  }
+
+  function rateCurrentSentence(rating) {
+    var deck = state.studyDeck || [];
+    var entry = deck[state.studyPos];
+    if (!entry) return;
+    saveStudyRating(entry.key, rating);
+    state.studySessionCounts[rating] = (state.studySessionCounts[rating] || 0) + 1;
+    state.studyRevealed = false;
+    state.studyExtraOpen = false;
+    if (state.studyPos + 1 < deck.length) {
+      state.studyPos++;
+    } else {
+      state.studyDone = true;
+    }
+    renderStudyView();
   }
 
   /* ---------- Block 2: Grammar Analysis & Methods ---------- */
@@ -1301,10 +1993,14 @@ table.vtable tbody tr:hover{background:#fbf7f1}
   $('year-strip').addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('.year-pill') : null;
     if (!btn || !btn.dataset.yearId) return;
-    if (btn.dataset.yearId === state.yearId) return;
+    if (btn.dataset.yearId === state.yearId && !(state.examMode === 'study' && state.studyScope !== 'year')) return;
     state.yearId = btn.dataset.yearId;
     state.refVisible = false;
     state.unmasked = {};
+    if (state.examMode === 'study') {
+      state.studyScope = 'year';
+      rebuildStudyDeck(true);
+    }
     renderExam();
   });
 
@@ -1382,6 +2078,125 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     }
   });
 
+  /* ---------- Study Mode Event Delegation & Shortcuts ---------- */
+  $('view-study').addEventListener('click', function (e) {
+    var wordBtn = e.target.closest ? e.target.closest('.study-word') : null;
+    if (wordBtn) {
+      e.stopPropagation();
+      var entry = state.studyDeck[state.studyPos];
+      if (entry) openWordPop(wordBtn, entry);
+      return;
+    }
+    var scopeBtn = e.target.closest ? e.target.closest('[data-study-scope]') : null;
+    if (scopeBtn) {
+      state.studyScope = scopeBtn.getAttribute('data-study-scope');
+      rebuildStudyDeck(true);
+      renderStudyView();
+      return;
+    }
+    if (e.target.closest && e.target.closest('[data-study-shuffle]')) {
+      state.studyShuffle = !state.studyShuffle;
+      rebuildStudyDeck(true);
+      renderStudyView();
+      return;
+    }
+    if (e.target.closest && e.target.closest('[data-study-restart]')) {
+      rebuildStudyDeck(true);
+      renderStudyView();
+      return;
+    }
+    var speakBtn = e.target.closest ? e.target.closest('[data-study-speak]') : null;
+    if (speakBtn) {
+      var cur = state.studyDeck[state.studyPos];
+      if (cur && cur.sent) speakEnglish(cur.sent.en, speakBtn);
+      return;
+    }
+    var navBtn = e.target.closest ? e.target.closest('[data-study-nav]') : null;
+    if (navBtn && !navBtn.disabled) {
+      var delta = parseInt(navBtn.getAttribute('data-study-nav'), 10) || 0;
+      var nextPos = state.studyPos + delta;
+      if (nextPos >= 0 && nextPos < state.studyDeck.length) {
+        state.studyPos = nextPos;
+        state.studyRevealed = false;
+        state.studyExtraOpen = false;
+        state.studyDone = false;
+        renderStudyView();
+      }
+      return;
+    }
+    if (e.target.closest && e.target.closest('[data-study-reveal]')) {
+      state.studyRevealed = true;
+      renderStudyView();
+      return;
+    }
+    if (e.target.closest && e.target.closest('[data-study-extra]')) {
+      state.studyExtraOpen = !state.studyExtraOpen;
+      renderStudyView();
+      return;
+    }
+    var rateBtn = e.target.closest ? e.target.closest('[data-study-rate]') : null;
+    if (rateBtn) {
+      rateCurrentSentence(rateBtn.getAttribute('data-study-rate'));
+      return;
+    }
+    var stag = e.target.closest ? e.target.closest('.stag') : null;
+    if (stag && stag.dataset.jumpStruct) {
+      closeWordPop();
+      jumpToGrammar(stag.dataset.jumpStruct);
+    }
+  });
+
+  $('view-study').addEventListener('input', function (e) {
+    var ta = e.target;
+    if (!ta || !ta.dataset || !ta.dataset.studyNoteKey) return;
+    var nk = ta.dataset.studyNoteKey;
+    var val = ta.value;
+    var wrap = ta.closest ? ta.closest('.q-note') : null;
+    if (wrap) wrap.classList.toggle('saved', !!val.trim());
+    saveNote(nk, val);
+    var hint = wrap ? wrap.querySelector('.q-note-hint') : null;
+    if (hint) hint.textContent = val.trim() ? ('已保存 ' + new Date().toLocaleTimeString()) : '已清空';
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!wordPopEl) return;
+    if (wordPopEl.contains(e.target)) return;
+    if (e.target.closest && e.target.closest('.study-word')) return;
+    closeWordPop();
+  });
+
+  window.addEventListener('scroll', closeWordPop, { passive: true });
+  window.addEventListener('resize', closeWordPop);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && wordPopEl) { closeWordPop(); return; }
+    if (state.mainTab !== 'exams' || state.examMode !== 'study' || state.studyDone) return;
+    var tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (!state.studyDeck.length) return;
+
+    if ((e.key === ' ' || e.key === 'Enter') && !state.studyRevealed) {
+      e.preventDefault();
+      state.studyRevealed = true;
+      renderStudyView();
+    } else if (state.studyRevealed && (e.key === '1' || e.key === '2' || e.key === '3')) {
+      e.preventDefault();
+      rateCurrentSentence(e.key === '1' ? 'good' : (e.key === '2' ? 'warn' : 'bad'));
+    } else if (e.key === 'ArrowLeft' && state.studyPos > 0) {
+      e.preventDefault();
+      state.studyPos--;
+      state.studyRevealed = false;
+      state.studyExtraOpen = false;
+      renderStudyView();
+    } else if (e.key === 'ArrowRight' && state.studyPos + 1 < state.studyDeck.length) {
+      e.preventDefault();
+      state.studyPos++;
+      state.studyRevealed = false;
+      state.studyExtraOpen = false;
+      renderStudyView();
+    }
+  });
+
   $('freq-list').addEventListener('click', function (e) {
     var row = e.target.closest ? e.target.closest('.freq-row') : null;
     if (!row || !row.dataset.freq) return;
@@ -1411,6 +2226,7 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     if (!ev.detail || !ev.detail.localChanged) return;
     drafts = Sync && Sync.loadTranslationDrafts ? Sync.loadTranslationDrafts() : {};
     notes = Sync && Sync.loadTranslationNotes ? Sync.loadTranslationNotes() : {};
+    studyLog = Sync && Sync.loadTranslationStudy ? Sync.loadTranslationStudy() : {};
     renderExam();
   });
 

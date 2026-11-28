@@ -8,6 +8,7 @@
     SP_LOG: 'piviaa-wseyrsmh-weo-j8',
     TR_DRAFTS: 'kaoyan_translation_drafts_v1',
     TR_NOTES: 'kaoyan_translation_notes_v1',
+    TR_STUDY: 'kaoyan_translation_study_v1',
     CFG: 'kaoyan_gist_config',
     DEV: 'kaoyan_device_id'
   };
@@ -95,6 +96,21 @@
         var ts = toTs(v.updatedAt, text.trim() ? (fallbackTs || 1) : 0);
         out[k] = { text: text, updatedAt: ts };
       }
+    });
+    return out;
+  }
+
+  function normalizeTranslationStudy(raw, fallbackTs) {
+    var out = {};
+    if (!raw || typeof raw !== 'object') return out;
+    Object.keys(raw).forEach(function (k) {
+      var v = raw[k];
+      if (!v || typeof v !== 'object') return;
+      var r = v.rating;
+      if (r !== 'good' && r !== 'warn' && r !== 'bad') return;
+      var ts = toTs(v.updatedAt, fallbackTs || 1);
+      var count = Math.max(1, Number(v.count) || 1);
+      out[k] = { rating: r, count: count, updatedAt: ts };
     });
     return out;
   }
@@ -323,6 +339,14 @@
     writeLS(KEYS.TR_NOTES, notes);
   }
 
+  function loadTranslationStudy() {
+    return normalizeTranslationStudy(readLS(KEYS.TR_STUDY, {}), 1);
+  }
+
+  function saveTranslationStudy(study) {
+    writeLS(KEYS.TR_STUDY, study);
+  }
+
   function saveSpellingNormalized(sp) {
     recomputeSpellingDerived(sp);
     writeLS(KEYS.SP_RES, sp.results);
@@ -355,7 +379,8 @@
       },
       translation: {
         drafts: loadTranslationDrafts(),
-        notes: loadTranslationNotes()
+        notes: loadTranslationNotes(),
+        study: loadTranslationStudy()
       }
     };
   }
@@ -368,7 +393,7 @@
         updatedAt: '',
         reading: { notes: {}, log: {} },
         spelling: normalizeSpelling({}, {}, 0),
-        translation: { drafts: {}, notes: {} }
+        translation: { drafts: {}, notes: {}, study: {} }
       };
     }
     var ts = toTs(raw.updatedAt, 1);
@@ -386,7 +411,8 @@
       spelling: normalizeSpelling(s, s.results || {}, ts),
       translation: {
         drafts: normalizeNotes(t.drafts, ts),
-        notes: normalizeNotes(t.notes, ts)
+        notes: normalizeNotes(t.notes, ts),
+        study: normalizeTranslationStudy(t.study, ts)
       }
     };
   }
@@ -550,6 +576,25 @@
     });
   }
 
+  function mergeTranslationStudy(a, b) {
+    var out = {};
+    var keys = Object.create(null);
+    Object.keys(a || {}).forEach(function (k) { keys[k] = 1; });
+    Object.keys(b || {}).forEach(function (k) { keys[k] = 1; });
+    Object.keys(keys).forEach(function (k) {
+      var sa = a && a[k], sb = b && b[k];
+      if (!sa) { out[k] = sb; return; }
+      if (!sb) { out[k] = sa; return; }
+      var latest = sb.updatedAt > sa.updatedAt ? sb : sa;
+      out[k] = {
+        rating: latest.rating,
+        count: Math.max(sa.count || 1, sb.count || 1),
+        updatedAt: Math.max(sa.updatedAt || 0, sb.updatedAt || 0)
+      };
+    });
+    return out;
+  }
+
   function mergePayloads(localRaw, remoteRaw) {
     var loc = normalizePayload(localRaw);
     var rem = normalizePayload(remoteRaw);
@@ -564,7 +609,8 @@
       spelling: mergeSpelling(loc.spelling, rem.spelling),
       translation: {
         drafts: mergeNotes(loc.translation.drafts, rem.translation.drafts),
-        notes: mergeNotes(loc.translation.notes, rem.translation.notes)
+        notes: mergeNotes(loc.translation.notes, rem.translation.notes),
+        study: mergeTranslationStudy(loc.translation.study, rem.translation.study)
       }
     };
   }
@@ -587,6 +633,7 @@
     saveSpellingNormalized(merged.spelling);
     saveTranslationDrafts((merged.translation && merged.translation.drafts) || {});
     saveTranslationNotes((merged.translation && merged.translation.notes) || {});
+    saveTranslationStudy((merged.translation && merged.translation.study) || {});
   }
 
   /* ---------- GitHub Gist API ---------- */
@@ -973,6 +1020,8 @@
     saveTranslationDrafts: saveTranslationDrafts,
     loadTranslationNotes: loadTranslationNotes,
     saveTranslationNotes: saveTranslationNotes,
+    loadTranslationStudy: loadTranslationStudy,
+    saveTranslationStudy: saveTranslationStudy,
     recomputeSpellingDerived: recomputeSpellingDerived,
     buildLocalPayload: buildLocalPayload,
     normalizePayload: normalizePayload,

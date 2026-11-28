@@ -33,7 +33,8 @@ window.TRANSLATION_DATA = {
             { term: 'refer to', meaning: '指的是' },
             { term: 'thoughts, feelings, and behaviors', meaning: '思想、情感和行为' }
           ],
-          analysis: '主干为 The influence ... refers to how ...。介词 to 后接 how 引导的宾语从句；从句主语 the clothes 后紧跟省略关系代词 that 的定语从句 we wear，翻译时前置为“我们所穿的衣服”。'
+          analysis: '主干为 The influence ... refers to how ...。介词 to 后接 how 引导的宾语从句；从句主语 the clothes 后紧跟省略关系代词 that 的定语从句 we wear，翻译时前置为“我们所穿的衣服”。',
+          chunks: [["The influence / of wearables / on psychology","s"],["refers to","v"],["how / the clothes / we wear / affect / our thoughts, feelings, and behaviors","o"]]
         },
         {
           en: 'Clothing is not just about covering our bodies; it plays a significant role in shaping our self-perception and interactions with others.',
@@ -44,7 +45,8 @@ window.TRANSLATION_DATA = {
             { term: 'play a significant role in', meaning: '在……方面发挥重要作用' },
             { term: 'self-perception', meaning: '自我认知' }
           ],
-          analysis: '分号连接递进两层含义（“不仅……而且……”）。in shaping ... 后并列两个宾语 self-perception 和 interactions with others，可译作“在塑造自我认知以及人际互动方面”。'
+          analysis: '分号连接递进两层含义（“不仅……而且……”）。in shaping ... 后并列两个宾语 self-perception 和 interactions with others，可译作“在塑造自我认知以及人际互动方面”。',
+          chunks: [["Clothing","s"],["is not just / about","v"],["covering / our bodies;","o"],["it","s"],["plays / a significant role","v"],["in shaping / our self-perception / and interactions with others","adv"]]
         },
         {
           en: 'One aspect of this influence is self-expression.',
@@ -53,7 +55,8 @@ window.TRANSLATION_DATA = {
           vocab: [
             { term: 'self-expression', meaning: '自我表达' }
           ],
-          analysis: '段落主题短句，结构清晰；this influence 承接第一段，译为“这种影响”。'
+          analysis: '段落主题短句，结构清晰；this influence 承接第一段，译为“这种影响”。',
+          chunks: [["One aspect / of this influence","s"],["is","v"],["self-expression","o"]]
         },
         {
           en: 'The clothes we choose can reflect our personality, mood, and identity.',
@@ -63,7 +66,8 @@ window.TRANSLATION_DATA = {
             { term: 'personality', meaning: '性格 / 个性' },
             { term: 'identity', meaning: '身份' }
           ],
-          analysis: 'The clothes 后省略关系词 that 引导定语从句 we choose，短定语前置译为“我们选择的衣物”。'
+          analysis: 'The clothes 后省略关系词 that 引导定语从句 we choose，短定语前置译为“我们选择的衣物”。',
+          chunks: [["The clothes","s"],["we / choose","attr"],["can / reflect","v"],["our personality, mood, / and identity","o"]]
         },
         {
           en: 'Whether we opt for bold, colorful outfits or prefer more understated styles, our dress choices convey messages about who we are and how we want to be perceived.',
@@ -75,7 +79,8 @@ window.TRANSLATION_DATA = {
             { term: 'understated', meaning: '低调的 / 内敛简约的', tip: '熟词/派生词高频难点，与 bold, colorful 构成反义线索' },
             { term: 'be perceived', meaning: '被看待 / 被感知' }
           ],
-          analysis: 'Whether ... or ... 引导让步状语从句（“无论……还是……”）；主句介词 about 后并列两个名词性从句 who we are 和 how we want to be perceived，注意被动不定式 to be perceived 译为“希望被他人如何看待”。'
+          analysis: 'Whether ... or ... 引导让步状语从句（“无论……还是……”）；主句介词 about 后并列两个名词性从句 who we are 和 how we want to be perceived，注意被动不定式 to be perceived 译为“希望被他人如何看待”。',
+          chunks: [["Whether / we opt for / bold, colorful outfits / or prefer / more understated styles,","adv"],["our dress choices","s"],["convey","v"],["messages","o"],["about / who we are / and how we want / to be perceived","attr"]]
         },
         {
           en: 'Additionally, clothing can impact our confidence levels.',
@@ -84,7 +89,8 @@ window.TRANSLATION_DATA = {
           vocab: [
             { term: 'confidence levels', meaning: '自信程度 / 自信心水平' }
           ],
-          analysis: '段首过渡句，Additionally 译为“此外”。'
+          analysis: '段首过渡句，Additionally 译为“此外”。',
+          chunks: [["Additionally,","c"],["clothing","s"],["can / impact","v"],["our confidence levels","o"]]
         },
         {
           en: 'When we wear clothes that make us feel comfortable and confident, it can positively affect our self-esteem and overall mood.',
@@ -94,7 +100,8 @@ window.TRANSLATION_DATA = {
             { term: 'self-esteem', meaning: '自尊心' },
             { term: 'overall mood', meaning: '整体情绪' }
           ],
-          analysis: 'When 引导时间/条件状语从句，内嵌 that 引导的定语从句修饰 clothes；主句主语 it 指代前文“穿舒适自信的衣服”这件事，译为“这”比直译“它”更自然；副词 positively 可转译为“产生积极影响”。'
+          analysis: 'When 引导时间/条件状语从句，内嵌 that 引导的定语从句修饰 clothes；主句主语 it 指代前文“穿舒适自信的衣服”这件事，译为“这”比直译“它”更自然；副词 positively 可转译为“产生积极影响”。',
+          chunks: [["When / we wear / clothes","adv"],["that / make us feel / comfortable and confident,","attr"],["it","s"],["can / positively / affect","v"],["our self-esteem / and overall mood","o"]]
         },
         {
           en: 'Moreover, cultural and societal influences play a significant role in shaping our dress choices.',
@@ -104,7 +111,8 @@ window.TRANSLATION_DATA = {
             { term: 'societal', meaning: '社会的' },
             { term: 'dress choices', meaning: '着装选择' }
           ],
-          analysis: '与第一段句式呼应，注意 Moreover 承接前文（“再者 / 此外”），保持与前段 Additionally 的衔接层次。'
+          analysis: '与第一段句式呼应，注意 Moreover 承接前文（“再者 / 此外”），保持与前段 Additionally 的衔接层次。',
+          chunks: [["Moreover,","c"],["cultural and societal / influences","s"],["play / a significant role","v"],["in shaping / our dress choices","adv"]]
         },
         {
           en: 'Different cultures have their norms and expectations regarding dress, which can influence the types of clothing people wear and the meanings attributed to them.',
@@ -115,7 +123,8 @@ window.TRANSLATION_DATA = {
             { term: 'regarding', meaning: '关于 / 就……而言' },
             { term: 'attributed to', meaning: '赋予……的 / 归因于……的', tip: '此处为过去分词作后置定语修饰 meanings，译作“赋予衣物的含义”' }
           ],
-          analysis: '全篇最易失分的收尾长句：which 引导非限制性定语从句指代前面整件事（或 norms and expectations），顺译为“这会影响……”；宾语部分并列两项：the types of clothing [that] people wear（省略关系词的定从）与 the meanings attributed to them（过去分词后置定语），them 指代前文的 clothing。'
+          analysis: '全篇最易失分的收尾长句：which 引导非限制性定语从句指代前面整件事（或 norms and expectations），顺译为“这会影响……”；宾语部分并列两项：the types of clothing [that] people wear（省略关系词的定从）与 the meanings attributed to them（过去分词后置定语），them 指代前文的 clothing。',
+          chunks: [["Different cultures","s"],["have","v"],["their norms and expectations / regarding dress,","o"],["which / can influence / the types of clothing / people wear / and the meanings / attributed to them","attr"]]
         }
       ]
     },
@@ -149,7 +158,8 @@ window.TRANSLATION_DATA = {
             { term: 'the moment', meaning: '那种时刻 / 这样的瞬间' },
             { term: 'pause', meaning: '停顿 / 暂停' }
           ],
-          analysis: '破折号起解释说明作用，直接顺译展开；slows 此处作不及物动词，意为“慢下来 / 放缓”。'
+          analysis: '破折号起解释说明作用，直接顺译展开；slows 此处作不及物动词，意为“慢下来 / 放缓”。',
+          chunks: [["You","s"],["know","v"],["the moment—","o"],["the conversation / slows,","adv"],["then","c"],["there’s / a pause","o"]]
         },
         {
           en: 'It’s awkward, and so awkward that some people will panic and say anything.',
@@ -160,7 +170,8 @@ window.TRANSLATION_DATA = {
             { term: 'panic', meaning: '惊慌失措' },
             { term: 'say anything', meaning: '什么都说 / 随便找话说' }
           ],
-          analysis: 'and so awkward that ... 构成递进式结果状语从句，可译为“甚至尴尬到……”。say anything 结合语境意指“为了打破沉默而胡乱找话说”。'
+          analysis: 'and so awkward that ... 构成递进式结果状语从句，可译为“甚至尴尬到……”。say anything 结合语境意指“为了打破沉默而胡乱找话说”。',
+          chunks: [["It’s / awkward,","s"],["and / so awkward","c"],["that / some people / will panic / and say anything","adv"]]
         },
         {
           en: 'Do we all find such silences so stressful?',
@@ -170,7 +181,8 @@ window.TRANSLATION_DATA = {
             { term: 'find + O + adj.', meaning: '觉得……是……的' },
             { term: 'stressful', meaning: '令人有压力的 / 紧张的' }
           ],
-          analysis: 'find + 宾语 + 宾补（stressful）结构，一般疑问句起承上启下引出下文研究的作用。'
+          analysis: 'find + 宾语 + 宾补（stressful）结构，一般疑问句起承上启下引出下文研究的作用。',
+          chunks: [["Do / we all","s"],["find","v"],["such silences / so stressful?","o"]]
         },
         {
           en: 'Researchers analysed the frequency and impact of gaps greater than 2 seconds during conversations, including an overview of previous studies which indicate that the fear of awkward silences can be so extreme that people avoid talking to strangers, even though doing so is likely to be an enjoyable experience.',
@@ -182,7 +194,8 @@ window.TRANSLATION_DATA = {
             { term: 'extreme', meaning: '极端的 / 强烈的' },
             { term: 'doing so', meaning: '这样做（指与陌生人交谈）', tip: '指代前文 talking to strangers' }
           ],
-          analysis: '2025 年核心超长句（49 词，5 层嵌套）！切分技巧：1）主干 Researchers analysed ...（其中 greater than 2 seconds 为形容词短语后置定语修饰 gaps）；2）including ... 伴随补充；3）从 which indicate 起断句独立成句（“这些研究表明……”）；4）that 引导宾语从句中嵌套 so ... that ... 结果状语从句；5）even though 引导让步状语从句收尾。'
+          analysis: '2025 年核心超长句（49 词，5 层嵌套）！切分技巧：1）主干 Researchers analysed ...（其中 greater than 2 seconds 为形容词短语后置定语修饰 gaps）；2）including ... 伴随补充；3）从 which indicate 起断句独立成句（“这些研究表明……”）；4）that 引导宾语从句中嵌套 so ... that ... 结果状语从句；5）even though 引导让步状语从句收尾。',
+          chunks: [["Researchers","s"],["analysed","v"],["the frequency and impact / of gaps","o"],["greater than 2 seconds / during conversations,","attr"],["including / an overview of previous studies","adv"],["which indicate / that the fear of awkward silences / can be so extreme","attr"],["that / people avoid / talking to strangers,","adv"],["even though / doing so / is likely to be / an enjoyable experience","adv"]]
         },
         {
           en: 'During conversations with short gaps, people feel more connected to their conversation partners.',
@@ -192,7 +205,8 @@ window.TRANSLATION_DATA = {
             { term: 'feel connected to', meaning: '感到与……有联结 / 亲近' },
             { term: 'conversation partners', meaning: '交谈对象 / 聊天伙伴' }
           ],
-          analysis: 'with short gaps 作后置定语修饰 conversations，前置译为“停顿较短的对话中”。'
+          analysis: 'with short gaps 作后置定语修饰 conversations，前置译为“停顿较短的对话中”。',
+          chunks: [["During conversations / with short gaps,","adv"],["people","s"],["feel / more connected","v"],["to / their conversation partners","o"]]
         },
         {
           en: 'But such feelings of connection markedly dip when entering a long gap.',
@@ -202,7 +216,8 @@ window.TRANSLATION_DATA = {
             { term: 'markedly', meaning: '显著地 / 明显地' },
             { term: 'dip', meaning: '下降 / 骤降', tip: '熟词僻义！本义“蘸/浸”，此处作动词意为“下降”' }
           ],
-          analysis: 'when entering a long gap 是时间状语从句的省略结构（省略主语和 be 动词），翻译时前置为“当进入长时间停顿时”；重点抓准熟词僻义 dip（下降）。'
+          analysis: 'when entering a long gap 是时间状语从句的省略结构（省略主语和 be 动词），翻译时前置为“当进入长时间停顿时”；重点抓准熟词僻义 dip（下降）。',
+          chunks: [["But","c"],["such feelings / of connection","s"],["markedly / dip","v"],["when / entering / a long gap","adv"]]
         },
         {
           en: 'Long gaps between strangers are likely to be followed by a change in topic.',
@@ -213,7 +228,8 @@ window.TRANSLATION_DATA = {
             { term: 'be followed by', meaning: '紧接着出现…… / 随后是……' },
             { term: 'a change in topic', meaning: '话题转换 / 换个话题' }
           ],
-          analysis: '被动结构 be followed by 切忌生硬译成“被一个话题改变所跟随”，转换为汉语主动/顺承句“之后往往会转换话题”，名词 change 动词化更自然。'
+          analysis: '被动结构 be followed by 切忌生硬译成“被一个话题改变所跟随”，转换为汉语主动/顺承句“之后往往会转换话题”，名词 change 动词化更自然。',
+          chunks: [["Long gaps","s"],["between / strangers","attr"],["are likely / to be followed by","v"],["a change / in topic","o"]]
         },
         {
           en: 'But the opposite seems to be true for conversations between friends.',
@@ -222,7 +238,8 @@ window.TRANSLATION_DATA = {
           vocab: [
             { term: 'the opposite', meaning: '相反的情况' }
           ],
-          analysis: '过渡转折句，可将 for conversations between friends 提前作话题状语，突出与上段“陌生人”的对比。'
+          analysis: '过渡转折句，可将 for conversations between friends 提前作话题状语，突出与上段“陌生人”的对比。',
+          chunks: [["But","c"],["the opposite","s"],["seems / to be true","v"],["for conversations / between friends","adv"]]
         },
         {
           en: 'Long gaps there saw increased connection.',
@@ -232,7 +249,8 @@ window.TRANSLATION_DATA = {
             { term: 'there', meaning: '在那里（指朋友间的对话中）' },
             { term: 'saw', meaning: '见证了 / 出现了 / 带来', tip: '经典无灵主语动词 see，切勿直译“看见”！' }
           ],
-          analysis: '短小精悍的高分采分句！两大考点：1）there 指代前文“朋友间的对话”；2）无灵主语 + saw（Long gaps saw ...）转为汉语主动或存现句：“在那样的对话中，长停顿反而带来了更强的联结感”。'
+          analysis: '短小精悍的高分采分句！两大考点：1）there 指代前文“朋友间的对话”；2）无灵主语 + saw（Long gaps saw ...）转为汉语主动或存现句：“在那样的对话中，长停顿反而带来了更强的联结感”。',
+          chunks: [["Long gaps / there","s"],["saw","v"],["increased / connection","o"]]
         },
         {
           en: 'Between friends, longer gaps seem to provide natural moments for reflection and expression.',
@@ -242,7 +260,8 @@ window.TRANSLATION_DATA = {
             { term: 'natural moments', meaning: '自然的时刻 / 契机' },
             { term: 'reflection', meaning: '思考 / 反思' }
           ],
-          analysis: '句式平稳，将 for reflection and expression 提前修饰 moments（“为思考和表达提供了自然的时刻/契机”），符合中文“状语前置”习惯。'
+          analysis: '句式平稳，将 for reflection and expression 提前修饰 moments（“为思考和表达提供了自然的时刻/契机”），符合中文“状语前置”习惯。',
+          chunks: [["Between / friends,","adv"],["longer gaps","s"],["seem / to provide","v"],["natural moments","o"],["for / reflection and expression","attr"]]
         }
       ]
     },
@@ -274,7 +293,8 @@ window.TRANSLATION_DATA = {
             { term: 'buzz', meaning: '嗡嗡声 / 热闹交谈声' },
             { term: 'a feast for the senses', meaning: '一场感官盛宴' }
           ],
-          analysis: '开篇经典 with 复合结构三重并列（1. smell ... floating；2. stalls bursting with ...；3. the buzz of ...），切忌死译成“随着……”，直接化为三个流畅的汉语场景小分句铺垫，最后落到主干“农贸市集就是一场感官盛宴”。'
+          analysis: '开篇经典 with 复合结构三重并列（1. smell ... floating；2. stalls bursting with ...；3. the buzz of ...），切忌死译成“随着……”，直接化为三个流畅的汉语场景小分句铺垫，最后落到主干“农贸市集就是一场感官盛宴”。',
+          chunks: [["With / the smell of coffee and fresh bread / floating in the air,","adv"],["stalls / bursting with / colourful vegetables and tempting cheeses,","adv"],["and / the buzz of friendly chats,","adv"],["farmers’ markets","s"],["are","v"],["a feast / for the senses","o"]]
         },
         {
           en: 'They also provide an opportunity to talk to the people responsible for growing or raising your food, support your local economy and pick up fresh seasonal produce—all at the same time.',
@@ -285,7 +305,8 @@ window.TRANSLATION_DATA = {
             { term: 'pick up', meaning: '顺便买到 / 选购' },
             { term: 'seasonal produce', meaning: '时令农产品', tip: '极高频熟词僻义！produce 作不可数名词意为“农产品”，非动词“生产”' }
           ],
-          analysis: '核心陷阱在结构识别：opportunity 后由 to 引导三个平行并列的不定式短语（to talk ..., [to] support ..., and [to] pick up ...）；responsible for ... 为形容词短语后置定语修饰 people；破折号后 all at the same time 单独强调。'
+          analysis: '核心陷阱在结构识别：opportunity 后由 to 引导三个平行并列的不定式短语（to talk ..., [to] support ..., and [to] pick up ...）；responsible for ... 为形容词短语后置定语修饰 people；破折号后 all at the same time 单独强调。',
+          chunks: [["They","s"],["also / provide","v"],["an opportunity","o"],["to talk to / the people / responsible for growing or raising your food,","attr"],["support / your local economy / and pick up / fresh seasonal produce","attr"],["—all / at the same time","adv"]]
         },
         {
           en: 'Farmers’ markets are usually weekly or monthly events, most often with outdoor stalls, which allow farmers or producers to sell their food directly to customers.',
@@ -295,7 +316,8 @@ window.TRANSLATION_DATA = {
             { term: 'weekly or monthly events', meaning: '每周或每月举办的活动' },
             { term: 'outdoor stalls', meaning: '露天摊位 / 户外摊位' }
           ],
-          analysis: '形容词 weekly / monthly 在中文里转为副词“每周或每月举办一次”更地道；with outdoor stalls 增译动词“设有露天摊位”；which 非限制性定语从句顺译拆成小句。'
+          analysis: '形容词 weekly / monthly 在中文里转为副词“每周或每月举办一次”更地道；with outdoor stalls 增译动词“设有露天摊位”；which 非限制性定语从句顺译拆成小句。',
+          chunks: [["Farmers’ markets","s"],["are usually","v"],["weekly or monthly / events,","o"],["most often / with outdoor stalls,","adv"],["which / allow farmers or producers / to sell their food / directly to customers","attr"]]
         },
         {
           en: 'The size or regularity of markets can vary from season to season, depending on the area’s agricultural calendar, and you’re likely to find different produce on sale at different times of the year.',
@@ -307,7 +329,8 @@ window.TRANSLATION_DATA = {
             { term: 'agricultural calendar', meaning: '农事历 / 农时' },
             { term: 'on sale', meaning: '在售 / 出售（此处非“打折促销”）', tip: '注意语境辨析 on sale' }
           ],
-          analysis: 'and 连接前后两个并列分句，中间插入现在分词短语 depending on ... 作状语，翻译时补主语“这取决于……”自然衔接。'
+          analysis: 'and 连接前后两个并列分句，中间插入现在分词短语 depending on ... 作状语，翻译时补主语“这取决于……”自然衔接。',
+          chunks: [["The size or regularity / of markets","s"],["can / vary","v"],["from season to season,","adv"],["depending on / the area’s agricultural calendar,","adv"],["and","c"],["you’re likely / to find / different produce / on sale","v"],["at different times / of the year","adv"]]
         },
         {
           en: 'By cutting out the middlemen, the farmers secure more profit for their produce.',
@@ -318,7 +341,8 @@ window.TRANSLATION_DATA = {
             { term: 'middlemen', meaning: '中间商' },
             { term: 'secure', meaning: '获得 / 确保得到', tip: '熟词僻义！作动词不是“保护安全”，而是“获得、确保”' }
           ],
-          analysis: 'By doing 表示方式手段（“通过省去中间商”）；重点得分点在于熟词僻义 secure（获得）与 produce（农产品）。'
+          analysis: 'By doing 表示方式手段（“通过省去中间商”）；重点得分点在于熟词僻义 secure（获得）与 produce（农产品）。',
+          chunks: [["By / cutting out / the middlemen,","adv"],["the farmers","s"],["secure","v"],["more profit","o"],["for / their produce","adv"]]
         },
         {
           en: 'Shoppers also benefit from seeing exactly where—and to who—their money is going.',
@@ -328,7 +352,8 @@ window.TRANSLATION_DATA = {
             { term: 'benefit from', meaning: '从……中受益' },
             { term: 'where—and to who—their money is going', meaning: '钱花到了哪里、付给了谁' }
           ],
-          analysis: 'from 后接动名词 seeing，其宾语从句中间用破折号插入并列疑问词 and to who，翻译时拆顺为“清楚地看到自己的钱花到了哪里、付给了谁”，避免语序缠绕。'
+          analysis: 'from 后接动名词 seeing，其宾语从句中间用破折号插入并列疑问词 and to who，翻译时拆顺为“清楚地看到自己的钱花到了哪里、付给了谁”，避免语序缠绕。',
+          chunks: [["Shoppers","s"],["also / benefit from","v"],["seeing / exactly","o"],["where—and to who— / their money / is going","o"]]
         }
       ]
     },
@@ -360,7 +385,8 @@ window.TRANSLATION_DATA = {
             { term: 'William Wordsworth', meaning: '威廉·华兹华斯', tip: '常见专有名词，考场若忘标准音译可按音译写，不重扣分' },
             { term: 'became famous for', meaning: '因……而闻名' }
           ],
-          analysis: '结构简单，about nature 作后置定语前置译为“关于自然的 / 自然题材的”。'
+          analysis: '结构简单，about nature 作后置定语前置译为“关于自然的 / 自然题材的”。',
+          chunks: [["In / the late 18th century,","adv"],["William Wordsworth","s"],["became / famous","v"],["for / his poems","adv"],["about / nature","attr"]]
         },
         {
           en: 'And he was one of the founders of a movement called Romanticism, which celebrated the wonders of the natural world.',
@@ -371,7 +397,8 @@ window.TRANSLATION_DATA = {
             { term: 'celebrate', meaning: '歌颂 / 赞美', tip: '熟词僻义！非“庆祝生日”，文学语境下译“歌颂/赞美”' },
             { term: 'wonders', meaning: '奇观 / 奇妙之处' }
           ],
-          analysis: 'called Romanticism 为过去分词短语作后置定语；which 引导非限制性定语从句修饰 movement，拆成独立分句“这场运动歌颂了……”更流畅。'
+          analysis: 'called Romanticism 为过去分词短语作后置定语；which 引导非限制性定语从句修饰 movement，拆成独立分句“这场运动歌颂了……”更流畅。',
+          chunks: [["And","c"],["he","s"],["was","v"],["one of the founders / of a movement","o"],["called / Romanticism,","attr"],["which / celebrated / the wonders / of the natural world","attr"]]
         },
         {
           en: 'Poetry is powerful.',
@@ -380,7 +407,8 @@ window.TRANSLATION_DATA = {
           vocab: [
             { term: 'powerful', meaning: '充满力量的 / 富有感染力的' }
           ],
-          analysis: '短小有力的段首中心句，可灵活译作“诗歌蕴含着强大的力量”或“诗歌极具感染力”。'
+          analysis: '短小有力的段首中心句，可灵活译作“诗歌蕴含着强大的力量”或“诗歌极具感染力”。',
+          chunks: [["Poetry","s"],["is","v"],["powerful","o"]]
         },
         {
           en: 'Its energy and rhythm can capture a reader, transport them to another world and make them see things differently.',
@@ -390,7 +418,8 @@ window.TRANSLATION_DATA = {
             { term: 'capture', meaning: '吸引 / 俘获（人心）', tip: '熟词僻义！切忌译成“抓捕读者”' },
             { term: 'transport', meaning: '带入 / 使如临其境', tip: '熟词僻义！非“交通运输”' }
           ],
-          analysis: 'can 后带三个动词原形并列（capture ..., transport ..., and make ...），顺序流畅；注意单数 a reader 后用 them 代指是英语现代性别中立用法，中文译“读者……他们”即可。'
+          analysis: 'can 后带三个动词原形并列（capture ..., transport ..., and make ...），顺序流畅；注意单数 a reader 后用 them 代指是英语现代性别中立用法，中文译“读者……他们”即可。',
+          chunks: [["Its energy / and rhythm","s"],["can / capture / a reader,","v"],["transport / them / to another world","v"],["and / make them / see things differently","v"]]
         },
         {
           en: 'Through carefully selected words and phrases, poems can be dramatic, funny, beautiful, moving and inspiring.',
@@ -400,7 +429,8 @@ window.TRANSLATION_DATA = {
             { term: 'carefully selected', meaning: '精心挑选的' },
             { term: 'dramatic / moving / inspiring', meaning: '富有戏剧性的 / 感人的 / 鼓舞人心的' }
           ],
-          analysis: '五个并列表语形容词，翻译时可用汉语四字格或两字词错落搭配，避免一连串“……的、……的”堆砌。'
+          analysis: '五个并列表语形容词，翻译时可用汉语四字格或两字词错落搭配，避免一连串“……的、……的”堆砌。',
+          chunks: [["Through / carefully selected / words and phrases,","adv"],["poems","s"],["can / be","v"],["dramatic, funny, beautiful, / moving and inspiring","o"]]
         },
         {
           en: 'No one knows for sure when poetry began but it has been around for thousands of years, even before people could write.',
@@ -410,7 +440,8 @@ window.TRANSLATION_DATA = {
             { term: 'know for sure', meaning: '确切知道' },
             { term: 'be around', meaning: '存在 / 流传' }
           ],
-          analysis: 'when 引导宾语从句；but 连接转折分句；even before ... 时间状语从句递进补充。'
+          analysis: 'when 引导宾语从句；but 连接转折分句；even before ... 时间状语从句递进补充。',
+          chunks: [["No one","s"],["knows / for sure","v"],["when / poetry began","o"],["but","c"],["it / has been around","v"],["for thousands of years, / even before people could write","adv"]]
         },
         {
           en: 'It was a way to tell stories and pass down history.',
@@ -419,7 +450,8 @@ window.TRANSLATION_DATA = {
           vocab: [
             { term: 'pass down', meaning: '传承 / 代代相传' }
           ],
-          analysis: '不定式并列作后置定语修饰 way（to tell stories and [to] pass down history），前置译为“讲述故事和传承历史的方式”。'
+          analysis: '不定式并列作后置定语修饰 way（to tell stories and [to] pass down history），前置译为“讲述故事和传承历史的方式”。',
+          chunks: [["It","s"],["was","v"],["a way","o"],["to tell stories / and pass down history","attr"]]
         },
         {
           en: 'It is closely related to song and even when written it is usually created to be performed out loud.',
@@ -429,7 +461,8 @@ window.TRANSLATION_DATA = {
             { term: 'be closely related to', meaning: '与……密切相关' },
             { term: 'perform out loud', meaning: '大声朗诵 / 高声吟诵' }
           ],
-          analysis: '高能考点句：even when [it is] written 是状语从句省略；is created to be performed out loud 连续两处被动语态，转换为汉语主动/判断句“即使以文字写就，通常也是为了高声朗诵而创作的”，彻底消除“被……被……”的翻译腔！'
+          analysis: '高能考点句：even when [it is] written 是状语从句省略；is created to be performed out loud 连续两处被动语态，转换为汉语主动/判断句“即使以文字写就，通常也是为了高声朗诵而创作的”，彻底消除“被……被……”的翻译腔！',
+          chunks: [["It","s"],["is closely related / to song","v"],["and","c"],["even when / written","adv"],["it / is usually created","v"],["to be performed / out loud","adv"]]
         },
         {
           en: 'Poems really come to life when they are recited.',
@@ -439,7 +472,8 @@ window.TRANSLATION_DATA = {
             { term: 'come to life', meaning: '焕发生机 / 活起来', tip: '连续两年考察！2022 意为“呈现/实现”，2023 意为“焕发生机”' },
             { term: 'recite', meaning: '朗诵 / 背诵' }
           ],
-          analysis: 'when 引导时间状语从句前置更符合中文习惯，are recited 可译为“被朗诵时”或无主句“朗诵出来时”。'
+          analysis: 'when 引导时间状语从句前置更符合中文习惯，are recited 可译为“被朗诵时”或无主句“朗诵出来时”。',
+          chunks: [["Poems","s"],["really / come to life","v"],["when / they are recited","adv"]]
         },
         {
           en: 'This can also help with understanding them too, because the rhythm and sounds of the words become clearer.',
@@ -449,7 +483,8 @@ window.TRANSLATION_DATA = {
             { term: 'help with', meaning: '有助于' },
             { term: 'rhythm and sounds', meaning: '节奏和音韵/读音' }
           ],
-          analysis: 'This 指代前句“朗诵诗歌”，them 指代 poems（译出“诗歌”比译“它们”更清晰）；because 引导原因状语从句顺译。'
+          analysis: 'This 指代前句“朗诵诗歌”，them 指代 poems（译出“诗歌”比译“它们”更清晰）；because 引导原因状语从句顺译。',
+          chunks: [["This","s"],["can also / help with","v"],["understanding / them too,","o"],["because / the rhythm and sounds / of the words / become clearer","adv"]]
         }
       ]
     },
@@ -481,7 +516,8 @@ window.TRANSLATION_DATA = {
             { term: 'turn out', meaning: '结果是 / 最终呈现' },
             { term: 'as originally planned', meaning: '像最初计划的那样' }
           ],
-          analysis: 'Although 引导让步状语从句；as originally planned 是方式状语从句省略（as they were originally planned）。'
+          analysis: 'Although 引导让步状语从句；as originally planned 是方式状语从句省略（as they were originally planned）。',
+          chunks: [["Although / we try our best,","adv"],["sometimes","adv"],["our paintings","s"],["rarely / turn out","v"],["as / originally planned","adv"]]
         },
         {
           en: 'Changes in the light, the limitations of your painting materials, and the lack of experience and technique mean that what you start out trying to achieve may not come to life the way that you expected.',
@@ -492,7 +528,8 @@ window.TRANSLATION_DATA = {
             { term: 'start out trying to achieve', meaning: '起初试图达到/实现' },
             { term: 'come to life', meaning: '呈现出来 / 变为现实 / 栩栩如生' }
           ],
-          analysis: '2022 年最难长句（36 词）！主语为三个名词短语并列（Changes..., limitations..., and lack...）；谓语 mean 后接 that 宾语从句；宾语从句内部又嵌套 what 引导的主语从句（what you start out trying to achieve）作主语；句尾 the way that you expected 是定语从句作方式状语（“以你预期的方式”）。'
+          analysis: '2022 年最难长句（36 词）！主语为三个名词短语并列（Changes..., limitations..., and lack...）；谓语 mean 后接 that 宾语从句；宾语从句内部又嵌套 what 引导的主语从句（what you start out trying to achieve）作主语；句尾 the way that you expected 是定语从句作方式状语（“以你预期的方式”）。',
+          chunks: [["Changes in the light, / the limitations of your painting materials, / and the lack of experience and technique","s"],["mean","v"],["that / what you start out / trying to achieve","o"],["may not / come to life","v"],["the way / that you expected","adv"]]
         },
         {
           en: 'Although this can be frustrating and disappointing, it turns out that this can actually be good for you.',
@@ -502,7 +539,8 @@ window.TRANSLATION_DATA = {
             { term: 'frustrating and disappointing', meaning: '令人沮丧和失望的' },
             { term: 'it turns out that', meaning: '结果证明 / 事实证明' }
           ],
-          analysis: 'it turns out that ... 为形式主语句型（“结果证明……”）；两个 this 均指代前文“画作不如预期”。'
+          analysis: 'it turns out that ... 为形式主语句型（“结果证明……”）；两个 this 均指代前文“画作不如预期”。',
+          chunks: [["Although / this can be / frustrating and disappointing,","adv"],["it / turns out","v"],["that / this / can actually be / good for you","o"]]
         },
         {
           en: 'Unexpected results have two benefits: you pretty quickly learn to deal with disappointment and realise that when one door closes, another opens.',
@@ -513,7 +551,8 @@ window.TRANSLATION_DATA = {
             { term: 'deal with', meaning: '应对 / 处理' },
             { term: 'when one door closes, another opens', meaning: '当一扇门关闭时，另一扇门会打开（塞翁失马 / 天无绝人之路）' }
           ],
-          analysis: '冒号引出具体解释；learn to deal with 与 [learn to] realise 并列；realise 后接 that 宾语从句，内嵌 when 引导的时间状语从句。'
+          analysis: '冒号引出具体解释；learn to deal with 与 [learn to] realise 并列；realise 后接 that 宾语从句，内嵌 when 引导的时间状语从句。',
+          chunks: [["Unexpected results","s"],["have","v"],["two benefits:","o"],["you / pretty quickly / learn to deal with disappointment","adv"],["and / realise / that / when one door closes, / another opens","o"]]
         },
         {
           en: 'You also quickly learn to adapt and come up with creative solutions to the problems the painting presents, and thinking outside the box will become your second nature.',
@@ -525,7 +564,8 @@ window.TRANSLATION_DATA = {
             { term: 'thinking outside the box', meaning: '跳出思维定式 / 打破常规思考' },
             { term: 'second nature', meaning: '第二天性 / 自然而然的习惯' }
           ],
-          analysis: 'the problems 后省略关系词 that 引导定语从句 the painting presents，前置译为“画作带来的问题”；后半句动名词短语 thinking outside the box 作主语。'
+          analysis: 'the problems 后省略关系词 that 引导定语从句 the painting presents，前置译为“画作带来的问题”；后半句动名词短语 thinking outside the box 作主语。',
+          chunks: [["You","s"],["also quickly / learn to adapt / and come up with","v"],["creative solutions / to the problems","o"],["the painting / presents,","attr"],["and","c"],["thinking outside the box","s"],["will / become / your second nature","v"]]
         },
         {
           en: 'In fact, creative problem-solving skills are incredibly useful in daily life, with which you’re more likely to be able to find a solution when a problem arises.',
@@ -536,7 +576,8 @@ window.TRANSLATION_DATA = {
             { term: 'incredibly', meaning: '极其 / 非常' },
             { term: 'arise', meaning: '出现 / 产生' }
           ],
-          analysis: '典型“介词 + which”非限制性定语从句：with which 指代前面的 skills，拆句并还原先行词译为“凭借这种能力”；后接 when 引导的时间状语从句前置调整语序。'
+          analysis: '典型“介词 + which”非限制性定语从句：with which 指代前面的 skills，拆句并还原先行词译为“凭借这种能力”；后接 when 引导的时间状语从句前置调整语序。',
+          chunks: [["In fact,","c"],["creative / problem-solving skills","s"],["are / incredibly useful","v"],["in / daily life,","adv"],["with which / you’re more likely / to be able to find a solution","attr"],["when / a problem arises","adv"]]
         }
       ]
     },
@@ -566,7 +607,8 @@ window.TRANSLATION_DATA = {
             { term: 'tend to think', meaning: '往往认为 / 倾向于认为' },
             { term: 'connection', meaning: '联结感 / 情感联系' }
           ],
-          analysis: 'tend to think 后接 that 宾语从句，结构工整，connection 结合 laughter 和 warmth 宜译为“联结感 / 归属联系”而非机械的“连接”。'
+          analysis: 'tend to think 后接 that 宾语从句，结构工整，connection 结合 laughter 和 warmth 宜译为“联结感 / 归属联系”而非机械的“连接”。',
+          chunks: [["We","s"],["tend / to think","v"],["that / friends and family members / are / our biggest sources","o"],["of / connection, laughter, and warmth","attr"]]
         },
         {
           en: 'While that may well be true, researchers have also recently found that interacting with strangers actually brings a boost in mood and feelings of belonging that we didn’t expect.',
@@ -578,7 +620,8 @@ window.TRANSLATION_DATA = {
             { term: 'a boost in mood', meaning: '情绪提振 / 心情变好' },
             { term: 'feelings of belonging', meaning: '归属感' }
           ],
-          analysis: '高频多考点长句：1）While 引导让步状语从句（“尽管……”）；2）found 后接 that 宾语从句；3）从句主语为动名词短语 interacting with strangers；4）句尾 that we didn’t expect 为定语从句修饰前面的宾语，可前置译为“意想不到的”。'
+          analysis: '高频多考点长句：1）While 引导让步状语从句（“尽管……”）；2）found 后接 that 宾语从句；3）从句主语为动名词短语 interacting with strangers；4）句尾 that we didn’t expect 为定语从句修饰前面的宾语，可前置译为“意想不到的”。',
+          chunks: [["While / that may well be true,","adv"],["researchers","s"],["have also recently / found","v"],["that / interacting with strangers / actually brings","o"],["a boost in mood / and feelings of belonging","o"],["that / we didn’t expect","attr"]]
         },
         {
           en: 'In one series of studies, researchers instructed Chicago-area commuters using public transportation to strike up a conversation with someone near them.',
@@ -589,7 +632,8 @@ window.TRANSLATION_DATA = {
             { term: 'commuters', meaning: '通勤者 / 上下班族' },
             { term: 'strike up a conversation', meaning: '搭讪 / 开启交谈 / 聊起来' }
           ],
-          analysis: '主干为 researchers instructed commuters to strike up a conversation；中间夹杂现在分词短语 using public transportation 作后置定语修饰 commuters，前置译为“乘坐公共交通的通勤者”。'
+          analysis: '主干为 researchers instructed commuters to strike up a conversation；中间夹杂现在分词短语 using public transportation 作后置定语修饰 commuters，前置译为“乘坐公共交通的通勤者”。',
+          chunks: [["In / one series of studies,","adv"],["researchers","s"],["instructed","v"],["Chicago-area / commuters","o"],["using / public transportation","attr"],["to strike up / a conversation / with someone near them","o"]]
         },
         {
           en: 'On average, participants who followed this instruction felt better than those who had been told to stand or sit in silence.',
@@ -599,7 +643,8 @@ window.TRANSLATION_DATA = {
             { term: 'On average', meaning: '平均而言 / 总体而言' },
             { term: 'in silence', meaning: '静静地 / 保持沉默' }
           ],
-          analysis: '两个平行 who 定语从句分别修饰 participants 和 those，对比清晰；had been told to 为过去完成时被动语态，译作“被告知 / 被要求”。'
+          analysis: '两个平行 who 定语从句分别修饰 participants 和 those，对比清晰；had been told to 为过去完成时被动语态，译作“被告知 / 被要求”。',
+          chunks: [["On average,","adv"],["participants","s"],["who / followed / this instruction","attr"],["felt / better","v"],["than / those","adv"],["who / had been told / to stand or sit / in silence","attr"]]
         },
         {
           en: 'The researchers also argued that when we shy away from casual interactions with strangers, it is often due to a misplaced anxiety that they might not want to talk to us.',
@@ -610,7 +655,8 @@ window.TRANSLATION_DATA = {
             { term: 'casual interactions', meaning: '随意的互动 / 闲聊' },
             { term: 'misplaced anxiety', meaning: '不必要的焦虑 / 庸人自扰的担忧', tip: 'misplaced 本义“放错地方的”，修饰 anxiety 译为“不必要的 / 无谓的”' }
           ],
-          analysis: '多层从句经典例句：argued that 宾语从句中先套入 when 时间状语从句，后半句 due to a misplaced anxiety 后接 that 引导的同位语从句（解释 anxiety 的具体内容），翻译时在“焦虑”后加逗号用“即担心……”顺势展开最自然！'
+          analysis: '多层从句经典例句：argued that 宾语从句中先套入 when 时间状语从句，后半句 due to a misplaced anxiety 后接 that 引导的同位语从句（解释 anxiety 的具体内容），翻译时在“焦虑”后加逗号用“即担心……”顺势展开最自然！',
+          chunks: [["The researchers","s"],["also / argued","v"],["that / when we shy away from / casual interactions with strangers,","adv"],["it / is often due to / a misplaced anxiety","o"],["that / they might not want / to talk to us","attr"]]
         },
         {
           en: 'Much of the time, however, this belief is false.',
@@ -620,7 +666,8 @@ window.TRANSLATION_DATA = {
             { term: 'Much of the time', meaning: '大多数时候' },
             { term: 'this belief', meaning: '这种想法 / 这种认知' }
           ],
-          analysis: '插入副词 however 提到句首译为“然而”；this belief 指代前句“认为对方不想说话”的念头。'
+          analysis: '插入副词 however 提到句首译为“然而”；this belief 指代前句“认为对方不想说话”的念头。',
+          chunks: [["Much / of the time,","adv"],["however,","c"],["this belief","s"],["is","v"],["false","o"]]
         },
         {
           en: 'As it turns out, many people are actually perfectly willing to talk—and may even be flattered to receive your attention.',
@@ -631,7 +678,8 @@ window.TRANSLATION_DATA = {
             { term: 'perfectly willing', meaning: '非常愿意 / 十分乐意' },
             { term: 'be flattered', meaning: '感到荣幸 / 受宠若惊' }
           ],
-          analysis: '破折号表递进补充；be flattered 切勿直译“被奉承”，意译为“感到荣幸”或“受宠若惊”最贴合语境。'
+          analysis: '破折号表递进补充；be flattered 切勿直译“被奉承”，意译为“感到荣幸”或“受宠若惊”最贴合语境。',
+          chunks: [["As / it turns out,","adv"],["many people","s"],["are actually / perfectly willing / to talk","v"],["—and / may even be flattered","v"],["to receive / your attention","adv"]]
         }
       ]
     }
@@ -1113,5 +1161,454 @@ window.TRANSLATION_DATA = {
       { title: '模糊代词（it / them / this / there）是否需要还原？', detail: '如果脱离前一句单独读这句，看不出“它们 / 那里”指什么，就果断替换成具体名词。' },
       { title: '有无漏句、漏词、专有名词/数字笔误？', detail: '逐句核对句子总数（通常 6–10 句），检查数字（如 2 seconds、18th century）、地名和人名拼写。' }
     ]
+  },
+
+  WORD_GLOSSARY: {
+    "18th": "num. 第十八（18th century 十八世纪）",
+    "2": "num. 二，两",
+    "a": "art. 一个，一种",
+    "able": "adj. 能够的；有能力的（be able to 能够）",
+    "about": "prep. 关于；大约",
+    "achieve": "v. 实现，达到，完成",
+    "actually": "adv. 实际上，其实",
+    "adapt": "v. 适应，调整，随机应变",
+    "additionally": "adv. 此外，另外",
+    "affect": "v. 影响，作用于",
+    "agricultural": "adj. 农业的，农事的",
+    "air": "n. 空气，空中（in the air 在空气中）",
+    "all": "pron./det. 全部，所有",
+    "allow": "v. 允许，使能够",
+    "also": "adv. 也，同样",
+    "although": "conj. 尽管，虽然",
+    "an": "art. 一个，一种",
+    "analysed": "v. 分析（analyse 的过去式，英式拼写）",
+    "and": "conj. 和，并且",
+    "another": "det./pron. 另一个，又一个",
+    "anxiety": "n. 焦虑，担忧，不安",
+    "anything": "pron. 任何事物，随便什么",
+    "are": "v. 是（be 的复数及第二人称现在式）",
+    "area's": "n. 地区的，区域的（area 的所有格）",
+    "argued": "v. 认为，主张，论证（argue 的过去式）",
+    "arises": "v. 出现，产生（arise 的第三人称单数）",
+    "around": "adv./prep. 存在，周围（be around 存在/流传）",
+    "as": "conj./prep. 如同，正如，作为",
+    "aspect": "n. 方面，层面",
+    "at": "prep. 在（某时间/地点/状态）",
+    "attention": "n. 关注，注意力",
+    "attributed": "v. 赋予，归因于（attributed to 赋予……的）",
+    "average": "n./adj. 平均（on average 平均而言）",
+    "avoid": "v. 避免，回避",
+    "away": "adv. 离开，远离（shy away from 回避）",
+    "awkward": "adj. 尴尬的，别扭的",
+    "be": "v. 是，成为，存在",
+    "beautiful": "adj. 美丽的，优美的",
+    "became": "v. 变得，成为（become 的过去式）",
+    "because": "conj. 因为",
+    "become": "v. 成为，变得",
+    "been": "v. 是，存在（be 的过去分词）",
+    "before": "conj./prep. 在……之前",
+    "began": "v. 开始，起源（begin 的过去式）",
+    "behaviors": "n. 行为，举止（behavior 的复数）",
+    "belief": "n. 想法，信念，看法",
+    "belonging": "n. 归属感（feelings of belonging 归属感）",
+    "benefit": "v./n. 受益，好处（benefit from 从……受益）",
+    "benefits": "n. 好处，益处（benefit 的复数）",
+    "best": "adj./n. 最好的（try one’s best 竭尽全力）",
+    "better": "adj./adv. 更好的，感觉更好的",
+    "between": "prep. 在……之间",
+    "biggest": "adj. 最大的（big 的最高级）",
+    "bodies": "n. 身体（body 的复数）",
+    "bold": "adj. 大胆的，鲜明的，醒目的",
+    "boost": "n./v. 提振，提升，增强",
+    "box": "n. 盒子，框框（outside the box 跳出定式）",
+    "bread": "n. 面包",
+    "brings": "v. 带来，引起（bring 的第三人称单数）",
+    "bursting": "v. 挤满，摆满，洋溢（bursting with 摆满）",
+    "but": "conj. 但是，然而",
+    "buzz": "n. 热闹的交谈声，嗡嗡声",
+    "by": "prep. 通过，凭借；被",
+    "calendar": "n. 日历，历法（agricultural calendar 农事历）",
+    "called": "v. 被称为，名叫（call 的过去分词）",
+    "can": "modal v. 能够，可以，可能",
+    "capture": "v. 吸引，俘获（人心），捕捉",
+    "carefully": "adv. 精心地，仔细地",
+    "casual": "adj. 随意的，非正式的，闲聊的",
+    "celebrated": "v. 歌颂，赞美（celebrate 的过去式）",
+    "century": "n. 世纪，百年",
+    "change": "n./v. 变化，转换，改变",
+    "changes": "n. 变化（change 的复数）",
+    "chats": "n. 闲聊，交谈（chat 的复数）",
+    "cheeses": "n. 奶酪，干酪（cheese 的复数）",
+    "chicago-area": "adj. 芝加哥地区的",
+    "choices": "n. 选择（choice 的复数）",
+    "choose": "v. 选择，挑选",
+    "clearer": "adj. 更清晰的（clear 的比较级）",
+    "closely": "adv. 紧密地，密切地",
+    "closes": "v. 关闭，关上（close 的第三人称单数）",
+    "clothes": "n. 衣服，衣物",
+    "clothing": "n. 衣着，服装（总称）",
+    "coffee": "n. 咖啡",
+    "colorful": "adj. 色彩艳丽的，五彩缤纷的（美式）",
+    "colourful": "adj. 色彩缤纷的，丰富多彩的（英式）",
+    "come": "v. 来，出现（come to life 焕发生机/呈现）",
+    "comfortable": "adj. 舒适的，自在的",
+    "commuters": "n. 通勤者，上下班族（commuter 的复数）",
+    "confidence": "n. 自信，信心",
+    "confident": "adj. 自信的，有把握的",
+    "connected": "adj. 有联结的，亲近的",
+    "connection": "n. 联结感，情感联系",
+    "conversation": "n. 对话，交谈",
+    "conversations": "n. 对话，交谈（conversation 的复数）",
+    "convey": "v. 传达，传递，表达",
+    "could": "modal v. 能够，可以（can 的过去式）",
+    "covering": "v. 遮蔽，覆盖（cover 的动名词）",
+    "created": "v. 创作，创造（create 的过去分词）",
+    "creative": "adj. 富有创意的，创造性的",
+    "cultural": "adj. 文化的",
+    "cultures": "n. 文化（culture 的复数）",
+    "customers": "n. 顾客，消费者（customer 的复数）",
+    "cutting": "v. 省去，削减（cut out 省去/去除）",
+    "daily": "adj. 日常的，每天的",
+    "deal": "v. 处理，应对（deal with 应对）",
+    "depending": "v. 取决于（depending on 取决于）",
+    "didn't": "aux. 没有（did not 的缩写）",
+    "different": "adj. 不同的，各异的",
+    "differently": "adv. 不同地，以不同方式",
+    "dip": "v. 下降，骤降（熟词僻义，非“蘸/浸”）",
+    "directly": "adv. 直接地",
+    "disappointing": "adj. 令人失望的",
+    "disappointment": "n. 失望，沮丧",
+    "do": "aux./v. 做；助动词",
+    "doing": "v. 做（doing so 这样做）",
+    "door": "n. 门",
+    "down": "adv. 向下，传下来（pass down 传承）",
+    "dramatic": "adj. 富有戏剧性的，引人注目的",
+    "dress": "n./v. 着装，服饰；穿着",
+    "due": "adj. 由于，归因于（due to 因为/出于）",
+    "during": "prep. 在……期间",
+    "economy": "n. 经济",
+    "energy": "n. 活力，能量，感染力",
+    "enjoyable": "adj. 愉快的，令人享受的",
+    "entering": "v. 进入（enter 的现在分词）",
+    "even": "adv. 甚至，即使（even though 尽管）",
+    "events": "n. 活动，集市，事件（event 的复数）",
+    "exactly": "adv. 确切地，清楚地",
+    "expect": "v. 预料，期待",
+    "expectations": "n. 期待，预期（expectation 的复数）",
+    "expected": "v. 预期的，预料的（expect 的过去式）",
+    "experience": "n. 经历，经验",
+    "expression": "n. 表达，表现",
+    "extreme": "adj. 极端的，强烈的",
+    "fact": "n. 事实（in fact 事实上）",
+    "false": "adj. 错误的，虚假的",
+    "family": "n. 家庭，家人",
+    "famous": "adj. 著名的，闻名的",
+    "farmers": "n. 农民，农户（farmers’ markets 农贸市集）",
+    "fear": "n. 恐惧，害怕",
+    "feast": "n. 盛宴，享受（a feast for the senses 感官盛宴）",
+    "feel": "v. 感到，觉得",
+    "feelings": "n. 情感，感受（feeling 的复数）",
+    "felt": "v. 感到，觉得（feel 的过去式）",
+    "find": "v. 觉得，发现，找到",
+    "flattered": "adj. 受宠若惊的，感到荣幸的",
+    "floating": "v. 飘散，弥漫，漂浮（float 的现在分词）",
+    "followed": "v. 遵循；紧随（be followed by 随之出现）",
+    "food": "n. 食物，食品",
+    "for": "prep. 为了；对于；因为；持续",
+    "found": "v. 发现（find 的过去式/过去分词）",
+    "founders": "n. 创始人，奠基人（founder 的复数）",
+    "frequency": "n. 频率，出现次数",
+    "fresh": "adj. 新鲜的",
+    "friendly": "adj. 友好的，亲切的",
+    "friends": "n. 朋友（friend 的复数）",
+    "from": "prep. 从……，来自",
+    "frustrating": "adj. 令人沮丧的，令人挫败的",
+    "funny": "adj. 风趣的，有趣的，滑稽的",
+    "gap": "n. （对话中的）停顿，间隔",
+    "gaps": "n. 停顿，间隔（gap 的复数）",
+    "going": "v. 流向，花到，去（go 的现在分词）",
+    "good": "adj. 好的，有益的",
+    "greater": "adj. 超过，大于（greater than 超过）",
+    "growing": "v. 种植（作物），生长（grow 的动名词）",
+    "had": "aux./v. 已经（过去完成时助动词）；拥有",
+    "has": "aux./v. 已经（现在完成时）；拥有",
+    "have": "v./aux. 拥有，具有；已经",
+    "he": "pron. 他",
+    "help": "v./n. 有助于，帮助（help with 有助于）",
+    "his": "pron. 他的",
+    "history": "n. 历史",
+    "how": "adv./conj. 如何，怎样",
+    "however": "adv. 然而，不过",
+    "identity": "n. 身份，认同感",
+    "impact": "v./n. 影响，作用",
+    "in": "prep. 在……里，在……方面",
+    "including": "prep. 包括，包含",
+    "increased": "adj. 增强的，增进的，增加的",
+    "incredibly": "adv. 极其，非常，难以置信地",
+    "indicate": "v. 表明，显示，指出",
+    "influence": "n./v. 影响，作用",
+    "influences": "n. 影响因素，作用（influence 的复数）",
+    "inspiring": "adj. 鼓舞人心的，催人奋进的",
+    "instructed": "v. 指示，要求（instruct 的过去式）",
+    "instruction": "n. 指示，指令",
+    "interacting": "v. 互动，交流（interact 的动名词）",
+    "interactions": "n. 互动，交往（interaction 的复数）",
+    "is": "v. 是（be 的第三人称单数）",
+    "it": "pron. 它；这（指代前文事件或形式主语）",
+    "it's": "它是，这是（it is 的缩写）",
+    "its": "pron. 它的",
+    "just": "adv. 仅仅，只是（not just 不仅仅）",
+    "know": "v. 知道，熟悉，了解",
+    "knows": "v. 知道（know 的第三人称单数）",
+    "lack": "n. 缺乏，不足（the lack of 缺乏）",
+    "late": "adj. 晚期的，末期的（late 18th century 18世纪末）",
+    "laughter": "n. 欢笑，笑声",
+    "learn": "v. 学会，学习",
+    "levels": "n. 程度，水平（level 的复数）",
+    "life": "n. 生活，生命（come to life 焕发生机/呈现）",
+    "light": "n. 光线，灯光",
+    "likely": "adj. 可能的，往往会（be likely to 很可能）",
+    "limitations": "n. 局限性，限制（limitation 的复数）",
+    "local": "adj. 当地的，本地的",
+    "long": "adj. 长的，长时间的",
+    "longer": "adj. 较长的，更长的（long 的比较级）",
+    "loud": "adv./adj. 大声地（out loud 大声地）",
+    "make": "v. 使，让，制造",
+    "many": "det./pron. 许多，很多",
+    "markedly": "adv. 显著地，明显地",
+    "markets": "n. 市集，市场（market 的复数）",
+    "materials": "n. 材料，画材（material 的复数）",
+    "may": "modal v. 可能，也许（may well 很可能）",
+    "mean": "v. 意味着，表示",
+    "meanings": "n. 含义，意义（meaning 的复数）",
+    "members": "n. 成员（family members 家人）",
+    "messages": "n. 信息，信号（message 的复数）",
+    "middlemen": "n. 中间商（middleman 的复数）",
+    "might": "modal v. 可能，也许",
+    "misplaced": "adj. 不必要的，无谓的（熟词僻义，非“放错位置”）",
+    "moment": "n. 时刻，瞬间",
+    "moments": "n. 时刻，契机（moment 的复数）",
+    "money": "n. 钱，资金",
+    "monthly": "adj. 每月的，每月一次的",
+    "mood": "n. 情绪，心情",
+    "more": "adv./det. 更加，更多",
+    "moreover": "adv. 再者，此外，而且",
+    "most": "adv./det. 最，大多数（most often 大多）",
+    "movement": "n. 运动，思潮",
+    "moving": "adj. 感人的，动人的",
+    "much": "det./adv. 很多，大部分（much of the time 大多数时候）",
+    "natural": "adj. 自然的，天然的",
+    "nature": "n. 大自然；天性（second nature 第二天性）",
+    "near": "prep./adj. 在……附近，身旁的",
+    "no": "det. 没有（no one 没有人）",
+    "norms": "n. 规范，准则（norm 的复数）",
+    "not": "adv. 不，不是",
+    "of": "prep. ……的，关于",
+    "often": "adv. 往往，经常",
+    "on": "prep. 关于，在……上（on sale 在售）",
+    "one": "num./pron. 一个，某一个",
+    "opens": "v. 打开，开启（open 的第三人称单数）",
+    "opportunity": "n. 机会，契机",
+    "opposite": "n./adj. 相反的情况，对立面",
+    "opt": "v. 选择，倾向于（opt for 选择）",
+    "or": "conj. 或者，还是",
+    "originally": "adv. 最初，原本",
+    "others": "pron. 他人，其他人",
+    "our": "pron. 我们的",
+    "out": "adv. 出来（cut out 省去；turn out 证明）",
+    "outdoor": "adj. 露天的，户外的",
+    "outfits": "n. 装扮，整套服饰（outfit 的复数）",
+    "outside": "prep./adv. 在……之外（outside the box 跳出定式）",
+    "overall": "adj. 整体的，总体的",
+    "overview": "n. 综述，概述",
+    "painting": "n. 绘画，画作",
+    "paintings": "n. 画作（painting 的复数）",
+    "panic": "v./n. 惊慌失措，恐慌",
+    "participants": "n. 参与者，受试者（participant 的复数）",
+    "partners": "n. 伙伴，交谈对象（partner 的复数）",
+    "pass": "v. 传递（pass down 传承/代代相传）",
+    "pause": "n. 停顿，暂停",
+    "people": "n. 人们，人",
+    "perceived": "v. 被看待，被感知（perceive 的过去分词）",
+    "perfectly": "adv. 非常，完全地，十分",
+    "performed": "v. 朗诵，演绎，表演（perform 的过去分词）",
+    "personality": "n. 性格，个性",
+    "phrases": "n. 短语，词组（phrase 的复数）",
+    "pick": "v. 挑选（pick up 选购/顺便买到）",
+    "planned": "v. 计划的，预想的（plan 的过去分词）",
+    "play": "v. 发挥（作用），扮演（play a role in 起作用）",
+    "plays": "v. 发挥（play 的第三人称单数）",
+    "poems": "n. 诗歌，诗篇（poem 的复数）",
+    "poetry": "n. 诗歌（总称）",
+    "positively": "adv. 积极地，正面地",
+    "powerful": "adj. 充满力量的，富有感染力的",
+    "prefer": "v. 偏爱，更喜欢",
+    "presents": "v. 带来，呈现（熟词僻义，非“赠送”）",
+    "pretty": "adv. 相当，很（pretty quickly 很快）",
+    "previous": "adj. 先前的，以往的",
+    "problem": "n. 问题，难题",
+    "problem-solving": "adj. 解决问题的",
+    "problems": "n. 问题（problem 的复数）",
+    "produce": "n. 农产品（熟词僻义，不可数名词，非“生产”）",
+    "producers": "n. 生产者，农户（producer 的复数）",
+    "profit": "n. 利润，收益",
+    "provide": "v. 提供，给予",
+    "psychology": "n. 心理，心理学",
+    "public": "adj. 公共的，公众的（public transportation 公共交通）",
+    "quickly": "adv. 迅速地，很快",
+    "raising": "v. 养殖（畜禽），饲养（raise 的动名词）",
+    "rarely": "adv. 很少，难得，几乎不",
+    "reader": "n. 读者",
+    "realise": "v. 意识到，明白（英式拼写，同 realize）",
+    "really": "adv. 真正地，确实",
+    "receive": "v. 收到，得到",
+    "recently": "adv. 最近，近期",
+    "recited": "v. 朗诵，背诵（recite 的过去分词）",
+    "refers": "v. 指的是（refer to 指代/涉及）",
+    "reflect": "v. 反映，体现",
+    "reflection": "n. 思考，反思",
+    "regarding": "prep. 关于，就……而言",
+    "regularity": "n. 规律性，举办频率",
+    "related": "adj. 相关的（be closely related to 密切相关）",
+    "researchers": "n. 研究人员（researcher 的复数）",
+    "responsible": "adj. 负责的（responsible for 负责……）",
+    "results": "n. 结果（result 的复数）",
+    "rhythm": "n. 节奏，韵律",
+    "role": "n. 作用，角色（play a role 发挥作用）",
+    "romanticism": "n. 浪漫主义（18世纪末兴起的文艺思潮）",
+    "sale": "n. 出售（on sale 在售，非“打折”）",
+    "same": "adj. 相同的（at the same time 同时）",
+    "saw": "v. 见证，带来，出现（无灵主语动词，非“看见”）",
+    "say": "v. 说，表达",
+    "season": "n. 季节（from season to season 随季节变化）",
+    "seasonal": "adj. 时令的，季节性的",
+    "second": "adj. 第二的（second nature 第二天性）",
+    "seconds": "n. 秒（second 的复数）",
+    "secure": "v. 获得，确保得到（熟词僻义，非“安全”）",
+    "see": "v. 看待，看见，理解",
+    "seeing": "v. 看到，了解（see 的动名词）",
+    "seem": "v. 似乎，好像",
+    "seems": "v. 似乎（seem 的第三人称单数）",
+    "selected": "adj./v. 挑选的，精选的（select 的过去分词）",
+    "self-esteem": "n. 自尊，自尊心",
+    "self-expression": "n. 自我表达",
+    "self-perception": "n. 自我认知",
+    "sell": "v. 出售，售卖",
+    "senses": "n. 感官（sense 的复数）",
+    "series": "n. 系列（a series of 一系列）",
+    "shaping": "v. 塑造，形成（shape 的动名词）",
+    "shoppers": "n. 消费者，购物者（shopper 的复数）",
+    "short": "adj. 短的，短暂的",
+    "shy": "v./adj. 回避（shy away from 回避/怯于）",
+    "significant": "adj. 重要的，显著的",
+    "silence": "n. 沉默，安静（in silence 静静地）",
+    "silences": "n. 沉默时刻（silence 的复数）",
+    "sit": "v. 坐着",
+    "size": "n. 规模，大小",
+    "skills": "n. 技能，能力（skill 的复数）",
+    "slows": "v. 慢下来，放缓（slow 的第三人称单数）",
+    "smell": "n. 香气，气味",
+    "so": "adv. 如此，这么（so...that 如此……以至于；doing so 这样做）",
+    "societal": "adj. 社会的，社会性的",
+    "solution": "n. 解决办法，解决方案",
+    "solutions": "n. 解决办法（solution 的复数）",
+    "some": "det. 一些，某些",
+    "someone": "pron. 某人，一个人",
+    "sometimes": "adv. 有时，偶尔",
+    "song": "n. 歌曲，歌唱",
+    "sounds": "n. 声音，读音，音韵（sound 的复数）",
+    "sources": "n. 源泉，来源（source 的复数）",
+    "stalls": "n. 摊位，货摊（stall 的复数）",
+    "stand": "v. 站着，站立",
+    "start": "v. 开始（start out 起初/着手）",
+    "stories": "n. 故事（story 的复数）",
+    "strangers": "n. 陌生人（stranger 的复数）",
+    "stressful": "adj. 令人倍感压力的，紧张的",
+    "strike": "v. 开启（strike up a conversation 搭话/开启交谈）",
+    "studies": "n. 研究（study 的复数）",
+    "styles": "n. 风格，款式（style 的复数）",
+    "such": "det. 这样的，如此的",
+    "support": "v./n. 支持，扶持",
+    "sure": "adj. 确信的（for sure 确切地）",
+    "talk": "v. 交谈，说话",
+    "talking": "v. 交谈（talk 的动名词）",
+    "technique": "n. 技巧，技法",
+    "tell": "v. 讲述，告诉",
+    "tempting": "adj. 诱人的，吸引人的",
+    "tend": "v. 往往，倾向于（tend to 往往会）",
+    "than": "conj./prep. 比（用于比较级）",
+    "that": "conj./pron. 那；引导定语/名词性/同位语从句",
+    "the": "art. 这，那（定冠词）",
+    "their": "pron. 他们的，它们的",
+    "them": "pron. 他们，它们（宾格）",
+    "then": "adv. 随后，然后",
+    "there": "adv. 那里（指代前文场景）；存在（there be）",
+    "there's": "有，出现（there is 的缩写）",
+    "they": "pron. 他们，它们",
+    "things": "n. 事物，事情（thing 的复数）",
+    "think": "v. 认为，思考",
+    "thinking": "n./v. 思考，思维（thinking outside the box 跳出定式）",
+    "this": "pron./det. 这，这个",
+    "those": "pron./det. 那些（人或物）",
+    "though": "conj. 尽管（even though 即使/尽管）",
+    "thoughts": "n. 思想，想法（thought 的复数）",
+    "thousands": "n. 数千（thousands of 数千）",
+    "through": "prep. 通过，借助",
+    "time": "n. 时间，时候（at the same time 同时）",
+    "times": "n. 时段，时期，次数（time 的复数）",
+    "to": "prep./inf. 向，对；不定式符号",
+    "told": "v. 被告知，被要求（tell 的过去分词）",
+    "too": "adv. 也，同样",
+    "topic": "n. 话题，主题",
+    "transport": "v. 带入（另一世界），使如临其境（熟词僻义）",
+    "transportation": "n. 交通工具，交通运输",
+    "true": "adj. 真实的，符合事实的",
+    "try": "v. 尝试，努力（try one’s best 竭尽全力）",
+    "trying": "v. 试图，努力（try 的现在分词）",
+    "turn": "v. 呈现，结果（turn out 结果是/事实证明）",
+    "turns": "v. 证明（it turns out that 事实证明）",
+    "two": "num. 二，两个",
+    "types": "n. 类型，种类（type 的复数）",
+    "understanding": "v./n. 理解，领会",
+    "understated": "adj. 低调的，内敛简约的（反义线索：bold, colorful）",
+    "unexpected": "adj. 意料之外的，意外的",
+    "up": "adv. 向上（pick up 选购；come up with 想出；strike up 开启）",
+    "us": "pron. 我们（宾格）",
+    "useful": "adj. 有用的，实用的",
+    "using": "v. 乘坐，使用（use 的现在分词）",
+    "usually": "adv. 通常，一般",
+    "vary": "v. 变化，因……而异",
+    "vegetables": "n. 蔬菜（vegetable 的复数）",
+    "want": "v. 想要，希望",
+    "warmth": "n. 温暖，温情",
+    "was": "v. 是（be 的过去式）",
+    "way": "n. 方式，方法",
+    "we": "pron. 我们",
+    "wear": "v. 穿，戴",
+    "wearables": "n. 穿戴衣物，穿戴品（结合上下文 clothes）",
+    "weekly": "adj. 每周的，每周一次的",
+    "well": "adv. 很可能（may well 很可能）；很好地",
+    "what": "pron. 所……的事物（引导名词性从句）",
+    "when": "conj. 当……时候；何时",
+    "where": "adv./conj. 在哪里，到哪里",
+    "whether": "conj. 无论（whether...or... 无论……还是……）",
+    "which": "pron. 哪一个；引导定语从句",
+    "while": "conj. 尽管，虽然（句首常表让步，非“当……时”）",
+    "who": "pron. 谁；引导定语从句指人",
+    "will": "modal v. 将，会",
+    "william": "n. 威廉（人名，William Wordsworth 威廉·华兹华斯）",
+    "willing": "adj. 愿意的，乐意的",
+    "with": "prep. 随着，带着，凭借，与……一起",
+    "wonders": "n. 奇观，奇妙之处（wonder 的复数）",
+    "words": "n. 字词，话语（word 的复数）",
+    "wordsworth": "n. 华兹华斯（英国浪漫主义诗人）",
+    "world": "n. 世界",
+    "write": "v. 书写，写作",
+    "written": "v. 落笔成文，写下的（write 的过去分词）",
+    "year": "n. 年，年度",
+    "years": "n. 年（year 的复数）",
+    "you": "pron. 你，你们",
+    "you're": "你（you are 的缩写）",
+    "your": "pron. 你的，你们的"
   }
 };
