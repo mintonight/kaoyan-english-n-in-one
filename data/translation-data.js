@@ -914,48 +914,155 @@ window.TRANSLATION_DATA = {
   },
 
   METHODS: {
-    steps: [
+    axiom: {
+      headline: '一句话只能有一个主干主语与谓语',
+      sub: '英语是“形合”严谨框架：没有主语也要造一个主语出来（There be / 形式主语 it），其余动作一律降格为修饰成分（从句 / 非谓语 / 介词短语）。看穿这一点，80% 的长句就能用同一套公式平推。',
+      examples: [
+        { cn: '桌子上有本书', en: 'There is a book on the table.', tag: '造主语 There be' },
+        { cn: '我在 B 站百大名单上看到了你的名字', en: "I saw your name on Bilibili's Top 100 list.", tag: '英文尾状语 → 中文前移' },
+        { cn: '你送我的猫抓住了一只会唱歌的老鼠', en: 'The cat you gave me caught a mouse that can sing.', tag: '[名][修] ↔ [修][名]' }
+      ]
+    },
+    blockDemos: [
       {
-        step: '01',
-        title: '30 秒通读全篇，定主题与词义场',
-        time: '约 1 分钟',
-        desc: '千万不要拿到第一句就埋头硬翻！先花 30 秒扫完 150 词全文，明确主题词、文章基调和段落关系。',
-        tips: [
-          '英语二翻译是整篇语篇，上下文就是最好的词典：如 2024 看到 farmers’ markets 就能立刻把 produce 锁定为“农产品”、on sale 锁定为“在售”。',
-          '确定核心高频词的统一译法（如 2025 的 gap 统一译“停顿”，2026 的 wearables 译“穿戴衣物”），前后一致不割裂。'
+        id: 'cat',
+        label: '入门秒懂 · 猫鼠模型',
+        note: '不管名词后面挂的是省略 that 的定语从句（you gave me）还是完整定语从句（that can sing），全都是同一块灰色「修饰成分」，直接与前面的名词交叉翻面；尾状语 at my home 直接甩到句首。',
+        en: [
+          { role: 'sub', text: 'The cat', tag: '名词主语' },
+          { role: 'mod', text: 'you gave me', tag: '修饰成分' },
+          { role: 'verb', text: 'caught', tag: '动词' },
+          { role: 'obj', text: 'a mouse', tag: '名词宾语' },
+          { role: 'mod', text: 'that can sing', tag: '修饰成分' },
+          { role: 'adv', text: 'at my home', tag: '尾状语' }
+        ],
+        cn: [
+          { role: 'adv', text: '在我家，', tag: '状语前移' },
+          { role: 'mod', text: '你送我的', tag: '修饰前置' },
+          { role: 'sub', text: '猫', tag: '名词主语' },
+          { role: 'verb', text: '抓住了', tag: '动词' },
+          { role: 'mod', text: '一只会唱歌的', tag: '修饰前置' },
+          { role: 'obj', text: '老鼠。', tag: '名词宾语' }
         ]
       },
       {
-        step: '02',
-        title: '“三刀切分法”拆解长难句',
-        time: '每句 15–30 秒',
-        desc: '遇到超过 20 词的句子，用铅笔在试卷上按三处信号打斜杠切分，先抓主干（主+谓+宾），再理修饰成分。',
-        tips: [
-          '第一刀切标点与并列连词（逗号、分号、破折号、and / but / yet），把大句拆成独立意群。',
-          '第二刀切从句引导词（that / which / who / when / while / although / whether），注意两个名词紧挨时是否藏着省略 that 的定语从句！',
-          '第三刀切非谓语与长介词短语（doing / done / to do / with / depending on），标出它究竟修饰谁。'
+        id: 'y2026',
+        label: '2026 真题 · 连环翻面',
+        note: '2026 首句看似长，其实套两遍 [名][修] → [修][名] 就秒杀：The influence [of wearables on psychology] 和 the clothes [we wear] 各自原地翻面即可。',
+        en: [
+          { role: 'sub', text: 'The influence', tag: '名词主语' },
+          { role: 'mod', text: 'of wearables on psychology', tag: '修饰成分' },
+          { role: 'verb', text: 'refers to', tag: '动词' },
+          { role: 'obj', text: 'how the clothes [we wear] affect our thoughts…', tag: '宾语从句（内部再套一次 [名][修]）' }
+        ],
+        cn: [
+          { role: 'mod', text: '穿戴衣物对心理的', tag: '修饰前置' },
+          { role: 'sub', text: '影响', tag: '名词主语' },
+          { role: 'verb', text: '指的是', tag: '动词' },
+          { role: 'obj', text: '我们所穿的衣服如何影响我们的思想……', tag: '内部翻面顺译' }
         ]
       },
       {
-        step: '03',
-        title: '保干顺译 + 汉语语序重组',
-        time: '约 15 分钟',
-        desc: '按意群先翻出完整意思保住采分点，再遵循“英汉结构互换”把译文理顺成自然汉语，不追求华丽辞藻，重准确通顺。',
-        tips: [
-          '短定语前置（“……的”），长定语/非限定定语/同位语从句直接拆句后置，宁拆短句、不造 50 字喘不过气的“火车头定语”。',
-          '被动语态能转主动就转主动，无灵主语转为状语或合理增补“人们/我们”，抽象名词灵活转为动词。'
-        ]
-      },
-      {
-        step: '04',
-        title: '脱离英文通读中文，去“翻译腔”自检',
-        time: '约 3 分钟',
-        desc: '写完后盖住英文，像读一篇中文科普短文一样默读一遍自己的译文——凡是读着拗口的地方，90% 是语序没调顺或漏词。',
-        tips: [
-          '删冗余：去掉多余的“一个”“进行”“被”“的”连用；把模糊的“它/它们/这”按需还原成具体名词。',
-          '核逻辑：检查转折（While / Although / But）、否定（rarely / not just）和专有名词/数字（如 2 seconds、18th century）是否准确无误。'
+        id: 'y2025',
+        label: '2025 真题 · 尾状语甩前',
+        note: '英语爱把时间/条件/对象状语挂在句尾（when entering a long gap / for conversations between friends），汉语习惯先铺垫场景，直接甩到连词 But 之后、主干之前。',
+        en: [
+          { role: 'adv', text: 'But', tag: '连词' },
+          { role: 'sub', text: 'such feelings', tag: '名词主语' },
+          { role: 'mod', text: 'of connection', tag: '修饰成分' },
+          { role: 'verb', text: 'markedly dip', tag: '动词' },
+          { role: 'adv', text: 'when entering a long gap.', tag: '尾状语' }
+        ],
+        cn: [
+          { role: 'adv', text: '但当进入长时间停顿时，', tag: '尾状语甩前' },
+          { role: 'mod', text: '这种联结的', tag: '修饰前置' },
+          { role: 'sub', text: '感觉', tag: '名词主语' },
+          { role: 'verb', text: '会显著下降。', tag: '动词' }
         ]
       }
+    ],
+    rules: [
+      {
+        no: 1,
+        order: '第 1 步 · 定骨架',
+        title: '句子结构对应',
+        summary: '先锁唯一主谓宾，其余统统打包成“修饰块 / 状语块”。',
+        detail: '拿到一句先找核心动词，切出「主语 — 谓语 — 宾语」骨架；把挂在名词后面的从句、分词、介词短语统一看成灰色 [修饰成分]，不要被一堆语法名词吓住。',
+        example: 'People feel more connected [to their conversation partners] → 修饰块提前：“人们会感到与交谈对象更有联系”。'
+      },
+      {
+        no: 3,
+        order: '第 2 步 · 锁边界',
+        title: '并列位置不变',
+        summary: '遇到 and / or 保持 A → B → C 原序，绝对不跨并列倒序！',
+        detail: '先看 and/or 后面第一个词的词性，往前找同词性、同层级的兄弟项。把并列项先用括号框死，翻译时严格按原顺序顺排，避免把后面的并列项错倒塞进前面名词的定语里。',
+        example: 'to talk to ..., [to] support ... and [to] pick up ... → 三个动词原形并列，按 1→2→3 顺译。'
+      },
+      {
+        no: 5,
+        order: '第 3 步 · 判长短',
+        title: '定语太长单独翻',
+        summary: '修饰超过约 8–10 个汉字，直接断开顺译，不进交叉公式！',
+        detail: '交叉公式最适合短修饰；遇到超长 to do 定语（provide an opportunity to...）、非限定 which 或 that 同位语从句，强行倒置会造出喘不过气的“火车头定语”，果断加逗号原地顺译。',
+        example: 'a misplaced anxiety [that they might not want to talk to us] → 断开：“一种不必要的焦虑，担心对方可能不想和我们说话”。'
+      },
+      {
+        no: 2,
+        order: '第 4 步 · 秒翻面',
+        title: '内部倒序翻译',
+        summary: '锁好并列、切完超长块后，每个小块内部执行 [名][修] → [修][名]。',
+        detail: '在最小颗粒度的短名词块内部从后往前翻（如 the people responsible for growing or raising your food → 负责种植或养殖食物的人）；长尾状语直接跨过谓宾甩回主语前或谓语前。',
+        example: 'the frequency and impact [of gaps (greater than 2 seconds)] → “超过两秒的停顿的频率及影响”。'
+      },
+      {
+        no: 4,
+        order: '第 5 步 · 消歧义',
+        title: '代词还原这个*',
+        summary: '跨句或容易指代不明的 it / them / this / there，直接换回具体名词。',
+        detail: '英语靠代词衔接，汉语靠实词复现。如果脱离上一句单独读这句中文，看不出“它 / 它们 / 那里”指什么，就把真实指代对象写出来，流畅度立刻提一档。',
+        example: 'Long gaps there saw... / meanings attributed to them → “在朋友的对话中” / “赋予这些衣物的含义”。'
+      }
+    ],
+    patches: [
+      {
+        id: 'split',
+        badge: '报警器 ① · 断句补丁',
+        trigger: '触发信号：按公式倒序发现“一口气念不完”，或撞上长并列 / 破折号',
+        desc: '只管“什么时候停下倒序、原地顺译”。考场记 3 个高频切刀点就够用，绝不死背语法分类：',
+        triggers: [
+          { label: '抽象名词 + 长 to do / that', rule: '见到 provide an opportunity to... / a way to... / anxiety that...，在名词后加逗号断开，用“让你可以…… / 担心……”原地顺译。' },
+          { label: '长并列 A, B and C', rule: '看 and 后第一词的词性，往前对齐同词性兄弟项；大块按 1→2→3 顺排，只在每个小块内部用交叉倒序。' },
+          { label: '非限定 , which & 破折号', rule: ', which 直接断成独立分句（“这会影响……”）；双破折号插入语先跳过抓主干，再把插入内容顺手拼回。' }
+        ],
+        demo: {
+          year: '2024 英语二 · 经典长并列拆解',
+          en: 'They also provide an opportunity | to talk to [the people (responsible for growing or raising your food)], support your local economy and pick up fresh seasonal produce — all at the same time.',
+          bad: '硬套规则 2 从尾一路倒推：“……提供了一个与每年在相同时间采摘新鲜当季作物、支撑当地经济、种植和培育食物的人们交流的机会。”（并列层级崩塌 + 40 字火车头定语）',
+          good: '触发断句补丁（主干落地 → 并列 1/2/3 顺排 → 仅块①内部翻面）：“它们还提供了一个机会，让你可以与负责种植或养殖食物的人交谈、支持当地经济，并选购新鲜的时令农产品——这一切都能同时实现。”'
+        }
+      },
+      {
+        id: 'idiom',
+        badge: '报警器 ② · 说人话补丁',
+        trigger: '触发信号：按主谓宾套完公式，译出来的中文“像机翻”或逻辑怪异',
+        desc: '每篇通常只出现 1–2 句，不用单独学理论——刷真题和闪卡时见一个收一个，专治 3 类“主语必须换人 / 词义必须换轨”的特例：',
+        triggers: [
+          { label: '无灵主语换人', rule: '时间/地点/抽象物 + saw / witness / bring（如 Long gaps there saw increased connection）→ 把主语转为状语，动词意译为“出现 / 带来 / 增进”。' },
+          { label: '连环“被”字转主动', rule: 'be followed by / created to be performed → 去掉多余“被”字，转为“之后往往会…… / 为了……而创作”。' },
+          { label: '熟词僻义看词性', rule: 'produce（农产品）、dip（下降）、secure（获得）、wearables（穿戴衣物）→ 先判词性，再放回全段主题检验逻辑。' }
+        ],
+        demo: {
+          year: '2025 英语二 · 无灵主语 & 被动换轨',
+          en: 'Long gaps there saw increased connection. / Long gaps between strangers are likely to be followed by a change in topic.',
+          bad: '按公式直套主谓对应：“那里的长缺口看见了增加的连接。/ 陌生人之间的长停顿很可能被一个话题的改变所跟随。”',
+          good: '触发说人话补丁（还原 there + 无灵转主动 + 去“被”）：“在朋友的对话中，长停顿反而增进了彼此的联结。/ 陌生人之间的长停顿之后，往往会随之转换话题。”'
+        }
+      }
+    ],
+    pacing: [
+      { phase: '开头 · 30 秒', title: '扫全篇定词义场', desc: '看主题词（如 farmers’ markets / silence），提前锁定熟词僻义（produce / gap / wearables），统一全文译法。' },
+      { phase: '主体 · 18–20 分钟', title: '公式平推 + 按需报警', desc: '80% 句子用「三把叉 + 积木」一秒出语序；只对卡壳的那 1–2 句触发「断句 / 说人话」补丁，心里顺完一整句再落笔。' },
+      { phase: '收尾 · 2 分钟', title: '脱英默读自检', desc: '盖住英文通读一遍中文：专门抓留在句尾的英文状语（如“通过他们的产品”甩回前面）、多余“的/被”和模糊代词。' }
     ],
     pitfalls: [
       {
@@ -993,9 +1100,9 @@ window.TRANSLATION_DATA = {
         { range: '0–6 分（第四/五档）', desc: '对原文结构理解偏差较大，译文支离破碎或漏译过多。' }
       ],
       routine: [
-        { phase: '第一遍 · 限时独立翻', detail: '用本页「全篇自测」模式，20–25 分钟不查词独立写完译文，把真实不会的词和理不清的句型彻底暴露出来。' },
-        { phase: '第二遍 · 逐句三维度复盘', detail: '切到「逐句精析」模式，对照参考译文标出自己的三类失分：①词义误判（熟词僻义）；②句法看错（找错修饰对象）；③表达不顺（翻译腔）。' },
-        { phase: '第三遍 · 遮盖口译巩固', detail: '次日打开逐句精析点击「隐藏全部译文」，只看英文流畅口译一遍；重点把近 6 年反复考的定语从句、非谓语和无灵主语练成条件反射。' }
+        { phase: '第一遍 · 公式限时平推', detail: '用「一、近六年真题 → 全篇自测」20–25 分钟不查词写完：全篇以「三把叉公式 + 积木模型」为主干提速，真实暴露卡壳句。' },
+        { phase: '第二遍 · 报警器定点排雷', detail: '切到「逐句精析」对照参考译文，只抓套公式翻车的那 1–2 句（断句边界错了？尾状语忘前移？无灵主语/熟词僻义？），记入本题笔记。' },
+        { phase: '第三遍 · 独立闪卡算法巩固', detail: '把真题句子交给「五、闪卡复习」的 FSRS 间隔重复系统，按遗忘曲线自动抽测，把高频断句直觉和熟词僻义练成肌肉记忆。' }
       ]
     }
   },

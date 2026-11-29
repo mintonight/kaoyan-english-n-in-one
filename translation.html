@@ -978,20 +978,178 @@ table.vtable tbody tr:hover{background:#fbf7f1}
 .vt-lit{color:var(--warn);text-decoration:line-through;opacity:.82}
 .vt-ctx{color:var(--ok);font-weight:700}
 
-/* Methods: 4 Steps, Pitfalls, Scoring, Routine */
-.step-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.step-card{
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:18px 20px;box-shadow:var(--shadow-sm);
+/* Methods: Visual Formula Engine + 5 Rules + 2 Alarm Patches + Pacing */
+.fm-axiom{
+  background:linear-gradient(135deg,#fffbf5 0%,#f9efe0 100%);
+  border:1px solid var(--accent-border);border-left:4px solid var(--accent);
+  border-radius:16px;padding:16px 20px;margin-bottom:16px;box-shadow:var(--shadow-sm);
 }
-.step-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-.step-no{
-  font-family:var(--serif);font-style:italic;font-size:20px;font-weight:800;color:var(--accent);
+.fm-axiom-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.fm-axiom-badge{
+  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;
+  color:#fff;background:var(--accent);padding:3px 10px;border-radius:99px;
 }
-.step-card h3{margin:0 0 7px;font-size:15.5px;font-weight:750;color:var(--ink)}
-.step-desc{margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.7}
-.step-tips{margin:0;padding-left:18px;font-size:12.8px;color:var(--ink);line-height:1.75}
-.step-tips li{margin-bottom:4px}
+.fm-axiom-title{margin:0;font-size:16.5px;font-weight:800;color:var(--ink)}
+.fm-axiom-sub{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.72}
+.fm-axiom-ex{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fm-ax-item{
+  background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 12px;
+}
+.fm-ax-tag{font-size:11px;font-weight:750;color:var(--accent);margin-bottom:4px}
+.fm-ax-cn{font-size:12.5px;color:var(--ink);font-weight:650;line-height:1.5}
+.fm-ax-en{font-family:var(--serif);font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+
+.fm-card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:20px 22px;box-shadow:var(--shadow-md);margin-bottom:16px;
+}
+.fm-card-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line);
+}
+.fm-card-title{font-size:15px;font-weight:800;color:var(--ink);display:inline-flex;align-items:center;gap:7px}
+.fm-card-title svg{color:var(--accent)}
+.fm-svg-wrap{
+  background:#fffdf9;border:1px solid var(--line);border-radius:14px;
+  padding:14px 12px 10px;overflow-x:auto;
+}
+.fm-svg-wrap svg{display:block;width:100%;min-width:620px;height:auto}
+.fm-svg-legend{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-top:10px;font-size:12px;color:var(--muted);
+}
+.fm-leg-items{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fm-leg-dot{display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.fm-leg-dot i{display:inline-block;width:16px;height:2.5px;border-radius:2px}
+
+/* Block Model Interactive Switcher */
+.fm-demo-tabs{display:flex;flex-wrap:wrap;gap:7px}
+.fm-demo-tab{
+  border:1px solid var(--line);background:var(--subtle);color:var(--muted);
+  font-family:inherit;font-size:12px;font-weight:650;
+  padding:5px 12px;border-radius:99px;cursor:pointer;transition:all .14s;
+}
+.fm-demo-tab:hover{color:var(--ink);border-color:var(--line-strong);background:#fff}
+.fm-demo-tab.active{color:var(--accent);border-color:var(--accent-border);background:var(--accent-soft)}
+.fm-model-box{
+  background:#fffdf9;border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px;
+}
+.fm-schema-row{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:8px 10px;border-radius:10px;background:var(--subtle);margin-bottom:10px;
+}
+.fm-schema-row:last-child{margin-bottom:0}
+.fm-lang-tag{
+  font-size:11.5px;font-weight:800;min-width:44px;text-align:center;
+  padding:3px 7px;border-radius:7px;background:#fff;border:1px solid var(--line);color:var(--ink);
+  flex-shrink:0;
+}
+.fm-blocks{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;flex:1}
+.fm-blk{
+  display:inline-flex;flex-direction:column;justify-content:center;
+  padding:6px 11px;border-radius:10px;border:1px solid transparent;line-height:1.35;
+}
+.fm-blk-txt{font-size:13.5px;font-weight:700}
+.fm-blk-txt.en{font-family:var(--serif);font-size:14.2px}
+.fm-blk-tag{font-size:10px;font-weight:700;opacity:.82;margin-top:2px}
+.fm-blk.r-sub{background:#fff3e6;border-color:#f0c392;color:#b84c0b}
+.fm-blk.r-mod{background:#f1efec;border-color:#d4cfc7;color:#524b43}
+.fm-blk.r-verb{background:#ebf7ee;border-color:#b6dfc2;color:#166534}
+.fm-blk.r-obj{background:#ebf3fb;border-color:#b7d1ec;color:#1d4e89}
+.fm-blk.r-adv{background:#fdf0f3;border-color:#ebc0cb;color:#9f2a4c}
+.fm-swap-arrow{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin:8px 0;font-size:12px;font-weight:750;color:var(--accent);
+}
+.fm-demo-note{
+  margin-top:12px;padding:10px 13px;border-radius:10px;
+  background:var(--subtle);border-left:3px solid var(--accent);
+  font-size:12.6px;line-height:1.7;color:var(--muted);
+}
+
+/* 5 Rules with Priority Pipeline */
+.fm-order-bar{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+  background:var(--card);border:1px solid var(--accent-border);border-radius:13px;
+  padding:11px 15px;margin-bottom:14px;box-shadow:var(--shadow-sm);
+  font-size:12.5px;color:var(--ink);
+}
+.fm-order-bar strong{color:var(--accent);margin-right:2px}
+.fm-ord-chip{
+  display:inline-flex;align-items:center;gap:4px;font-weight:750;font-size:12px;
+  padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);
+  border:1px solid var(--accent-border);
+}
+.fm-ord-sep{color:var(--light);font-weight:800}
+.fm-rule-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.fm-rule-card{
+  background:var(--card);border:1px solid var(--line);border-radius:15px;
+  padding:16px 18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px;
+}
+.fm-rule-card.span-2{grid-column:span 2}
+.fm-rc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fm-rc-no{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:15px;font-weight:800;color:var(--ink);
+}
+.fm-rc-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:8px;font-size:12.5px;font-weight:800;
+  background:var(--accent);color:#fff;font-variant-numeric:tabular-nums;
+}
+.fm-rc-sum{font-size:13.2px;font-weight:700;color:var(--accent);line-height:1.55}
+.fm-rc-det{font-size:12.6px;color:var(--muted);line-height:1.72;margin:0}
+.fm-rc-ex{
+  margin-top:auto;padding:8px 11px;border-radius:9px;
+  background:var(--subtle);border:1px solid var(--line);
+  font-size:12.2px;color:var(--ink);line-height:1.65;
+}
+
+/* 2 Alarm Patches */
+.fm-patch-list{display:flex;flex-direction:column;gap:16px}
+.fm-patch{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:20px 22px;box-shadow:var(--shadow-sm);
+}
+.fm-patch.is-split{border-top:3px solid var(--blue)}
+.fm-patch.is-idiom{border-top:3px solid var(--warn)}
+.fm-patch-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.fm-patch-badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;
+  padding:4px 11px;border-radius:99px;
+}
+.fm-patch.is-split .fm-patch-badge{background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue-border)}
+.fm-patch.is-idiom .fm-patch-badge{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn-border)}
+.fm-patch-trig{font-size:12.8px;font-weight:700;color:var(--ink)}
+.fm-patch-desc{margin:0 0 12px;font-size:12.8px;color:var(--muted);line-height:1.7}
+.fm-trig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.fm-trig-item{
+  background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:11px 13px;
+}
+.fm-trig-label{font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:5px}
+.fm-trig-rule{font-size:12.2px;color:var(--muted);line-height:1.68}
+.fm-patch-demo{
+  background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 15px;
+}
+.fm-pd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.fm-pd-en{
+  font-family:var(--serif);font-size:14.2px;line-height:1.72;color:#221c16;
+  background:var(--subtle);border-radius:9px;padding:9px 12px;margin:0 0 10px;
+}
+.fm-patch-foot{
+  display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px;
+}
+
+/* Pacing Strip */
+.fm-pacing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.fm-pace-card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;box-shadow:var(--shadow-sm);
+}
+.fm-pace-time{font-size:11.5px;font-weight:800;color:var(--accent);letter-spacing:.03em}
+.fm-pace-title{font-size:14.2px;font-weight:800;color:var(--ink);margin:4px 0 6px}
+.fm-pace-desc{font-size:12.4px;color:var(--muted);line-height:1.68;margin:0}
 
 .pitfall-list{display:flex;flex-direction:column;gap:12px}
 .pitfall-card{
@@ -1069,7 +1227,8 @@ table.vtable tbody tr:hover{background:#fbf7f1}
 @media (max-width:960px){
   .main-tabs{grid-template-columns:repeat(2,1fr);gap:10px}
   .year-strip{grid-template-columns:repeat(3,1fr)}
-  .practice-grid,.kpi-grid,.step-grid,.pf-cols,.score-grid,.check-grid{grid-template-columns:1fr}
+  .practice-grid,.kpi-grid,.pf-cols,.score-grid,.check-grid,.fm-axiom-ex,.fm-rule-grid,.fm-trig-grid,.fm-pacing-grid{grid-template-columns:1fr}
+  .fm-rule-card.span-2{grid-column:auto}
   .anki-deck-grid{grid-template-columns:repeat(2,1fr)}
   .anki-metrics{grid-template-columns:repeat(2,1fr)}
 }
@@ -1250,32 +1409,177 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     </div>
   </section>
 
-  <!-- BLOCK 3: POSITIVE METHODOLOGY -->
+  <!-- BLOCK 3: POSITIVE METHODOLOGY (FORMULA-FIRST + 2 ALARM PATCHES) -->
   <section id="panel-methods" hidden>
     <div class="subnav" data-subnav>
-      <button class="active" data-jump="sec-steps">考场四步法</button>
-      <button data-jump="sec-scoring">评分与精翻闭环</button>
+      <button class="active" data-jump="sec-formula">主干 · 核心公式图</button>
+      <button data-jump="sec-rules">五条核心口诀</button>
+      <button data-jump="sec-patches">辅助 · 两个报警器补丁</button>
+      <button data-jump="sec-scoring">考场节奏与精翻闭环</button>
     </div>
 
-    <div class="g-sec" id="sec-steps">
+    <div class="g-sec" id="sec-formula">
       <div class="g-head">
         <h2>
           <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></svg>
-          <span>考场四步解题法</span>
+          <span>主干操作系统：英汉结构交叉公式 &amp; 积木模型</span>
         </h2>
-        <span>针对考研英语（二）15 分整篇分档阅卷规律</span>
+        <span>覆盖 80% 真题句子 · 先练成本能反射，速度最快</span>
       </div>
-      <div class="step-grid" id="method-steps"></div>
+
+      <div id="method-axiom"></div>
+
+      <div class="fm-card">
+        <div class="fm-card-head">
+          <span class="fm-card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+            <span>图一 · 英汉语序「三把叉」交叉公式</span>
+          </span>
+          <span class="pill accent">短修饰直接翻面 · 长尾状语甩回前面</span>
+        </div>
+        <div class="fm-svg-wrap">
+          <svg viewBox="0 0 840 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="英汉语序三把叉交叉公式图">
+            <defs>
+              <marker id="fm-arr-adv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9f2a4c"/>
+              </marker>
+            </defs>
+            <!-- Subtle notebook guide lines -->
+            <line x1="16" y1="52" x2="824" y2="52" stroke="rgba(45,34,22,0.06)" stroke-width="1"/>
+            <line x1="16" y1="96" x2="824" y2="96" stroke="rgba(45,34,22,0.08)" stroke-width="1"/>
+            <line x1="16" y1="176" x2="824" y2="176" stroke="rgba(45,34,22,0.08)" stroke-width="1"/>
+            <line x1="16" y1="220" x2="824" y2="220" stroke="rgba(45,34,22,0.06)" stroke-width="1"/>
+
+            <!-- Dashed arc: trailing long adverbial jumps to front / pre-verb -->
+            <path d="M 758 56 C 724 10, 212 10, 162 54" fill="none" stroke="#9f2a4c" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#fm-arr-adv)"/>
+            <rect x="292" y="8" width="332" height="24" rx="12" fill="#fdf0f3" stroke="#ebc0cb" stroke-width="1"/>
+            <text x="458" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f2a4c">长尾状语（时间 / 地点 / 条件）常直接甩回主语前或谓语前</text>
+
+            <!-- Row 1: English -->
+            <rect x="18" y="58" width="68" height="32" rx="9" fill="#2d2219"/>
+            <text x="52" y="79" text-anchor="middle" font-size="13" font-weight="800" fill="#fdf6ec">英语</text>
+
+            <rect x="114" y="58" width="76" height="32" rx="9" fill="#fdf0f3" stroke="#ebc0cb"/>
+            <text x="152" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#9f2a4c">（状语）</text>
+
+            <rect x="214" y="58" width="68" height="32" rx="9" fill="#fff3e6" stroke="#f0c392"/>
+            <text x="248" y="79" text-anchor="middle" font-size="14" font-weight="800" fill="#b84c0b">主语</text>
+
+            <rect x="304" y="58" width="76" height="32" rx="9" fill="#f1efec" stroke="#d4cfc7"/>
+            <text x="342" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#524b43">（定语）</text>
+
+            <rect x="414" y="58" width="68" height="32" rx="9" fill="#ebf7ee" stroke="#b6dfc2"/>
+            <text x="448" y="79" text-anchor="middle" font-size="14" font-weight="800" fill="#166534">谓语</text>
+
+            <rect x="504" y="58" width="76" height="32" rx="9" fill="#fdf0f3" stroke="#ebc0cb"/>
+            <text x="542" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#9f2a4c">（状语）</text>
+
+            <rect x="614" y="58" width="68" height="32" rx="9" fill="#ebf3fb" stroke="#b7d1ec"/>
+            <text x="648" y="79" text-anchor="middle" font-size="14" font-weight="800" fill="#1d4e89">宾语</text>
+
+            <rect x="700" y="58" width="118" height="32" rx="9" fill="#f1efec" stroke="#d4cfc7"/>
+            <text x="759" y="79" text-anchor="middle" font-size="12.5" font-weight="700" fill="#524b43">（定语 / 尾状）</text>
+
+            <!-- Crossing Lines -->
+            <!-- Vertical: Front Adverbial stays front -->
+            <line x1="152" y1="94" x2="152" y2="178" stroke="#9f2a4c" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Cross 1: Subject x Attributive -->
+            <line x1="248" y1="94" x2="342" y2="178" stroke="#b84c0b" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="342" y1="94" x2="248" y2="178" stroke="#177a53" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Cross 2: Verb x Adverbial -->
+            <line x1="448" y1="94" x2="542" y2="178" stroke="#b84c0b" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="542" y1="94" x2="448" y2="178" stroke="#177a53" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Cross 3: Object x Attributive -->
+            <line x1="648" y1="94" x2="748" y2="178" stroke="#b84c0b" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="748" y1="94" x2="648" y2="178" stroke="#177a53" stroke-width="2.2" stroke-linecap="round"/>
+
+            <!-- Row 2: Chinese -->
+            <rect x="18" y="182" width="68" height="32" rx="9" fill="#a84a0c"/>
+            <text x="52" y="203" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">汉语</text>
+
+            <rect x="114" y="182" width="76" height="32" rx="9" fill="#fdf0f3" stroke="#ebc0cb"/>
+            <text x="152" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#9f2a4c">（状语）</text>
+
+            <rect x="210" y="182" width="76" height="32" rx="9" fill="#f1efec" stroke="#d4cfc7"/>
+            <text x="248" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#524b43">（定语）</text>
+
+            <rect x="308" y="182" width="68" height="32" rx="9" fill="#fff3e6" stroke="#f0c392"/>
+            <text x="342" y="203" text-anchor="middle" font-size="14" font-weight="800" fill="#b84c0b">主语</text>
+
+            <rect x="410" y="182" width="76" height="32" rx="9" fill="#fdf0f3" stroke="#ebc0cb"/>
+            <text x="448" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#9f2a4c">（状语）</text>
+
+            <rect x="508" y="182" width="68" height="32" rx="9" fill="#ebf7ee" stroke="#b6dfc2"/>
+            <text x="542" y="203" text-anchor="middle" font-size="14" font-weight="800" fill="#166534">谓语</text>
+
+            <rect x="610" y="182" width="76" height="32" rx="9" fill="#f1efec" stroke="#d4cfc7"/>
+            <text x="648" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#524b43">（定语）</text>
+
+            <rect x="714" y="182" width="68" height="32" rx="9" fill="#ebf3fb" stroke="#b7d1ec"/>
+            <text x="748" y="203" text-anchor="middle" font-size="14" font-weight="800" fill="#1d4e89">宾语</text>
+          </svg>
+        </div>
+        <div class="fm-svg-legend">
+          <div class="fm-leg-items">
+            <span class="fm-leg-dot"><i style="background:#b84c0b"></i>主干（主 / 谓 / 宾）落位</span>
+            <span class="fm-leg-dot"><i style="background:#177a53"></i>修饰成分前翻（定语→名词前，状语→动词前）</span>
+            <span class="fm-leg-dot"><i style="background:#9f2a4c"></i>句首状语保留 / 尾状语前移</span>
+          </div>
+          <span>记住这三把叉，80% 的英汉语序一秒出结果</span>
+        </div>
+      </div>
+
+      <div class="fm-card">
+        <div class="fm-card-head">
+          <span class="fm-card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+            <span>图二 · 中英「积木块」思维模型（点击切换真题演练）</span>
+          </span>
+          <div class="fm-demo-tabs" id="fm-demo-tabs"></div>
+        </div>
+        <div id="method-block-model"></div>
+      </div>
+    </div>
+
+    <div class="g-sec" id="sec-rules">
+      <div class="g-head">
+        <h2>
+          <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>五条核心口诀（带考场防踩坑执行优先级）</span>
+        </h2>
+        <span>原版 5 条口诀一条不废，关键是“先锁并列、先断长定语，最后才局部倒序”</span>
+      </div>
+      <div class="fm-order-bar" aria-label="考场执行顺序">
+        <strong>考场执行顺序：</strong>
+        <span class="fm-ord-chip">1. 句子结构对应</span><span class="fm-ord-sep">→</span>
+        <span class="fm-ord-chip">3. 并列位置不变</span><span class="fm-ord-sep">→</span>
+        <span class="fm-ord-chip">5. 定语太长单独翻</span><span class="fm-ord-sep">→</span>
+        <span class="fm-ord-chip">2. 内部倒序翻译</span><span class="fm-ord-sep">→</span>
+        <span class="fm-ord-chip">4. 代词还原这个*</span>
+      </div>
+      <div class="fm-rule-grid" id="method-rules"></div>
+    </div>
+
+    <div class="g-sec" id="sec-patches">
+      <div class="g-head">
+        <h2>
+          <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span>辅助补丁：两个考场“报警器”（按需触发，专治 20% 难句）</span>
+        </h2>
+        <span>公式顺畅就一路平推；只有报警器响了，才切换对应补丁</span>
+      </div>
+      <div class="fm-patch-list" id="method-patches"></div>
     </div>
 
     <div class="g-sec" id="sec-scoring">
       <div class="g-head">
         <h2>
           <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
-          <span>15 分评分分档 &amp; 日常三遍精翻法</span>
+          <span>考场 25 分钟配速 · 15 分分档 &amp; 主辅精翻闭环</span>
         </h2>
-        <span>踩准档位标准，稳拿 11–13+ 分</span>
+        <span>以视觉公式提速，用真题排雷 + 闪卡巩固冲刺第一档（12–14 分）</span>
       </div>
+      <div class="fm-pacing-grid" id="method-pacing"></div>
       <div class="score-grid" id="method-scoring"></div>
     </div>
   </section>
@@ -1402,6 +1706,7 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     studySlashes: false,
     studySessionCounts: { again: 0, hard: 0, good: 0, easy: 0 },
     selectedFreq: '',
+    methodDemoId: 'cat',
     clinicCat: '全部',
     checkedItems: {},
     timerSec: 25 * 60,
@@ -3067,6 +3372,136 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     }).join('');
   }
 
+  function renderMethodBlockModel() {
+    var demos = METHODS.blockDemos || [];
+    if (!demos.length) return;
+    var active = demos[0];
+    for (var i = 0; i < demos.length; i++) {
+      if (demos[i].id === state.methodDemoId) { active = demos[i]; break; }
+    }
+    var tabsEl = $('fm-demo-tabs');
+    if (tabsEl) {
+      tabsEl.innerHTML = demos.map(function (d) {
+        return '<button type="button" class="fm-demo-tab' + (d.id === active.id ? ' active' : '') + '" data-method-demo="' + esc(d.id) + '">' + esc(d.label) + '</button>';
+      }).join('');
+    }
+    var box = $('method-block-model');
+    if (!box) return;
+    function renderBlocks(arr, isEn) {
+      return (arr || []).map(function (b) {
+        return '<span class="fm-blk r-' + esc(b.role) + '">' +
+          '<span class="fm-blk-txt' + (isEn ? ' en' : '') + '">' + esc(b.text) + '</span>' +
+          '<span class="fm-blk-tag">' + esc(b.tag) + '</span>' +
+        '</span>';
+      }).join('');
+    }
+    box.innerHTML =
+      '<div class="fm-model-box">' +
+        '<div class="fm-schema-row">' +
+          '<span class="fm-lang-tag">英文</span>' +
+          '<div class="fm-blocks">' + renderBlocks(active.en, true) + '</div>' +
+        '</div>' +
+        '<div class="fm-swap-arrow" aria-hidden="true"><span>⇅</span><span>[名词][修饰] 交叉翻面 · 尾状语前移</span><span>⇅</span></div>' +
+        '<div class="fm-schema-row">' +
+          '<span class="fm-lang-tag" style="color:var(--accent);border-color:var(--accent-border)">中文</span>' +
+          '<div class="fm-blocks">' + renderBlocks(active.cn, false) + '</div>' +
+        '</div>' +
+        '<div class="fm-demo-note">' + esc(active.note) + '</div>' +
+      '</div>';
+  }
+
+  function renderMethodsSection() {
+    var ax = METHODS.axiom || {};
+    var axEl = $('method-axiom');
+    if (axEl && ax.headline) {
+      axEl.innerHTML =
+        '<div class="fm-axiom">' +
+          '<div class="fm-axiom-top">' +
+            '<span class="fm-axiom-badge">⚠️ 底层第一定律</span>' +
+            '<h3 class="fm-axiom-title">' + esc(ax.headline) + '</h3>' +
+          '</div>' +
+          '<p class="fm-axiom-sub">' + esc(ax.sub) + '</p>' +
+          '<div class="fm-axiom-ex">' +
+            (ax.examples || []).map(function (ex) {
+              return '<div class="fm-ax-item">' +
+                '<div class="fm-ax-tag">' + esc(ex.tag) + '</div>' +
+                '<div class="fm-ax-cn">' + esc(ex.cn) + '</div>' +
+                '<div class="fm-ax-en">' + esc(ex.en) + '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+    }
+
+    renderMethodBlockModel();
+
+    var rules = METHODS.rules || [];
+    var rulesEl = $('method-rules');
+    if (rulesEl) {
+      rulesEl.innerHTML = rules.map(function (r, idx) {
+        var spanCls = (rules.length % 2 === 1 && idx === rules.length - 1) ? ' span-2' : '';
+        return '<article class="fm-rule-card' + spanCls + '">' +
+          '<div class="fm-rc-top">' +
+            '<span class="fm-rc-no"><span class="fm-rc-num">' + esc(r.no) + '</span><span>' + esc(r.title) + '</span></span>' +
+            '<span class="pill accent">' + esc(r.order) + '</span>' +
+          '</div>' +
+          '<div class="fm-rc-sum">' + esc(r.summary) + '</div>' +
+          '<p class="fm-rc-det">' + esc(r.detail) + '</p>' +
+          '<div class="fm-rc-ex"><b>真题速用：</b>' + esc(r.example) + '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    var patchesEl = $('method-patches');
+    if (patchesEl) {
+      patchesEl.innerHTML = (METHODS.patches || []).map(function (p) {
+        var cls = p.id === 'split' ? ' is-split' : ' is-idiom';
+        var footBtns = p.id === 'idiom'
+          ? '<div class="fm-patch-foot">' +
+              '<button type="button" class="tbtn" data-method-jump-tab="pitfalls" data-method-jump-sec="sec-vocab">去查熟词僻义速查表 →</button>' +
+              '<button type="button" class="tbtn primary" data-method-jump-tab="flashcards">去闪卡复习巩固难句 →</button>' +
+            '</div>'
+          : '<div class="fm-patch-foot">' +
+              '<button type="button" class="tbtn" data-method-jump-tab="exams">回真题实战练手 →</button>' +
+            '</div>';
+        return '<article class="fm-patch' + cls + '">' +
+          '<div class="fm-patch-head">' +
+            '<span class="fm-patch-badge">' + esc(p.badge) + '</span>' +
+            '<span class="fm-patch-trig">' + esc(p.trigger) + '</span>' +
+          '</div>' +
+          '<p class="fm-patch-desc">' + esc(p.desc) + '</p>' +
+          '<div class="fm-trig-grid">' +
+            (p.triggers || []).map(function (t) {
+              return '<div class="fm-trig-item"><div class="fm-trig-label">' + esc(t.label) + '</div><div class="fm-trig-rule">' + esc(t.rule) + '</div></div>';
+            }).join('') +
+          '</div>' +
+          (p.demo ? (
+            '<div class="fm-patch-demo">' +
+              '<div class="fm-pd-head"><span class="pill blue">' + esc(p.demo.year) + '</span><span style="font-size:11.5px;color:var(--light)">主公式 vs 触发补丁对比</span></div>' +
+              '<p class="fm-pd-en">' + esc(p.demo.en) + '</p>' +
+              '<div class="pf-cols">' +
+                '<div class="pf-bad"><span class="pf-tag">✗ 没触发补丁：</span>' + esc(p.demo.bad) + '</div>' +
+                '<div class="pf-good"><span class="pf-tag">✓ 触发补丁后：</span>' + esc(p.demo.good) + '</div>' +
+              '</div>' +
+            '</div>'
+          ) : '') +
+          footBtns +
+        '</article>';
+      }).join('');
+    }
+
+    var pacingEl = $('method-pacing');
+    if (pacingEl) {
+      pacingEl.innerHTML = (METHODS.pacing || []).map(function (pc) {
+        return '<div class="fm-pace-card">' +
+          '<div class="fm-pace-time">' + esc(pc.phase) + '</div>' +
+          '<div class="fm-pace-title">' + esc(pc.title) + '</div>' +
+          '<p class="fm-pace-desc">' + esc(pc.desc) + '</p>' +
+        '</div>';
+      }).join('');
+    }
+  }
+
   function renderGuide() {
     $('kpi-grid').innerHTML = (ANALYSIS.overview || []).map(function (k) {
       return '<div class="kpi"><div class="kpi-k">' + esc(k.label) + '</div>' +
@@ -3093,15 +3528,7 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     }).join('');
 
     renderVocabTable('');
-
-    $('method-steps').innerHTML = (METHODS.steps || []).map(function (st) {
-      return '<div class="step-card">' +
-        '<div class="step-top"><span class="step-no">STEP ' + esc(st.step) + '</span><span class="pill">' + esc(st.time) + '</span></div>' +
-        '<h3>' + esc(st.title) + '</h3>' +
-        '<p class="step-desc">' + esc(st.desc) + '</p>' +
-        '<ul class="step-tips">' + (st.tips || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
-      '</div>';
-    }).join('');
+    renderMethodsSection();
 
     $('method-pitfalls').innerHTML = (PITFALLS.errors || METHODS.pitfalls || []).map(function (pf, i) {
       return '<div class="pitfall-card">' +
@@ -3446,6 +3873,23 @@ table.vtable tbody tr:hover{background:#fbf7f1}
       var rMap = { '1': 'again', '2': 'hard', '3': 'good', '4': 'easy' };
       rateCurrentSentence(rMap[e.key]);
     }
+  });
+
+  $('fm-demo-tabs').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-method-demo]') : null;
+    if (!btn) return;
+    state.methodDemoId = btn.getAttribute('data-method-demo') || 'cat';
+    renderMethodBlockModel();
+  });
+
+  $('method-patches').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-method-jump-tab]') : null;
+    if (!btn) return;
+    var tab = btn.getAttribute('data-method-jump-tab');
+    var sec = btn.getAttribute('data-method-jump-sec');
+    if (tab) setMainTab(tab);
+    if (sec && $(sec)) $(sec).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else window.scrollTo(0, 0);
   });
 
   $('freq-list').addEventListener('click', function (e) {
