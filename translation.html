@@ -88,15 +88,15 @@ svg.lucide,svg.ic{flex-shrink:0;display:block}
 .brand-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.75}
 h1{font-size:clamp(24px,3.4vw,34px);margin:12px 0 0;letter-spacing:-.02em;line-height:1.22;font-weight:800}
 
-/* Primary 4-Block Switcher */
+/* Primary 5-Block Switcher */
 .main-tabs{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:11px;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:10px;
   margin:20px 0 22px;
 }
 .main-tab{
-  display:flex;align-items:center;gap:11px;text-align:left;
+  display:flex;align-items:center;gap:9px;text-align:left;
   background:var(--card);border:1px solid var(--line);border-radius:15px;
-  padding:11px 14px;cursor:pointer;font-family:inherit;color:var(--ink);
+  padding:10px 12px;cursor:pointer;font-family:inherit;color:var(--ink);
   box-shadow:var(--shadow-sm);transition:all .18s ease;position:relative;overflow:hidden;
 }
 .main-tab:hover{border-color:var(--line-strong);background:#fff;transform:translateY(-1px);box-shadow:var(--shadow-md)}
@@ -106,7 +106,7 @@ h1{font-size:clamp(24px,3.4vw,34px);margin:12px 0 0;letter-spacing:-.02em;line-h
   box-shadow:0 0 0 2px var(--accent-soft),var(--shadow-md);
 }
 .main-tab.active::before{
-  content:"";position:absolute;top:0;left:16px;right:16px;height:2.5px;
+  content:"";position:absolute;top:0;left:14px;right:14px;height:2.5px;
   background:linear-gradient(90deg,transparent,var(--accent),transparent);
 }
 .main-tab.warn-tab.active{
@@ -117,14 +117,23 @@ h1{font-size:clamp(24px,3.4vw,34px);margin:12px 0 0;letter-spacing:-.02em;line-h
 .main-tab.warn-tab.active::before{
   background:linear-gradient(90deg,transparent,var(--warn),transparent);
 }
+.main-tab.srs-tab.active{
+  border-color:var(--ok-border);
+  background:linear-gradient(180deg,#fcfffd 0%,#eef8f2 100%);
+  box-shadow:0 0 0 2px rgba(22,101,52,.10),var(--shadow-md);
+}
+.main-tab.srs-tab.active::before{
+  background:linear-gradient(90deg,transparent,var(--ok),transparent);
+}
 .mt-ico{
-  width:38px;height:38px;border-radius:10px;flex-shrink:0;
+  width:34px;height:34px;border-radius:10px;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;
   background:var(--subtle);border:1px solid var(--line);color:var(--muted);transition:all .18s;
 }
 .main-tab.active .mt-ico{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)}
 .main-tab.warn-tab .mt-ico{color:var(--warn);background:var(--warn-soft);border-color:var(--warn-border)}
-.mt-title{font-size:14.5px;font-weight:750;color:var(--ink);line-height:1.3}
+.main-tab.srs-tab .mt-ico{color:var(--ok);background:var(--ok-soft);border-color:var(--ok-border)}
+.mt-title{font-size:13.8px;font-weight:750;color:var(--ink);line-height:1.3;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
 /* Block 1: Year Selector Strip */
 .year-strip{
@@ -708,6 +717,139 @@ h1{font-size:clamp(24px,3.4vw,34px);margin:12px 0 0;letter-spacing:-.02em;line-h
 }
 .study-done-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 
+/* Standalone Anki-Style SRS Deck Home & Queue UI */
+.anki-wrap{max-width:860px;margin:0 auto}
+.anki-hero{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:22px 24px 18px;box-shadow:var(--shadow-md);margin-bottom:18px;
+}
+.anki-hero-top{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.anki-hero-title{margin:0;font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.015em}
+.anki-hero-sub{margin:6px 0 0;font-size:12.8px;color:var(--muted);line-height:1.65;max-width:520px}
+.anki-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  border:0;border-radius:12px;padding:11px 20px;cursor:pointer;
+  font-family:inherit;font-size:14px;font-weight:750;color:#fff;white-space:nowrap;
+  background:linear-gradient(180deg,#2d8a4b 0%,#1f6e39 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 14px -4px rgba(22,101,52,.45);
+  transition:transform .14s,filter .14s;
+}
+.anki-cta:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.anki-cta:disabled{opacity:.48;cursor:not-allowed;transform:none;filter:none}
+.anki-metrics{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px;
+}
+.anki-metric{
+  background:var(--subtle);border:1px solid var(--line);border-radius:12px;
+  padding:11px 13px;
+}
+.anki-metric .k{font-size:11.5px;color:var(--muted);font-weight:600}
+.anki-metric .v{
+  font-size:22px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+}
+.anki-metric .v.c-new{color:var(--blue)}
+.anki-metric .v.c-learn{color:#c96514}
+.anki-metric .v.c-rev{color:var(--ok)}
+.anki-metric .v.c-sched{color:var(--muted)}
+.anki-prefs{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:15px;padding-top:13px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--muted);
+}
+.anki-prefs-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.anki-pref-item{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.anki-select{
+  border:1px solid var(--line-strong);background:#fff;color:var(--ink);
+  font-family:inherit;font-size:12px;font-weight:650;
+  padding:4px 8px;border-radius:8px;cursor:pointer;outline:none;
+}
+.anki-select:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+
+.anki-sec-title{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin:0 0 12px;font-size:14.5px;font-weight:750;color:var(--ink);
+}
+.anki-sec-title span{font-size:12px;font-weight:500;color:var(--light)}
+.anki-deck-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px;
+}
+.anki-deck{
+  text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:15px 16px 14px;cursor:pointer;font-family:inherit;color:var(--ink);
+  box-shadow:var(--shadow-sm);transition:transform .16s,border-color .16s,box-shadow .16s;
+  display:flex;flex-direction:column;gap:8px;
+}
+.anki-deck:hover{transform:translateY(-2px);border-color:var(--accent-border);box-shadow:var(--shadow-md);background:#fff}
+.anki-deck.is-clear{opacity:.78}
+.ad-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ad-year{font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.ad-total{font-size:11.5px;color:var(--light);font-weight:600}
+.ad-topic{font-size:12.2px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-counts{
+  display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:750;font-variant-numeric:tabular-nums;
+}
+.ad-counts .q-new{color:var(--blue)}
+.ad-counts .q-learn{color:#c96514}
+.ad-counts .q-rev{color:var(--ok)}
+.ad-counts .q-zero{opacity:.32;font-weight:600}
+.ad-counts .q-sched{margin-left:auto;font-size:11px;font-weight:600;color:var(--light)}
+.ad-bar{height:4px;border-radius:99px;background:var(--subtle);overflow:hidden}
+.ad-bar span{display:block;height:100%;background:linear-gradient(90deg,#3d9e38,#1f7a3e);border-radius:99px;transition:width .3s}
+
+/* Anki Active Review Top Bar */
+.anki-review-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.anki-rh-left,.anki-rh-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.anki-deck-name{font-size:13px;font-weight:750;color:var(--muted)}
+.anki-queue-strip{
+  display:inline-flex;align-items:center;gap:14px;
+  padding:5px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;
+}
+.anki-q-item{
+  position:relative;display:inline-flex;align-items:center;gap:4px;padding-bottom:2px;
+}
+.anki-q-item em{font-style:normal;font-size:11px;font-weight:600;opacity:.75}
+.anki-q-item.q-new{color:var(--blue)}
+.anki-q-item.q-learn{color:#c96514}
+.anki-q-item.q-rev{color:var(--ok)}
+.anki-q-item.is-cur::after{
+  content:"";position:absolute;left:0;right:0;bottom:-2px;height:2.5px;border-radius:99px;background:currentColor;
+}
+.anki-cram-banner{
+  margin-bottom:12px;padding:8px 13px;border-radius:10px;
+  background:#fef5e7;border:1px solid #f2d29b;color:#9a520c;
+  font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+
+/* Card Browser Drawer */
+.anki-browser{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:16px 18px;box-shadow:var(--shadow-sm);margin-top:6px;
+}
+.ab-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;
+}
+.ab-table-wrap{overflow-x:auto;max-height:420px;overflow-y:auto}
+table.ab-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:600px}
+table.ab-table th{
+  position:sticky;top:0;text-align:left;padding:8px 9px;font-size:11px;font-weight:750;
+  color:var(--muted);background:var(--subtle);border-bottom:1px solid var(--line);z-index:2;
+}
+table.ab-table td{padding:8px 9px;border-top:1px solid var(--line);vertical-align:middle}
+table.ab-table tbody tr:hover td{background:#fbf7f1}
+.ab-en{max-width:310px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-weight:500}
+.ab-meta{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.ab-reset-btn{
+  border:1px solid var(--line);background:var(--subtle);color:var(--muted);
+  font-family:inherit;font-size:11px;font-weight:650;padding:2px 8px;border-radius:6px;cursor:pointer;
+}
+.ab-reset-btn:hover{color:var(--warn);border-color:var(--warn-border);background:var(--warn-soft)}
+
 /* Per-question & Per-sentence Notes (aligned with reading.html) */
 .q-note{border-top:1px dashed var(--line-strong);margin-top:15px;padding-top:12px}
 .q-note-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
@@ -928,6 +1070,8 @@ table.vtable tbody tr:hover{background:#fbf7f1}
   .main-tabs{grid-template-columns:repeat(2,1fr);gap:10px}
   .year-strip{grid-template-columns:repeat(3,1fr)}
   .practice-grid,.kpi-grid,.step-grid,.pf-cols,.score-grid,.check-grid{grid-template-columns:1fr}
+  .anki-deck-grid{grid-template-columns:repeat(2,1fr)}
+  .anki-metrics{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:640px){
   .nb-sub{display:none}
@@ -937,7 +1081,8 @@ table.vtable tbody tr:hover{background:#fbf7f1}
   .page{padding:26px 14px 70px}
   .main-tabs{grid-template-columns:1fr}
   .year-strip{grid-template-columns:repeat(2,1fr);gap:8px}
-  .panel-card,.exam-head,.sent-card,.struct-card,.clinic-card{padding:16px 15px;border-radius:14px}
+  .panel-card,.exam-head,.sent-card,.struct-card,.clinic-card,.anki-hero{padding:16px 15px;border-radius:14px}
+  .anki-deck-grid{grid-template-columns:1fr}
   .freq-row{grid-template-columns:96px 1fr 58px;gap:8px}
   .study-card{padding:20px 16px 18px;border-radius:16px}
   .study-rate-tray{grid-template-columns:repeat(2,1fr);gap:8px}
@@ -1003,6 +1148,12 @@ table.vtable tbody tr:hover{background:#fbf7f1}
       </div>
       <div class="mt-title">四、常见错误避坑</div>
     </button>
+    <button class="main-tab srs-tab" id="tab-flashcards" role="tab" aria-selected="false">
+      <div class="mt-ico" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="12" x="4" y="6" rx="2"/><path d="M8 2h8"/><path d="M8 22h8"/></svg>
+      </div>
+      <div class="mt-title"><span>五、闪卡复习</span><span class="due-badge" id="tab-fc-due" hidden></span></div>
+    </button>
   </div>
 
   <!-- BLOCK 1: 2021-2026 AUTHENTIC EXAMS -->
@@ -1054,9 +1205,11 @@ table.vtable tbody tr:hover{background:#fbf7f1}
       </div>
       <div class="sent-list" id="sent-list"></div>
     </div>
+  </section>
 
-    <!-- Single-sentence interactive flashcard study view -->
-    <div id="view-study" class="study-shell" hidden></div>
+  <!-- BLOCK 5: INDEPENDENT ANKI-STYLE FSRS FLASHCARDS -->
+  <section id="panel-flashcards" hidden>
+    <div id="view-study" class="anki-wrap"></div>
   </section>
 
   <!-- BLOCK 2: SYNTAX & GRAMMAR ANALYSIS -->
@@ -1228,22 +1381,25 @@ table.vtable tbody tr:hover{background:#fbf7f1}
   var WORD_GLOSSARY = DATA.WORD_GLOSSARY || {};
   var SVG_NOTE_PEN = '<svg class="lucide" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>';
   var state = {
-    mainTab: 'exams',      // 'exams' | 'grammar' | 'methods' | 'pitfalls'
+    mainTab: 'exams',      // 'exams' | 'grammar' | 'methods' | 'pitfalls' | 'flashcards'
     yearId: YEARS[0] ? YEARS[0].id : '',
-    examMode: 'full',      // 'full' | 'sentences' | 'study'
+    examMode: 'full',      // 'full' | 'sentences'
     refVisible: false,
     maskAll: false,
     sentShowSA: true,
     unmasked: {},          // sentence index -> true when revealed while maskAll is true
-    studyScope: 'fsrs',    // 'fsrs' (今日待复习) | 'year' | 'all'
-    studyShuffle: false,
-    studyDeck: [],
-    studyPos: 0,
+    flashView: 'decks',    // 'decks' | 'review'
+    flashDeckId: 'all',    // 'all' | 't2026' ... 't2021'
+    flashCramMode: false,  // true only when user explicitly clicks "提前复习"
+    flashCurrent: null,    // { entry, bucket: 'new'|'learning'|'review'|'cram' }
+    flashLastKey: '',
+    flashUndoStack: [],    // [{ key, prevCard, prevNewIntroduced, bucket, rating }]
+    flashBrowserOpen: false,
+    flashBrowserFilter: 'all',
     studyRevealed: false,
     studyExtraOpen: false,
     studyTrunk: false,
     studySlashes: false,
-    studyDone: false,
     studySessionCounts: { again: 0, hard: 0, good: 0, easy: 0 },
     selectedFreq: '',
     clinicCat: '全部',
@@ -1341,8 +1497,9 @@ table.vtable tbody tr:hover{background:#fbf7f1}
 
   /* ---------- Primary Tab Switching ---------- */
   function setMainTab(tab) {
+    closeWordPop();
     state.mainTab = tab;
-    var tabs = ['exams', 'grammar', 'methods', 'pitfalls'];
+    var tabs = ['exams', 'grammar', 'methods', 'pitfalls', 'flashcards'];
     for (var i = 0; i < tabs.length; i++) {
       var k = tabs[i];
       var active = tab === k;
@@ -1350,6 +1507,7 @@ table.vtable tbody tr:hover{background:#fbf7f1}
       $('tab-' + k).setAttribute('aria-selected', active ? 'true' : 'false');
       $('panel-' + k).hidden = !active;
     }
+    if (tab === 'flashcards') renderStudyView();
   }
 
   /* ---------- Block 1: Year Strip & Exam Workspace ---------- */
@@ -1390,7 +1548,6 @@ table.vtable tbody tr:hover{background:#fbf7f1}
           '<div class="seg" role="tablist" aria-label="练习模式">' +
             '<button id="mode-full" class="' + (state.examMode === 'full' ? 'active' : '') + '">全篇自测</button>' +
             '<button id="mode-sent" class="' + (state.examMode === 'sentences' ? 'active' : '') + '">逐句精析</button>' +
-            '<button id="mode-study" class="' + (state.examMode === 'study' ? 'active' : '') + '"><span>单句闪卡</span>' + (function () { var st = computeFsrsStats(); return st.dueTotal ? (' <span class="due-badge" title="今日待学与待复习">' + st.dueTotal + '</span>') : ''; })() + '</button>' +
           '</div>' +
           '<button class="tbtn' + (state.timerRunning ? ' active' : '') + '" id="btn-timer" title="点击开始/暂停 25 分钟考场倒计时">' +
             (state.timerRunning ? '暂停 ' : '计时 ') + fmtTime(state.timerSec) +
@@ -1404,25 +1561,16 @@ table.vtable tbody tr:hover{background:#fbf7f1}
 
     $('mode-full').onclick = function () { closeWordPop(); state.examMode = 'full'; renderExam(); };
     $('mode-sent').onclick = function () { closeWordPop(); state.examMode = 'sentences'; renderExam(); };
-    $('mode-study').onclick = function () {
-      closeWordPop();
-      state.examMode = 'study';
-      rebuildStudyDeck(true);
-      renderExam();
-    };
     $('btn-timer').onclick = toggleTimer;
     $('btn-timer-reset').onclick = resetTimer;
 
     var isFull = state.examMode === 'full';
-    var isSent = state.examMode === 'sentences';
-    var isStudy = state.examMode === 'study';
     $('view-full').hidden = !isFull;
-    $('view-sentences').hidden = !isSent;
-    $('view-study').hidden = !isStudy;
+    $('view-sentences').hidden = isFull;
 
     if (isFull) renderFullView(ex);
-    else if (isSent) renderSentencesView(ex);
-    else renderStudyView();
+    else renderSentencesView(ex);
+    updateFlashcardTabBadge();
   }
 
   function renderFullView(ex) {
@@ -2099,16 +2247,80 @@ table.vtable tbody tr:hover{background:#fbf7f1}
       };
     }
 
-    return { schedule: schedule, preview: preview, formatInterval: formatInterval };
+    return { schedule: schedule, preview: preview, formatInterval: formatInterval, retrievability: retrievability };
   })();
 
-  /* ---------- Single-Sentence Flashcard + FSRS Study Mode ---------- */
+  /* ---------- Standalone Anki-Style FSRS Deck & Dynamic Scheduler ---------- */
   var STATE_LABELS = {
     'new': '新卡',
     learning: '学习中',
     relearning: '重学中',
     review: '复习卡'
   };
+  var PREF_KEY = 'kaoyan_tr_fsrs_prefs_v1';
+  var LEARN_AHEAD_MS = 20 * 60000;
+
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate();
+  }
+
+  function loadFsrsPrefs() {
+    var def = { dailyNewLimit: 15, mixMode: 'mix', date: todayStr(), newIntroduced: {} };
+    try {
+      var raw = localStorage.getItem(PREF_KEY);
+      if (!raw) return def;
+      var p = JSON.parse(raw);
+      if (!p || typeof p !== 'object') return def;
+      var lim = Number(p.dailyNewLimit);
+      var today = todayStr();
+      return {
+        dailyNewLimit: isFinite(lim) && lim >= 0 ? lim : 15,
+        mixMode: (p.mixMode === 'review-first' || p.mixMode === 'new-first') ? p.mixMode : 'mix',
+        date: today,
+        newIntroduced: (p.date === today && p.newIntroduced && typeof p.newIntroduced === 'object') ? p.newIntroduced : {}
+      };
+    } catch (e) { return def; }
+  }
+
+  var fsrsPrefs = loadFsrsPrefs();
+
+  function saveFsrsPrefs() {
+    try { localStorage.setItem(PREF_KEY, JSON.stringify(fsrsPrefs)); } catch (e) {}
+  }
+
+  function ensurePrefsToday() {
+    var t = todayStr();
+    if (fsrsPrefs.date !== t) {
+      fsrsPrefs.date = t;
+      fsrsPrefs.newIntroduced = {};
+      saveFsrsPrefs();
+    }
+  }
+
+  function countTodayNewIntroduced(deckId) {
+    ensurePrefsToday();
+    var map = fsrsPrefs.newIntroduced || {};
+    var ks = Object.keys(map);
+    if (!deckId || deckId === 'all') return ks.length;
+    var n = 0;
+    for (var i = 0; i < ks.length; i++) if (ks[i].indexOf(deckId + '::') === 0) n++;
+    return n;
+  }
+
+  function hashRank(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    h ^= h >>> 16;
+    h = Math.imul(h, 0x85ebca6b);
+    h ^= h >>> 13;
+    h = Math.imul(h, 0xc2b2ae35);
+    h ^= h >>> 16;
+    return h >>> 0;
+  }
 
   var wordPopEl = null;
   var activeWordBtn = null;
@@ -2137,9 +2349,10 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     } catch (e) {}
   }
 
-  function allSentenceEntries() {
+  function allSentenceEntries(deckId) {
     var list = [];
     YEARS.forEach(function (y) {
+      if (deckId && deckId !== 'all' && y.id !== deckId) return;
       (y.sentences || []).forEach(function (s, idx) {
         list.push({
           key: y.id + '::' + idx,
@@ -2155,64 +2368,170 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     return list;
   }
 
-  function computeFsrsStats(entries) {
-    var list = entries || allSentenceEntries();
-    var now = Date.now();
-    var st = { newCount: 0, learningCount: 0, reviewDueCount: 0, scheduledCount: 0, dueTotal: 0, nextDueAt: Infinity };
-    for (var i = 0; i < list.length; i++) {
-      var rec = studyLog[list[i].key];
+  // Real Anki / FSRS queue partitioning: future-scheduled review cards are STRICTLY excluded!
+  function buildAnkiQueues(deckId, now) {
+    now = now || Date.now();
+    ensurePrefsToday();
+    var entries = allSentenceEntries(deckId);
+    var dueLearning = [];
+    var soonLearning = [];
+    var laterLearning = [];
+    var dueReview = [];
+    var rawNew = [];
+    var scheduledReview = [];
+    var nextDueAt = Infinity;
+
+    entries.forEach(function (it) {
+      var rec = studyLog[it.key];
       if (!rec || rec.state === 'new') {
-        st.newCount++;
+        rawNew.push(it);
       } else if (rec.state === 'learning' || rec.state === 'relearning') {
-        st.learningCount++;
-      } else if (rec.due <= now) {
-        st.reviewDueCount++;
+        var d = rec.due || 0;
+        if (d <= now) dueLearning.push({ entry: it, due: d, rec: rec });
+        else if (d <= now + LEARN_AHEAD_MS) soonLearning.push({ entry: it, due: d, rec: rec });
+        else {
+          laterLearning.push({ entry: it, due: d, rec: rec });
+          if (d < nextDueAt) nextDueAt = d;
+        }
       } else {
-        st.scheduledCount++;
-        if (rec.due < st.nextDueAt) st.nextDueAt = rec.due;
+        var rd = rec.due || 0;
+        if (rd <= now) {
+          var elapsed = Math.max(0, (now - (rec.lastReview || now)) / 86400000);
+          var retr = FSRS.retrievability(elapsed, rec.stability || 1);
+          dueReview.push({ entry: it, due: rd, rec: rec, retr: retr });
+        } else {
+          scheduledReview.push({ entry: it, due: rd, rec: rec });
+          if (rd < nextDueAt) nextDueAt = rd;
+        }
       }
-    }
-    st.dueTotal = st.newCount + st.learningCount + st.reviewDueCount;
-    return st;
+    });
+
+    // 1. Learning/relearning sorted by earliest due
+    dueLearning.sort(function (a, b) { return a.due - b.due; });
+    soonLearning.sort(function (a, b) { return a.due - b.due; });
+
+    // 2. Due reviews sorted by LOWEST retrievability (highest forgetting risk first!)
+    dueReview.sort(function (a, b) {
+      if (Math.abs(a.retr - b.retr) > 0.005) return a.retr - b.retr;
+      return a.due - b.due;
+    });
+
+    // 3. New cards: deterministic daily shuffle (never rigid sequential 1-2-3!), capped by daily new quota
+    var daySalt = todayStr() + ':';
+    rawNew.sort(function (a, b) { return hashRank(daySalt + a.key) - hashRank(daySalt + b.key); });
+    var lim = fsrsPrefs.dailyNewLimit;
+    var usedNew = countTodayNewIntroduced('all');
+    var newRemainingQuota = lim === 0 ? rawNew.length : Math.max(0, lim - usedNew);
+    var newPool = rawNew.slice(0, newRemainingQuota);
+
+    var learningTotal = dueLearning.length + soonLearning.length;
+    var dueTotal = newPool.length + learningTotal + dueReview.length;
+
+    return {
+      totalCards: entries.length,
+      dueLearning: dueLearning,
+      soonLearning: soonLearning,
+      laterLearning: laterLearning,
+      dueReview: dueReview,
+      newPool: newPool,
+      allNewCount: rawNew.length,
+      scheduledReview: scheduledReview,
+      learningCount: learningTotal,
+      reviewDueCount: dueReview.length,
+      newQuotaCount: newPool.length,
+      scheduledCount: scheduledReview.length + laterLearning.length,
+      dueTotal: dueTotal,
+      nextDueAt: nextDueAt
+    };
   }
 
-  function rebuildStudyDeck(resetPos) {
-    var all = allSentenceEntries();
-    var now = Date.now();
-    var deck;
-    if (state.studyScope === 'fsrs') {
-      var learning = [], dueRev = [], fresh = [];
-      all.forEach(function (it) {
-        var rec = studyLog[it.key];
-        if (!rec || rec.state === 'new') fresh.push(it);
-        else if (rec.state === 'learning' || rec.state === 'relearning') learning.push({ it: it, due: rec.due || 0 });
-        else if (rec.due <= now) dueRev.push({ it: it, due: rec.due || 0 });
-      });
-      learning.sort(function (a, b) { return a.due - b.due; });
-      dueRev.sort(function (a, b) { return a.due - b.due; });
-      deck = learning.map(function (x) { return x.it; })
-        .concat(dueRev.map(function (x) { return x.it; }))
-        .concat(fresh);
-    } else if (state.studyScope === 'all') {
-      deck = all;
-    } else {
-      deck = all.filter(function (it) { return it.yearId === state.yearId; });
+  function pickNextAnkiCard(deckId, now, lastKey, cramMode) {
+    now = now || Date.now();
+    var q = buildAnkiQueues(deckId, now);
+
+    // Priority 1: Overdue / due intra-day learning & relearning cards
+    if (q.dueLearning.length) {
+      var pickL = q.dueLearning[0];
+      if (pickL.entry.key === lastKey && q.dueLearning.length > 1) pickL = q.dueLearning[1];
+      return { entry: pickL.entry, bucket: 'learning', queues: q };
     }
-    if (state.studyShuffle && deck.length > 1) {
-      deck = deck.slice();
-      for (var i = deck.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+
+    // Priority 2: Due reviews & today's new cards according to Anki V3 mix strategy
+    var hasRev = q.dueReview.length > 0;
+    var hasNew = q.newPool.length > 0;
+    if (hasRev || hasNew) {
+      var chooseNew = false;
+      if (hasNew && !hasRev) chooseNew = true;
+      else if (!hasNew && hasRev) chooseNew = false;
+      else if (fsrsPrefs.mixMode === 'review-first') chooseNew = false;
+      else if (fsrsPrefs.mixMode === 'new-first') chooseNew = true;
+      else {
+        // Anki V3 proportional interleave
+        var total = q.dueReview.length + q.newPool.length;
+        var ratioNew = q.newPool.length / total;
+        var step = (state.studySessionCounts.again + state.studySessionCounts.hard + state.studySessionCounts.good + state.studySessionCounts.easy);
+        chooseNew = ((step * 0.6180339887) % 1) < ratioNew;
+      }
+      if (chooseNew) {
+        var nEntry = q.newPool[0];
+        if (nEntry.key === lastKey && q.newPool.length > 1) nEntry = q.newPool[1];
+        return { entry: nEntry, bucket: 'new', queues: q };
+      } else {
+        var rPick = q.dueReview[0];
+        if (rPick.entry.key === lastKey && q.dueReview.length > 1) rPick = q.dueReview[1];
+        return { entry: rPick.entry, bucket: 'review', queues: q };
       }
     }
-    state.studyDeck = deck;
-    if (resetPos || state.studyPos >= deck.length) {
-      state.studyPos = 0;
-      state.studyRevealed = false;
-      state.studyExtraOpen = false;
-      state.studyDone = false;
-      state.studySessionCounts = { again: 0, hard: 0, good: 0, easy: 0 };
+
+    // Priority 3: Anki Learn-Ahead (intra-day learning cards due within 20 min)
+    if (q.soonLearning.length) {
+      var pickS = q.soonLearning[0];
+      if (pickS.entry.key === lastKey && q.soonLearning.length > 1) pickS = q.soonLearning[1];
+      return { entry: pickS.entry, bucket: 'learning', queues: q };
     }
+
+    // Optional explicit cram mode (only when user clicks "提前复习")
+    if (cramMode && q.scheduledReview.length) {
+      var sortedCram = q.scheduledReview.slice().sort(function (a, b) { return a.due - b.due; });
+      var cPick = sortedCram[0];
+      if (cPick.entry.key === lastKey && sortedCram.length > 1) cPick = sortedCram[1];
+      return { entry: cPick.entry, bucket: 'cram', queues: q };
+    }
+
+    return { entry: null, bucket: null, queues: q };
+  }
+
+  function updateFlashcardTabBadge() {
+    var el = $('tab-fc-due');
+    if (!el) return;
+    var q = buildAnkiQueues('all', Date.now());
+    if (q.dueTotal > 0) {
+      el.textContent = String(q.dueTotal);
+      el.hidden = false;
+      el.title = '今日待复习：新学 ' + q.newQuotaCount + ' · 学习中 ' + q.learningCount + ' · 待复习 ' + q.reviewDueCount;
+    } else {
+      el.hidden = true;
+    }
+  }
+
+  function startAnkiSession(deckId, cramMode) {
+    closeWordPop();
+    state.flashDeckId = deckId || 'all';
+    state.flashCramMode = !!cramMode;
+    state.flashView = 'review';
+    state.flashLastKey = '';
+    state.flashUndoStack = [];
+    state.studyRevealed = false;
+    state.studyExtraOpen = false;
+    state.studySessionCounts = { again: 0, hard: 0, good: 0, easy: 0 };
+    state.flashCurrent = pickNextAnkiCard(state.flashDeckId, Date.now(), '', state.flashCramMode);
+    renderStudyView();
+  }
+
+  function deckTitle(deckId) {
+    if (!deckId || deckId === 'all') return '全部六年综合牌组';
+    for (var i = 0; i < YEARS.length; i++) if (YEARS[i].id === deckId) return YEARS[i].year + ' 年真题牌组';
+    return '翻译闪卡';
   }
 
   function tokenizeSentenceHtml(en) {
@@ -2316,91 +2635,214 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     });
   }
 
-  function renderStudyView() {
-    closeWordPop();
-    var box = $('view-study');
-    if (!box) return;
+  function renderCardBrowserHtml(now) {
+    var all = allSentenceEntries('all');
+    var counts = { all: all.length, 'new': 0, learning: 0, due: 0, scheduled: 0 };
+    var rows = [];
+    all.forEach(function (it) {
+      var rec = studyLog[it.key];
+      var cat;
+      if (!rec || rec.state === 'new') { cat = 'new'; counts['new']++; }
+      else if (rec.state === 'learning' || rec.state === 'relearning') { cat = 'learning'; counts.learning++; }
+      else if ((rec.due || 0) <= now) { cat = 'due'; counts.due++; }
+      else { cat = 'scheduled'; counts.scheduled++; }
+      rows.push({ it: it, rec: rec, cat: cat });
+    });
 
-    var ex = currentExam();
-    var yearCount = ex ? ex.sentences.length : 0;
-    var allEntries = allSentenceEntries();
-    var fs = computeFsrsStats(allEntries);
-    var deck = state.studyDeck || [];
+    var filtered = state.flashBrowserFilter === 'all'
+      ? rows
+      : rows.filter(function (r) { return r.cat === state.flashBrowserFilter; });
 
-    var barHtml =
-      '<div class="study-bar">' +
-        '<div class="study-bar-left">' +
-          '<div class="seg" role="tablist" aria-label="闪卡队列">' +
-            '<button type="button" data-study-scope="fsrs" class="' + (state.studyScope === 'fsrs' ? 'active' : '') + '">今日复习 (' + fs.dueTotal + ')</button>' +
-            '<button type="button" data-study-scope="year" class="' + (state.studyScope === 'year' ? 'active' : '') + '">本年 (' + yearCount + ')</button>' +
-            '<button type="button" data-study-scope="all" class="' + (state.studyScope === 'all' ? 'active' : '') + '">全部 (' + allEntries.length + ')</button>' +
+    var filterBtns = [
+      ['all', '全部 (' + counts.all + ')'],
+      ['new', '新卡 (' + counts['new'] + ')'],
+      ['learning', '学习中 (' + counts.learning + ')'],
+      ['due', '已到期 (' + counts.due + ')'],
+      ['scheduled', '已排期 (' + counts.scheduled + ')']
+    ].map(function (p) {
+      return '<button type="button" class="cf-btn' + (state.flashBrowserFilter === p[0] ? ' active' : '') + '" data-ab-filter="' + p[0] + '">' + p[1] + '</button>';
+    }).join('');
+
+    var bodyRows = filtered.length ? filtered.map(function (r) {
+      var rec = r.rec;
+      var st = (rec && rec.state) ? rec.state : 'new';
+      var dueText = '尚未学习';
+      if (rec && st !== 'new') {
+        var diff = (rec.due || 0) - now;
+        dueText = diff <= 0 ? '已到期' : (FSRS.formatInterval(diff) + '后');
+      }
+      var sdText = (rec && rec.stability) ? ('S=' + rec.stability.toFixed(1) + 'd · D=' + (rec.difficulty || 5).toFixed(1)) : '--';
+      return '<tr>' +
+        '<td><span class="pill blue">' + r.it.year + ' #' + (r.it.idx + 1) + '</span></td>' +
+        '<td class="ab-en" title="' + esc(r.it.sent.en) + '">' + esc(r.it.sent.en) + '</td>' +
+        '<td><span class="fsrs-pill st-' + esc(st) + '">' + esc(STATE_LABELS[st] || '新卡') + '</span></td>' +
+        '<td class="ab-meta">' + esc(sdText) + '</td>' +
+        '<td class="ab-meta">' + esc(dueText) + '</td>' +
+        '<td>' + (rec ? ('<button type="button" class="ab-reset-btn" data-ab-reset="' + esc(r.it.key) + '">重置</button>') : '<span style="color:var(--light);font-size:11px">—</span>') + '</td>' +
+      '</tr>';
+    }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--light);padding:20px">当前筛选下暂无卡片</td></tr>';
+
+    return '<div class="anki-browser">' +
+      '<div class="ab-head">' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap">' + filterBtns + '</div>' +
+        '<button type="button" class="ab-reset-btn" data-ab-reset-all="1">重置全部 FSRS 进度</button>' +
+      '</div>' +
+      '<div class="ab-table-wrap"><table class="ab-table">' +
+        '<thead><tr><th>真题</th><th>句子</th><th>FSRS 状态</th><th>稳定性 / 难度</th><th>下次到期</th><th>操作</th></tr></thead>' +
+        '<tbody>' + bodyRows + '</tbody>' +
+      '</table></div>' +
+    '</div>';
+  }
+
+  function renderDecksHome(box) {
+    var now = Date.now();
+    var qAll = buildAnkiQueues('all', now);
+    var nextHint = isFinite(qAll.nextDueAt) ? (' · 下一张到期：' + FSRS.formatInterval(Math.max(60000, qAll.nextDueAt - now)) + '后') : '';
+    var limOpts = [[5, '5 张/天'], [10, '10 张/天'], [15, '15 张/天'], [20, '20 张/天'], [0, '不限']].map(function (o) {
+      return '<option value="' + o[0] + '"' + (fsrsPrefs.dailyNewLimit === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+    }).join('');
+    var mixOpts = [
+      ['mix', '新旧穿插 (Anki V3)'],
+      ['review-first', '复习优先'],
+      ['new-first', '新卡优先']
+    ].map(function (o) {
+      return '<option value="' + o[0] + '"' + (fsrsPrefs.mixMode === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+    }).join('');
+
+    var heroHtml =
+      '<div class="anki-hero">' +
+        '<div class="anki-hero-top">' +
+          '<div>' +
+            '<h2 class="anki-hero-title">FSRS 间隔重复闪卡</h2>' +
+            '<p class="anki-hero-sub">像 Anki 一样由算法动态排期：已进入复习且未到期的卡片自动隐藏；到期复习卡按遗忘风险优先出题；新卡按每日配额随机打散引入。</p>' +
           '</div>' +
-          '<button type="button" class="tbtn' + (state.studyShuffle ? ' active' : '') + '" data-study-shuffle="1" style="padding:5px 10px;font-size:12px">' +
-            (state.studyShuffle ? '已乱序' : '乱序') +
-          '</button>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
+            (qAll.dueTotal > 0
+              ? '<button type="button" class="anki-cta" data-anki-start="all">开始今日复习（' + qAll.dueTotal + ' 张）</button>'
+              : '<button type="button" class="anki-cta" disabled>今日队列已清空</button>' +
+                (qAll.scheduledReview.length ? '<button type="button" class="tbtn" data-anki-cram="all">提前复习（' + qAll.scheduledReview.length + '）</button>' : '')
+            ) +
+          '</div>' +
         '</div>' +
-        '<div class="study-bar-right">' +
-          '<span class="study-stats" title="FSRS 记忆队列实时统计">' +
-            '<span>新学 <b style="color:var(--blue)">' + fs.newCount + '</b></span>' +
-            '<span>学习中 <b class="st-w">' + fs.learningCount + '</b></span>' +
-            '<span>待复习 <b class="st-g">' + fs.reviewDueCount + '</b></span>' +
-            '<span>已排期 <b>' + fs.scheduledCount + '</b></span>' +
-          '</span>' +
+        '<div class="anki-metrics">' +
+          '<div class="anki-metric"><div class="k">今日新学配额</div><div class="v c-new">' + qAll.newQuotaCount + '</div></div>' +
+          '<div class="anki-metric"><div class="k">学习中 / 重学</div><div class="v c-learn">' + qAll.learningCount + '</div></div>' +
+          '<div class="anki-metric"><div class="k">到期复习</div><div class="v c-rev">' + qAll.reviewDueCount + '</div></div>' +
+          '<div class="anki-metric"><div class="k">已排期（未到期）</div><div class="v c-sched">' + qAll.scheduledCount + '</div></div>' +
+        '</div>' +
+        '<div class="anki-prefs">' +
+          '<div class="anki-prefs-left">' +
+            '<label class="anki-pref-item"><span>每日新卡：</span><select class="anki-select" id="anki-pref-limit">' + limOpts + '</select></label>' +
+            '<label class="anki-pref-item"><span>排期策略：</span><select class="anki-select" id="anki-pref-mix">' + mixOpts + '</select></label>' +
+          '</div>' +
+          '<button type="button" class="tbtn' + (state.flashBrowserOpen ? ' active' : '') + '" data-anki-browser="1" style="padding:5px 11px;font-size:12px">' +
+            (state.flashBrowserOpen ? '收起卡片浏览器' : '卡片浏览器（48 张）') +
+          '</button>' +
         '</div>' +
       '</div>';
 
-    if (!deck.length) {
-      var nextWait = isFinite(fs.nextDueAt) ? ('下一张卡片将在 ' + FSRS.formatInterval(Math.max(60000, fs.nextDueAt - Date.now())) + ' 后到期。') : '';
-      box.innerHTML = barHtml +
-        '<div class="study-card study-done">' +
-          '<h3>今日 FSRS 复习队列已清空！</h3>' +
-          '<p>全部到期句子都已按遗忘曲线安排好下次复习。' + esc(nextWait) + '</p>' +
-          '<div class="study-done-actions">' +
-            '<button type="button" class="tbtn primary" data-study-scope="year">自由刷本年真题 (' + yearCount + ' 句)</button>' +
-            '<button type="button" class="tbtn" data-study-scope="all">提前复习全部六年 (' + allEntries.length + ' 句)</button>' +
-          '</div>' +
-        '</div>';
+    var deckCards = YEARS.map(function (y) {
+      var qy = buildAnkiQueues(y.id, now);
+      var gradCount = qy.reviewDueCount + qy.scheduledReview.length;
+      var gradPct = qy.totalCards ? Math.round((gradCount / qy.totalCards) * 100) : 0;
+      return '<button type="button" class="anki-deck' + (qy.dueTotal === 0 ? ' is-clear' : '') + '" data-anki-start="' + esc(y.id) + '">' +
+        '<div class="ad-top"><span class="ad-year">' + y.year + ' 年真题</span><span class="ad-total">' + qy.totalCards + ' 句</span></div>' +
+        '<div class="ad-topic">' + esc(y.topic) + '</div>' +
+        '<div class="ad-counts">' +
+          '<span class="q-new' + (qy.newQuotaCount ? '' : ' q-zero') + '" title="今日可学新卡">新 ' + qy.newQuotaCount + '</span>' +
+          '<span class="q-learn' + (qy.learningCount ? '' : ' q-zero') + '" title="学习中/重学">学 ' + qy.learningCount + '</span>' +
+          '<span class="q-rev' + (qy.reviewDueCount ? '' : ' q-zero') + '" title="已到期复习卡">复 ' + qy.reviewDueCount + '</span>' +
+          '<span class="q-sched">' + (qy.dueTotal === 0 ? '今日已完成' : ('已排期 ' + qy.scheduledCount)) + '</span>' +
+        '</div>' +
+        '<div class="ad-bar"><span style="width:' + gradPct + '%"></span></div>' +
+      '</button>';
+    }).join('');
+
+    box.innerHTML = heroHtml +
+      '<div class="anki-sec-title"><span>按年份独立牌组</span><span>点击任一牌组仅复习其中到期卡片' + esc(nextHint) + '</span></div>' +
+      '<div class="anki-deck-grid">' + deckCards + '</div>' +
+      (state.flashBrowserOpen ? renderCardBrowserHtml(now) : '');
+  }
+
+  function renderStudyView() {
+    closeWordPop();
+    updateFlashcardTabBadge();
+    var box = $('view-study');
+    if (!box) return;
+
+    if (state.flashView !== 'review') {
+      renderDecksHome(box);
       return;
     }
 
-    var pct = state.studyDone ? 100 : Math.round(((state.studyPos + (state.studyRevealed ? 0.5 : 0)) / deck.length) * 100);
-    var progHtml = '<div class="study-prog"><div class="study-prog-fill" style="width:' + Math.min(100, Math.max(4, pct)) + '%"></div></div>';
+    var now = Date.now();
+    if (!state.flashCurrent) {
+      state.flashCurrent = pickNextAnkiCard(state.flashDeckId, now, state.flashLastKey, state.flashCramMode);
+    }
+    var picked = state.flashCurrent;
+    var q = buildAnkiQueues(state.flashDeckId, now);
 
-    if (state.studyDone) {
+    var backSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>';
+    var undoSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>';
+
+    var curBucket = picked && picked.bucket ? picked.bucket : '';
+    var revHeadHtml =
+      '<div class="anki-review-head">' +
+        '<div class="anki-rh-left">' +
+          '<button type="button" class="study-ico-btn" data-anki-home="1">' + backSvg + '<span>返回牌组</span></button>' +
+          '<span class="anki-deck-name">' + esc(deckTitle(state.flashDeckId)) + '</span>' +
+        '</div>' +
+        '<div class="anki-queue-strip" title="Anki 实时队列：新学 / 学习中 / 到期复习（未到期卡片已自动隐藏）">' +
+          '<span class="anki-q-item q-new' + (curBucket === 'new' ? ' is-cur' : '') + '"><em>新</em>' + q.newQuotaCount + '</span>' +
+          '<span class="anki-q-item q-learn' + (curBucket === 'learning' ? ' is-cur' : '') + '"><em>学</em>' + q.learningCount + '</span>' +
+          '<span class="anki-q-item q-rev' + (curBucket === 'review' ? ' is-cur' : '') + '"><em>复</em>' + q.reviewDueCount + '</span>' +
+        '</div>' +
+        '<div class="anki-rh-right">' +
+          '<button type="button" class="study-ico-btn" data-anki-undo="1" title="撤销上一次评分 (Z)"' + (state.flashUndoStack.length ? '' : ' disabled') + '>' + undoSvg + '<span>撤销</span></button>' +
+        '</div>' +
+      '</div>';
+
+    var cramBanner = state.flashCramMode
+      ? '<div class="anki-cram-banner"><span>当前处于「提前复习」模式：正在按到期先后提前抽取未到期卡片（评分仍按 FSRS 实际流逝时间更新）。</span><button type="button" class="ab-reset-btn" data-anki-home="1">退出提前复习</button></div>'
+      : '';
+
+    if (!picked || !picked.entry) {
       var sc = state.studySessionCounts;
-      var refreshedFs = computeFsrsStats(allEntries);
-      box.innerHTML = barHtml + progHtml +
+      var totalDone = sc.again + sc.hard + sc.good + sc.easy;
+      var nextWait = isFinite(q.nextDueAt) ? ('下一张卡片将在 ' + FSRS.formatInterval(Math.max(60000, q.nextDueAt - now)) + ' 后到期。') : '该牌组所有卡片均已完成排期。';
+      box.innerHTML = revHeadHtml +
         '<div class="study-card study-done">' +
-          '<h3>本轮闪卡学习完成！</h3>' +
-          '<p>FSRS 算法已根据你的作答反馈动态更新了每句的记忆稳定性与下次复习时间。</p>' +
-          '<div class="study-done-stats">' +
-            '<span class="fsrs-pill st-review">良好/简单 · ' + (sc.good + sc.easy) + ' 次</span>' +
-            '<span class="fsrs-pill st-learning">困难 · ' + sc.hard + ' 次</span>' +
-            '<span class="study-prev-rate r-bad">重来 · ' + sc.again + ' 次</span>' +
-          '</div>' +
+          '<h3>恭喜！' + esc(deckTitle(state.flashDeckId)) + ' 今日到期任务已清空</h3>' +
+          '<p>' + (totalDone ? ('本次共完成 ' + totalDone + ' 次记忆巩固。') : '') + '已排期未到期的卡片不会重复出现。' + esc(nextWait) + '</p>' +
+          (totalDone ? (
+            '<div class="study-done-stats">' +
+              '<span class="fsrs-pill st-review">良好/简单 · ' + (sc.good + sc.easy) + '</span>' +
+              '<span class="fsrs-pill st-learning">困难 · ' + sc.hard + '</span>' +
+              '<span class="study-prev-rate r-bad">重来 · ' + sc.again + '</span>' +
+            '</div>'
+          ) : '') +
           '<div class="study-done-actions">' +
-            (refreshedFs.dueTotal ? '<button type="button" class="tbtn primary" data-study-scope="fsrs">继续今日队列 (' + refreshedFs.dueTotal + ' 句)</button>' : '') +
-            '<button type="button" class="tbtn' + (refreshedFs.dueTotal ? '' : ' primary') + '" data-study-restart="1">再刷一遍本组</button>' +
-            '<button type="button" class="tbtn" data-study-scope="all">浏览全部六年 (48 句)</button>' +
+            '<button type="button" class="tbtn primary" data-anki-home="1">返回牌组总览</button>' +
+            (q.scheduledReview.length ? '<button type="button" class="tbtn" data-anki-cram="' + esc(state.flashDeckId) + '">提前复习未到期卡片（' + q.scheduledReview.length + '）</button>' : '') +
           '</div>' +
         '</div>';
       return;
     }
 
-    var entry = deck[state.studyPos];
+    var entry = picked.entry;
     var s = entry.sent;
     var cardRec = studyLog[entry.key];
     var cardState = (cardRec && cardRec.state) ? cardRec.state : 'new';
     var fsrsPillText = STATE_LABELS[cardState] || '新卡';
     if (cardRec && cardRec.stability && cardState === 'review') {
-      fsrsPillText += ' · 稳定 ' + cardRec.stability.toFixed(1) + '天';
+      var elapsed = Math.max(0, (now - (cardRec.lastReview || now)) / 86400000);
+      var retrPct = Math.round(FSRS.retrievability(elapsed, cardRec.stability) * 100);
+      fsrsPillText += ' · 稳定 ' + cardRec.stability.toFixed(1) + '天 · 提取率 ' + retrPct + '%';
     }
-    var fsrsPillHtml = '<span class="fsrs-pill st-' + esc(cardState) + '" title="FSRS 记忆状态与稳定性">' + esc(fsrsPillText) + '</span>';
+    var fsrsPillHtml = '<span class="fsrs-pill st-' + esc(cardState) + '" title="FSRS 记忆状态、稳定性与当前提取概率">' + esc(fsrsPillText) + '</span>';
 
     var gradSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>';
     var speakSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
-    var prevSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
-    var nextSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
     var cnSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>';
     var splitSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>';
 
@@ -2408,13 +2850,10 @@ table.vtable tbody tr:hover{background:#fbf7f1}
       '<div class="study-card-top">' +
         '<div class="study-top-left">' +
           '<span class="study-year-badge">' + gradSvg + '<span>' + entry.year + ' 真题</span></span>' +
-          '<span class="study-counter">第 ' + (state.studyPos + 1) + ' / ' + deck.length + ' 张</span>' +
           fsrsPillHtml +
         '</div>' +
         '<div class="study-top-right">' +
           '<button type="button" class="study-ico-btn" data-study-speak="1" title="朗读整句">' + speakSvg + '<span>朗读</span></button>' +
-          '<button type="button" class="study-ico-btn sq" data-study-nav="-1" title="上一张 (←)" aria-label="上一张"' + (state.studyPos <= 0 ? ' disabled' : '') + '>' + prevSvg + '</button>' +
-          '<button type="button" class="study-ico-btn sq" data-study-nav="1" title="下一张 (→)" aria-label="下一张"' + (state.studyPos >= deck.length - 1 ? ' disabled' : '') + '>' + nextSvg + '</button>' +
         '</div>' +
       '</div>';
 
@@ -2437,7 +2876,7 @@ table.vtable tbody tr:hover{background:#fbf7f1}
       var tagsHtml = (s.structures || []).map(function (st) {
         return '<button type="button" class="stag" data-jump-struct="' + esc(st) + '">' + esc(st) + '</button>';
       }).join('');
-      var ivl = FSRS.preview(cardRec, Date.now());
+      var ivl = FSRS.preview(cardRec, now);
 
       bodyHtml =
         '<div class="study-back">' +
@@ -2476,39 +2915,66 @@ table.vtable tbody tr:hover{background:#fbf7f1}
         '</div>';
     }
 
-    box.innerHTML = barHtml + progHtml +
+    box.innerHTML = revHeadHtml + cramBanner +
       '<article class="study-card">' + topHtml + enHtml + bodyHtml + '</article>' +
-      '<div class="study-kbd-hint">快捷键：Space 显示答案 · 1 重来 / 2 困难 / 3 良好 / 4 简单（FSRS 排期）· ← / → 切卡</div>';
+      '<div class="study-kbd-hint">快捷键：Space 显示答案 · 1 重来 / 2 困难 / 3 良好 / 4 简单（FSRS 自动排期）· Z 撤销</div>';
   }
 
   function rateCurrentSentence(rating) {
-    var deck = state.studyDeck || [];
-    var entry = deck[state.studyPos];
-    if (!entry) return;
+    var picked = state.flashCurrent;
+    if (!picked || !picked.entry) return;
+    var entry = picked.entry;
     var now = Date.now();
-    var nextCard = FSRS.schedule(studyLog[entry.key], rating, now);
+    var prevRec = studyLog[entry.key] ? JSON.parse(JSON.stringify(studyLog[entry.key])) : null;
+    var wasNew = !prevRec || prevRec.state === 'new';
+
+    ensurePrefsToday();
+    var hadIntro = !!fsrsPrefs.newIntroduced[entry.key];
+    if (wasNew && !hadIntro) {
+      fsrsPrefs.newIntroduced[entry.key] = 1;
+      saveFsrsPrefs();
+    }
+
+    var nextCard = FSRS.schedule(prevRec, rating, now);
     saveStudyCard(entry.key, nextCard);
     state.studySessionCounts[rating] = (state.studySessionCounts[rating] || 0) + 1;
+    state.flashUndoStack.push({
+      key: entry.key,
+      entry: entry,
+      bucket: picked.bucket,
+      prevCard: prevRec,
+      addedIntro: wasNew && !hadIntro,
+      rating: rating
+    });
+    if (state.flashUndoStack.length > 20) state.flashUndoStack.shift();
 
-    // Intra-day re-queue for 'again' / short 'learning' cards so they return within the same session
-    if (nextCard.state === 'learning' || nextCard.state === 'relearning') {
-      var insertAt = Math.min(deck.length, state.studyPos + (rating === 'again' ? 3 : 5));
-      deck.splice(insertAt, 0, entry);
-    }
-
+    state.flashLastKey = entry.key;
     state.studyRevealed = false;
     state.studyExtraOpen = false;
-    if (state.studyPos + 1 < deck.length) {
-      state.studyPos++;
+    state.flashCurrent = pickNextAnkiCard(state.flashDeckId, Date.now(), state.flashLastKey, state.flashCramMode);
+    renderStudyView();
+  }
+
+  function undoLastRating() {
+    if (!state.flashUndoStack.length) return;
+    var item = state.flashUndoStack.pop();
+    if (item.prevCard) {
+      saveStudyCard(item.key, item.prevCard);
     } else {
-      state.studyDone = true;
+      delete studyLog[item.key];
+      if (Sync && Sync.saveTranslationStudy) {
+        Sync.saveTranslationStudy(studyLog);
+        Sync.markDirty();
+      }
     }
-    // Refresh due badge in exam-head too
-    var modeBtn = $('mode-study');
-    if (modeBtn) {
-      var st = computeFsrsStats();
-      modeBtn.innerHTML = '<span>单句闪卡</span>' + (st.dueTotal ? (' <span class="due-badge" title="今日待学与待复习">' + st.dueTotal + '</span>') : '');
+    if (item.addedIntro && fsrsPrefs.newIntroduced) {
+      delete fsrsPrefs.newIntroduced[item.key];
+      saveFsrsPrefs();
     }
+    if (state.studySessionCounts[item.rating] > 0) state.studySessionCounts[item.rating]--;
+    state.flashCurrent = { entry: item.entry, bucket: item.bucket, queues: buildAnkiQueues(state.flashDeckId, Date.now()) };
+    state.studyRevealed = false;
+    state.studyExtraOpen = false;
     renderStudyView();
   }
 
@@ -2728,6 +3194,7 @@ table.vtable tbody tr:hover{background:#fbf7f1}
   $('tab-grammar').onclick = function () { setMainTab('grammar'); };
   $('tab-methods').onclick = function () { setMainTab('methods'); };
   $('tab-pitfalls').onclick = function () { setMainTab('pitfalls'); };
+  $('tab-flashcards').onclick = function () { setMainTab('flashcards'); };
 
   $('clinic-filters').addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('button[data-clinic-cat]') : null;
@@ -2749,14 +3216,10 @@ table.vtable tbody tr:hover{background:#fbf7f1}
   $('year-strip').addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('.year-pill') : null;
     if (!btn || !btn.dataset.yearId) return;
-    if (btn.dataset.yearId === state.yearId && !(state.examMode === 'study' && state.studyScope !== 'year')) return;
+    if (btn.dataset.yearId === state.yearId) return;
     state.yearId = btn.dataset.yearId;
     state.refVisible = false;
     state.unmasked = {};
-    if (state.examMode === 'study') {
-      state.studyScope = 'year';
-      rebuildStudyDeck(true);
-    }
     renderExam();
   });
 
@@ -2840,50 +3303,69 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     }
   });
 
-  /* ---------- Study Mode Event Delegation & Shortcuts ---------- */
+  /* ---------- Standalone Anki FSRS Event Delegation & Shortcuts ---------- */
   $('view-study').addEventListener('click', function (e) {
     var wordBtn = e.target.closest ? e.target.closest('.study-word') : null;
     if (wordBtn) {
       e.stopPropagation();
-      var entry = state.studyDeck[state.studyPos];
-      if (entry) openWordPop(wordBtn, entry);
+      var curEntry = state.flashCurrent && state.flashCurrent.entry;
+      if (curEntry) openWordPop(wordBtn, curEntry);
       return;
     }
-    var scopeBtn = e.target.closest ? e.target.closest('[data-study-scope]') : null;
-    if (scopeBtn) {
-      state.studyScope = scopeBtn.getAttribute('data-study-scope');
-      rebuildStudyDeck(true);
+    var startBtn = e.target.closest ? e.target.closest('[data-anki-start]') : null;
+    if (startBtn) {
+      startAnkiSession(startBtn.getAttribute('data-anki-start'), false);
+      return;
+    }
+    var cramBtn = e.target.closest ? e.target.closest('[data-anki-cram]') : null;
+    if (cramBtn) {
+      startAnkiSession(cramBtn.getAttribute('data-anki-cram'), true);
+      return;
+    }
+    if (e.target.closest && e.target.closest('[data-anki-home]')) {
+      state.flashView = 'decks';
+      state.flashCramMode = false;
+      state.flashCurrent = null;
       renderStudyView();
       return;
     }
-    if (e.target.closest && e.target.closest('[data-study-shuffle]')) {
-      state.studyShuffle = !state.studyShuffle;
-      rebuildStudyDeck(true);
+    if (e.target.closest && e.target.closest('[data-anki-undo]')) {
+      undoLastRating();
+      return;
+    }
+    if (e.target.closest && e.target.closest('[data-anki-browser]')) {
+      state.flashBrowserOpen = !state.flashBrowserOpen;
       renderStudyView();
       return;
     }
-    if (e.target.closest && e.target.closest('[data-study-restart]')) {
-      rebuildStudyDeck(true);
+    var abFilter = e.target.closest ? e.target.closest('[data-ab-filter]') : null;
+    if (abFilter) {
+      state.flashBrowserFilter = abFilter.getAttribute('data-ab-filter');
+      renderStudyView();
+      return;
+    }
+    var abReset = e.target.closest ? e.target.closest('[data-ab-reset]') : null;
+    if (abReset) {
+      var rk = abReset.getAttribute('data-ab-reset');
+      delete studyLog[rk];
+      if (fsrsPrefs.newIntroduced) { delete fsrsPrefs.newIntroduced[rk]; saveFsrsPrefs(); }
+      if (Sync && Sync.saveTranslationStudy) { Sync.saveTranslationStudy(studyLog); Sync.markDirty(); }
+      renderStudyView();
+      return;
+    }
+    if (e.target.closest && e.target.closest('[data-ab-reset-all]')) {
+      if (!window.confirm('确定清空全部 48 张闪卡的 FSRS 复习进度吗？（译文草稿与笔记不受影响）')) return;
+      studyLog = {};
+      fsrsPrefs.newIntroduced = {};
+      saveFsrsPrefs();
+      if (Sync && Sync.saveTranslationStudy) { Sync.saveTranslationStudy(studyLog); Sync.markDirty(); }
       renderStudyView();
       return;
     }
     var speakBtn = e.target.closest ? e.target.closest('[data-study-speak]') : null;
     if (speakBtn) {
-      var cur = state.studyDeck[state.studyPos];
+      var cur = state.flashCurrent && state.flashCurrent.entry;
       if (cur && cur.sent) speakEnglish(cur.sent.en, speakBtn);
-      return;
-    }
-    var navBtn = e.target.closest ? e.target.closest('[data-study-nav]') : null;
-    if (navBtn && !navBtn.disabled) {
-      var delta = parseInt(navBtn.getAttribute('data-study-nav'), 10) || 0;
-      var nextPos = state.studyPos + delta;
-      if (nextPos >= 0 && nextPos < state.studyDeck.length) {
-        state.studyPos = nextPos;
-        state.studyRevealed = false;
-        state.studyExtraOpen = false;
-        state.studyDone = false;
-        renderStudyView();
-      }
       return;
     }
     if (e.target.closest && e.target.closest('[data-study-reveal]')) {
@@ -2905,6 +3387,18 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     if (stag && stag.dataset.jumpStruct) {
       closeWordPop();
       jumpToGrammar(stag.dataset.jumpStruct);
+    }
+  });
+
+  $('view-study').addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'anki-pref-limit') {
+      fsrsPrefs.dailyNewLimit = parseInt(e.target.value, 10) || 0;
+      saveFsrsPrefs();
+      renderStudyView();
+    } else if (e.target && e.target.id === 'anki-pref-mix') {
+      fsrsPrefs.mixMode = e.target.value || 'mix';
+      saveFsrsPrefs();
+      renderStudyView();
     }
   });
 
@@ -2932,10 +3426,16 @@ table.vtable tbody tr:hover{background:#fbf7f1}
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && wordPopEl) { closeWordPop(); return; }
-    if (state.mainTab !== 'exams' || state.examMode !== 'study' || state.studyDone) return;
+    if (state.mainTab !== 'flashcards' || state.flashView !== 'review') return;
     var tag = e.target && e.target.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    if (!state.studyDeck.length) return;
+
+    if ((e.key === 'z' || e.key === 'Z') && state.flashUndoStack.length) {
+      e.preventDefault();
+      undoLastRating();
+      return;
+    }
+    if (!state.flashCurrent || !state.flashCurrent.entry) return;
 
     if ((e.key === ' ' || e.key === 'Enter') && !state.studyRevealed) {
       e.preventDefault();
@@ -2945,18 +3445,6 @@ table.vtable tbody tr:hover{background:#fbf7f1}
       e.preventDefault();
       var rMap = { '1': 'again', '2': 'hard', '3': 'good', '4': 'easy' };
       rateCurrentSentence(rMap[e.key]);
-    } else if (e.key === 'ArrowLeft' && state.studyPos > 0) {
-      e.preventDefault();
-      state.studyPos--;
-      state.studyRevealed = false;
-      state.studyExtraOpen = false;
-      renderStudyView();
-    } else if (e.key === 'ArrowRight' && state.studyPos + 1 < state.studyDeck.length) {
-      e.preventDefault();
-      state.studyPos++;
-      state.studyRevealed = false;
-      state.studyExtraOpen = false;
-      renderStudyView();
     }
   });
 
@@ -2991,6 +3479,10 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     notes = Sync && Sync.loadTranslationNotes ? Sync.loadTranslationNotes() : {};
     studyLog = Sync && Sync.loadTranslationStudy ? Sync.loadTranslationStudy() : {};
     renderExam();
+    if (state.mainTab === 'flashcards') {
+      if (state.flashView === 'review') state.flashCurrent = pickNextAnkiCard(state.flashDeckId, Date.now(), state.flashLastKey, state.flashCramMode);
+      renderStudyView();
+    }
   });
 
   /* ---------- Topnav Auto-Collapse on Scroll ---------- */
