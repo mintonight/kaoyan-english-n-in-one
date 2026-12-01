@@ -196,6 +196,7 @@ h1{font-size:clamp(24px,3.4vw,34px);margin:12px 0 0;letter-spacing:-.02em;line-h
 }
 .tbtn:hover{color:var(--ink);border-color:var(--line-strong);background:#fff}
 .tbtn.active{color:var(--accent);border-color:var(--accent-border);background:var(--accent-soft)}
+.tbtn.copied{color:var(--ok);border-color:var(--ok-border);background:var(--ok-soft)}
 .tbtn.primary{
   background:linear-gradient(180deg,#b85412 0%,#9a3e08 100%);
   color:#fff;border-color:rgba(120,44,4,.35);
@@ -277,6 +278,26 @@ h1{font-size:clamp(24px,3.4vw,34px);margin:12px 0 0;letter-spacing:-.02em;line-h
   margin-top:12px;font-size:12px;color:var(--light);font-variant-numeric:tabular-nums;
 }
 .draft-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ai-grade-panel{
+  margin-top:12px;padding:10px 13px;border-radius:12px;
+  border:1px solid var(--line);background:var(--subtle);font-size:12.5px;line-height:1.6;
+}
+.ai-grade-panel.is-ok{background:var(--ok-soft);border-color:var(--ok-border);color:var(--ok)}
+.ai-grade-panel.is-warn{background:var(--warn-soft);border-color:var(--warn-border);color:var(--warn)}
+.ai-grade-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ai-grade-toggle{
+  border:1px solid currentColor;background:rgba(255,255,255,.72);color:inherit;
+  font-family:inherit;font-size:11.5px;font-weight:650;padding:3px 9px;border-radius:7px;
+  cursor:pointer;white-space:nowrap;transition:background .14s;
+}
+.ai-grade-toggle:hover{background:#fff}
+.ai-grade-pre{
+  margin:9px 0 0;padding:10px 12px;border-radius:10px;
+  background:rgba(255,255,255,.9);border:1px solid var(--line);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:11.5px;line-height:1.62;color:var(--ink);
+  white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto;
+}
 
 .ref-box{
   margin-top:16px;padding:16px 18px;border-radius:14px;
@@ -1409,8 +1430,19 @@ table.vtable tbody tr:hover{background:#fbf7f1}
           <span id="draft-count">已写 0 字</span>
           <div class="draft-actions">
             <button class="tbtn" id="btn-clear-draft">清空草稿</button>
+            <button class="tbtn" id="btn-copy-ai-grade" title="一键复制真题原文、你的译文与考研英语（二）评分标准，粘贴给 AI 批改评分">
+              <svg class="lucide" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              <span id="btn-copy-ai-grade-text">一键复制 AI 评分</span>
+            </button>
             <button class="tbtn primary" id="btn-toggle-ref">展开参考译文</button>
           </div>
+        </div>
+        <div id="ai-grade-panel" class="ai-grade-panel" hidden>
+          <div class="ai-grade-head">
+            <span id="ai-grade-msg"></span>
+            <button type="button" class="ai-grade-toggle" id="btn-toggle-ai-prompt" hidden aria-expanded="false">查看提示词</button>
+          </div>
+          <pre id="ai-grade-pre" class="ai-grade-pre" hidden></pre>
         </div>
         <div id="full-ref-box" class="ref-box" hidden></div>
         <div class="q-note" id="full-note-wrap">
@@ -2017,6 +2049,102 @@ table.vtable tbody tr:hover{background:#fbf7f1}
   function updateDraftCount(text) {
     var clean = String(text || '').replace(/\s+/g, '');
     $('draft-count').textContent = '已写 ' + clean.length + ' 字';
+  }
+
+  function fallbackCopyText(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    if (ta.setSelectionRange) ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    if (!ok) throw new Error('copy failed');
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return fallbackCopyText(text);
+      });
+    }
+    return Promise.resolve().then(function () {
+      return fallbackCopyText(text);
+    });
+  }
+
+  function buildAiGradePrompt(ex, draftText) {
+    var bands = (METHODS.scoring && METHODS.scoring.bands && METHODS.scoring.bands.length)
+      ? METHODS.scoring.bands
+      : [
+          { range: '13–15 分（第一档）', desc: '准确理解原文含义，译文完整、通顺、自然，符合汉语表达习惯，几乎无错译漏译。' },
+          { range: '10–12 分（第二档）', desc: '基本准确传达原文意思，个别词义或长句处理略显生硬，但整体通顺、不影响理解。' },
+          { range: '7–9 分（第三档）', desc: '能译出大部分大意，但存在多处明显错译、漏译或严重“翻译腔”，语句不够连贯。' },
+          { range: '0–6 分（第四/五档）', desc: '对原文结构理解偏差较大，译文支离破碎或漏译过多。' }
+        ];
+    var sourceText = (ex.paragraphs || []).map(function (p, i) {
+      return '[P' + (i + 1) + '] ' + p;
+    }).join('\n\n');
+    var bandLines = bands.map(function (b) {
+      return '- ' + b.range + '：' + b.desc;
+    }).join('\n');
+
+    return [
+      '你是一位经验丰富的考研英语（二）阅卷老师。请结合下方真题原文与评分标准，对我的中文译文进行严格、客观的批改和评分。',
+      '',
+      '## 一、真题题目（' + ex.year + ' 年考研英语（二）Section III Translation · 15 分）',
+      'Directions: Translate the following text into Chinese. Write your translation on the ANSWER SHEET. (15 points)',
+      '',
+      sourceText,
+      '',
+      '## 二、我的译文答案',
+      String(draftText || '').trim(),
+      '',
+      '## 三、考研英语（二）翻译评分标准（满分 15 分，整篇分档综合评分）',
+      '### 1. 分档参考',
+      bandLines,
+      '',
+      '### 2. 核心评分细则',
+      '- 理解准确度（60%）：核心词汇、熟词僻义、固定搭配及转折/让步/否定等逻辑关系是否准确，有无明显错译、漏译。',
+      '- 句法与语序处理（20%）：定语从句、状语从句、非谓语修饰、被动语态及长难句拆分是否合理，是否避免机械按英文语序硬译。',
+      '- 汉语表达与衔接（20%）：是否符合中文表达习惯（去“翻译腔”、合理还原代词指代、抽象名词适当转译、语句连贯自然）。',
+      '',
+      '## 四、请按以下结构输出评分与批改报告',
+      '1. **综合评分与定档**：给出具体分数（如 `11.5 / 15 分`）及所属档位，并简述整体评价。',
+      '2. **逐段/逐句诊断**：指出存在错译、漏译、词义偏差或表达生硬的句子，说明【扣分原因】并给出【修改建议】；若有亮点表达也请肯定。',
+      '3. **高分润色译文**：在尽量保留我原有合理表达的基础上，给出一版符合第一档（13–15 分）标准的完整润色译文。',
+      '4. **备考提分建议**：总结 2–3 条本篇最值得我改进的语法拆句或汉语表达习惯。'
+    ].join('\n');
+  }
+
+  var aiGradeTimer = null;
+  function resetAiGradeFeedback() {
+    var btn = $('btn-copy-ai-grade');
+    var lbl = $('btn-copy-ai-grade-text');
+    var panel = $('ai-grade-panel');
+    var toggle = $('btn-toggle-ai-prompt');
+    var pre = $('ai-grade-pre');
+    if (aiGradeTimer) { clearTimeout(aiGradeTimer); aiGradeTimer = null; }
+    if (btn) btn.classList.remove('copied');
+    if (lbl) lbl.textContent = '一键复制 AI 评分';
+    if (panel) {
+      panel.hidden = true;
+      panel.classList.remove('is-ok', 'is-warn');
+    }
+    if (toggle) {
+      toggle.hidden = true;
+      toggle.textContent = '查看提示词';
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+    if (pre) {
+      pre.hidden = true;
+      pre.textContent = '';
+    }
   }
 
   function renderSentencesView(ex) {
@@ -3745,6 +3873,7 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     state.refVisible = false;
     state.unmasked = {};
     clearSourceInk();
+    resetAiGradeFeedback();
     renderExam();
   });
 
@@ -3754,6 +3883,7 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     if (!ex) return;
     var val = this.value;
     updateDraftCount(val);
+    if (!$('ai-grade-panel').hidden) resetAiGradeFeedback();
     $('draft-saved-hint').textContent = '保存中…';
     clearTimeout(draftTimer);
     draftTimer = setTimeout(function () {
@@ -3792,6 +3922,65 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     updateDraftCount('');
     saveDraft(ex.id, '');
     $('draft-saved-hint').textContent = '已清空';
+    resetAiGradeFeedback();
+  };
+
+  $('btn-copy-ai-grade').onclick = function () {
+    var ex = currentExam();
+    if (!ex) return;
+    var draftVal = $('draft-textarea').value || '';
+    var panel = $('ai-grade-panel');
+    var msg = $('ai-grade-msg');
+    var toggle = $('btn-toggle-ai-prompt');
+    var pre = $('ai-grade-pre');
+    if (!draftVal.trim()) {
+      resetAiGradeFeedback();
+      panel.hidden = false;
+      panel.classList.add('is-warn');
+      msg.textContent = '请先在上方写下你的译文草稿，再一键复制给 AI 评分。';
+      $('draft-textarea').focus();
+      return;
+    }
+    var prompt = buildAiGradePrompt(ex, draftVal);
+    var btn = $('btn-copy-ai-grade');
+    var lbl = $('btn-copy-ai-grade-text');
+    pre.textContent = prompt;
+    copyText(prompt).then(function () {
+      btn.classList.add('copied');
+      lbl.textContent = '已复制 ✓ 去粘贴给 AI';
+      panel.hidden = false;
+      panel.classList.remove('is-warn');
+      panel.classList.add('is-ok');
+      msg.textContent = '已复制 ' + ex.year + ' 年真题、你的译文与评分标准（共 ' + prompt.length + ' 字），可直接粘贴发给任意 AI 评分。';
+      toggle.hidden = false;
+      toggle.textContent = '查看提示词';
+      toggle.setAttribute('aria-expanded', 'false');
+      pre.hidden = true;
+      if (aiGradeTimer) clearTimeout(aiGradeTimer);
+      aiGradeTimer = setTimeout(function () {
+        btn.classList.remove('copied');
+        lbl.textContent = '一键复制 AI 评分';
+      }, 2600);
+    }).catch(function () {
+      btn.classList.remove('copied');
+      lbl.textContent = '一键复制 AI 评分';
+      panel.hidden = false;
+      panel.classList.remove('is-ok');
+      panel.classList.add('is-warn');
+      msg.textContent = '浏览器限制自动写入剪贴板，已为你展开完整提示词，请手动全选复制：';
+      toggle.hidden = false;
+      toggle.textContent = '收起提示词';
+      toggle.setAttribute('aria-expanded', 'true');
+      pre.hidden = false;
+    });
+  };
+
+  $('btn-toggle-ai-prompt').onclick = function () {
+    var pre = $('ai-grade-pre');
+    var willOpen = pre.hidden;
+    pre.hidden = !willOpen;
+    this.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    this.textContent = willOpen ? '收起提示词' : '查看提示词';
   };
 
   $('btn-toggle-ref').onclick = function () {
