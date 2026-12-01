@@ -379,6 +379,7 @@ body.nav-hidden #practice.is-sheet .cn-float-wrap{top:10px}
   margin:0 0 var(--sheet-lh) 0;
   padding:0;
 }
+.sheet-para.is-tight{margin-bottom:0}
 .sheet-para:last-child{margin-bottom:0}
 .sheet-vocab-row{
   margin:0;padding:0;
@@ -1410,7 +1411,8 @@ button:disabled{opacity:.38;cursor:not-allowed}
           }
         });
         if (segs.length) {
-          html += '<p class="sheet-para">' +
+          var isTight = (pg.part === '称呼' || pg.part === '落款') && pIdx < paras.length - 1;
+          html += '<p class="sheet-para' + (isTight ? ' is-tight' : '') + '">' +
             (pIdx === 0 && qnum ? '<span class="sheet-qnum">' + esc(qnum) + '</span>' : '') +
             segs.join('<span class="sheet-sent-gap"></span>') +
           '</p>';
