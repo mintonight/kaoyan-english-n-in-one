@@ -505,7 +505,7 @@
         <div class="en">Active Recall · 看中文写英文</div>
         <p class="desc">看中文、写英文，每条横线一空，逐词即时核对：写对变绿、写错变红、没填灰色。覆盖作文范文整句、2010–2025 真题主题词、7 类必备主题词与收藏专项复习。</p>
         <div class="chips">
-          <span class="chip hi">5 篇范文整句</span>
+          <span class="chip hi">7 篇范文整句</span>
           <span class="chip hi">16 年主题词</span>
           <span class="chip">收藏夹专项</span>
         </div>
@@ -635,7 +635,7 @@
         Object.keys(sp.items || {}).forEach(function (k) {
           if (sp.items[k] && sp.items[k].mastered === 'ok') spOk++;
         });
-        if (sEl) sEl.innerHTML = spOk ? ('已掌握 <b>' + spOk + '</b> / 449 项') : '尚未开始';
+        if (sEl) sEl.innerHTML = spOk ? ('已掌握 <b>' + spOk + '</b> / 472 项') : '尚未开始';
 
         var tr = Sync.loadTranslationDrafts ? (Sync.loadTranslationDrafts() || {}) : {};
         var trDone = 0;
@@ -1229,7 +1229,7 @@
           '</div>' +
           '<div class="st-panel">' +
             '<div class="st-kpi-label">拼写练习（已掌握 / 总项）</div>' +
-            '<div class="st-kpi-val">' + spMastered + '<span>/ ' + (spTotalItems || 449) + ' 项</span></div>' +
+            '<div class="st-kpi-val">' + spMastered + '<span>/ ' + (spTotalItems || 472) + ' 项</span></div>' +
             '<div class="st-kpi-sub">单词正确率 <b>' + (wordTotal ? (wordAcc.toFixed(1) + '%') : '--') + '</b> · 检查 ' + (sp.totals.checks || 0) + ' 次 · 收藏 ' + spFavCount + ' 项</div>' +
           '</div>' +
           '<div class="st-panel">' +
