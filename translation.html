@@ -235,6 +235,34 @@ h1{font-size:clamp(24px,3.4vw,34px);margin:12px 0 0;letter-spacing:-.02em;line-h
   color:var(--light);background:var(--subtle);border:1px solid var(--line);
   border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px;user-select:none;
 }
+.source-card{position:relative;overflow:hidden;padding-bottom:66px}
+.source-ink{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;pointer-events:none;z-index:3;
+}
+.source-card.pen-on .source-ink{
+  pointer-events:auto;touch-action:none;cursor:crosshair;
+}
+.source-card.pen-on{
+  user-select:none;-webkit-user-select:none;
+}
+.source-pen-btn{
+  position:absolute;right:14px;bottom:14px;z-index:8;
+  width:44px;height:44px;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:50%;
+  background:var(--card);color:var(--muted);
+  cursor:pointer;box-shadow:var(--shadow-md);transition:all .16s;
+}
+.source-pen-btn:hover{color:var(--ink);border-color:var(--line-strong);background:#fff}
+.source-pen-btn[aria-pressed="true"],
+.source-pen-btn.active{
+  color:#fff;
+  background:linear-gradient(180deg,#b85412 0%,#9a3e08 100%);
+  border-color:rgba(120,44,4,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 3px var(--accent-soft),0 6px 16px -6px rgba(168,74,12,.65);
+}
+.source-pen-btn svg{width:20px;height:20px;display:block}
 
 .draft-area{
   width:100%;min-height:240px;resize:vertical;
@@ -703,9 +731,6 @@ h1{font-size:clamp(24px,3.4vw,34px);margin:12px 0 0;letter-spacing:-.02em;line-h
   min-width:18px;height:18px;padding:0 5px;border-radius:99px;
   font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums;
   background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);
-}
-.study-kbd-hint{
-  margin-top:12px;text-align:center;font-size:12px;color:var(--light);
 }
 .study-done{
   text-align:center;padding:28px 16px 20px;
@@ -1224,6 +1249,45 @@ table.vtable tbody tr:hover{background:#fbf7f1}
 
 .foot{margin-top:34px;text-align:center;color:var(--light);font-size:12.5px}
 
+/* Floating Shortcuts Pill & Modal (aligned with spelling.html) */
+.keys-fab{
+  position:fixed;right:20px;bottom:20px;z-index:50;
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line);background:rgba(253,251,248,.92);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:600;
+  padding:9px 14px;border-radius:999px;box-shadow:var(--shadow-md);
+  cursor:pointer;transition:all .18s;
+}
+.keys-fab:hover{color:var(--ink);border-color:var(--line-strong);background:#fff;transform:translateY(-1px)}
+@keyframes modalIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+.modal{
+  position:fixed;inset:0;z-index:130;background:rgba(24,18,12,.42);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.modal-card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  max-width:520px;width:100%;max-height:86vh;overflow:auto;
+  padding:24px 26px 22px;box-shadow:var(--shadow-lg);animation:modalIn .18s ease-out;
+}
+.modal-card h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:17px;font-weight:750;color:var(--ink)}
+.modal-card h3 svg{color:var(--accent)}
+.modal-tip{margin:0 0 14px;font-size:12.5px;color:var(--muted);line-height:1.75}
+.krow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.krow:first-child{border-top:0}
+.kname{font-size:13.5px;font-weight:600;color:var(--ink)}
+.kdesc{font-size:11.5px;color:var(--light);margin-top:2px}
+.kbtn{
+  border:1px solid var(--line);background:var(--subtle);color:var(--ink);
+  font-family:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;
+  cursor:pointer;min-width:118px;text-align:center;white-space:nowrap;transition:all .15s;
+}
+.kbtn:hover{border-color:var(--accent-border);color:var(--accent);background:var(--accent-soft)}
+.kbtn.rec{color:var(--warn);border-color:rgba(180,35,24,.35);background:rgba(180,35,24,.07)}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.modal-actions button{padding:8px 15px;font-size:13px}
+
 @media (max-width:960px){
   .main-tabs{grid-template-columns:repeat(2,1fr);gap:10px}
   .year-strip{grid-template-columns:repeat(3,1fr)}
@@ -1241,11 +1305,14 @@ table.vtable tbody tr:hover{background:#fbf7f1}
   .main-tabs{grid-template-columns:1fr}
   .year-strip{grid-template-columns:repeat(2,1fr);gap:8px}
   .panel-card,.exam-head,.sent-card,.struct-card,.clinic-card,.anki-hero{padding:16px 15px;border-radius:14px}
+  .source-card{padding-bottom:60px}
+  .source-pen-btn{width:42px;height:42px;right:10px;bottom:10px}
   .anki-deck-grid{grid-template-columns:1fr}
   .freq-row{grid-template-columns:96px 1fr 58px;gap:8px}
   .study-card{padding:20px 16px 18px;border-radius:16px}
   .study-rate-tray{grid-template-columns:repeat(2,1fr);gap:8px}
-  .rate-btn .rk,.study-kbd-hint{display:none}
+  .rate-btn .rk{display:none}
+  .keys-fab{right:14px;bottom:14px;padding:8px 12px;font-size:12px}
   .rf-sa{padding:13px 13px 11px}
   .rf-sa-sentence{font-size:15px;line-height:2.5}
   .rf-ta{vertical-align:-20px}
@@ -1322,7 +1389,13 @@ table.vtable tbody tr:hover{background:#fbf7f1}
 
     <!-- Full-passage practice view -->
     <div id="view-full" class="practice-grid">
-      <div class="panel-card" id="full-source"></div>
+      <div class="panel-card source-card" id="full-source">
+        <canvas id="source-ink" class="source-ink" aria-hidden="true"></canvas>
+        <div id="full-source-content"></div>
+        <button type="button" id="btn-source-pen" class="source-pen-btn" aria-pressed="false" title="临时圈画标注（不保存）" aria-label="临时圈画标注">
+          <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>
+        </button>
+      </div>
       <div class="panel-card" id="full-draft-card">
         <div class="panel-label">
           <span class="panel-label-title">
@@ -1661,6 +1734,26 @@ table.vtable tbody tr:hover{background:#fbf7f1}
   <footer class="foot" id="foot-info">2021–2026 考研英语（二）Section III Translation · 译文草稿与笔记本地自动保存并支持 GitHub Gist 多端同步</footer>
 </main>
 
+<button type="button" class="keys-fab" id="btn-fc-keys" hidden>
+  <svg class="lucide" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg>
+  <span>快捷键</span>
+</button>
+
+<div class="modal" id="fc-keys-modal" hidden>
+  <div class="modal-card">
+    <h3>
+      <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg>
+      <span>快捷键设置</span>
+    </h3>
+    <p class="modal-tip">点击右侧按键，再按下新的组合键即可修改（按 Esc 取消）。适用于闪卡复习页面。</p>
+    <div id="fc-key-list"></div>
+    <div class="modal-actions">
+      <button type="button" class="tbtn" id="btn-fc-keys-reset">恢复默认</button>
+      <button type="button" class="tbtn primary" id="btn-fc-keys-close">完成</button>
+    </div>
+  </div>
+</div>
+
 <script src="data/translation-data.js"></script>
 <script src="icons/lucide.js"></script>
 <script src="sync.js"></script>
@@ -1812,7 +1905,11 @@ table.vtable tbody tr:hover{background:#fbf7f1}
       $('tab-' + k).setAttribute('aria-selected', active ? 'true' : 'false');
       $('panel-' + k).hidden = !active;
     }
+    var fcKeysBtn = $('btn-fc-keys');
+    if (fcKeysBtn) fcKeysBtn.hidden = (tab !== 'flashcards');
+    if (tab !== 'flashcards' && $('fc-keys-modal') && !$('fc-keys-modal').hidden) closeFcKeys();
     if (tab === 'flashcards') renderStudyView();
+    if (tab === 'exams' && state.examMode === 'full') requestAnimationFrame(syncSourceInkCanvas);
   }
 
   /* ---------- Block 1: Year Strip & Exam Workspace ---------- */
@@ -1882,7 +1979,7 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     var parasHtml = ex.paragraphs.map(function (p, i) {
       return '<p class="en-para"><span class="para-badge">P' + (i + 1) + '</span>' + esc(p) + '</p>';
     }).join('');
-    $('full-source').innerHTML =
+    $('full-source-content').innerHTML =
       '<div class="panel-label">' +
         '<span class="panel-label-title">' +
           '<svg class="lucide" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M8 11h8"/><path d="M8 7h6"/></svg>' +
@@ -1892,6 +1989,7 @@ table.vtable tbody tr:hover{background:#fbf7f1}
       '</div>' +
       '<div class="directions-box"><b>46. Directions:</b> Translate the following text into Chinese. Write your translation on the ANSWER SHEET. (15 points)</div>' +
       parasHtml;
+    requestAnimationFrame(syncSourceInkCanvas);
 
     var ta = $('draft-textarea');
     var savedText = (drafts[ex.id] && drafts[ex.id].text) ? drafts[ex.id].text : '';
@@ -3103,7 +3201,7 @@ table.vtable tbody tr:hover{background:#fbf7f1}
           '<span class="anki-q-item q-rev' + (curBucket === 'review' ? ' is-cur' : '') + '"><em>复</em>' + q.reviewDueCount + '</span>' +
         '</div>' +
         '<div class="anki-rh-right">' +
-          '<button type="button" class="study-ico-btn" data-anki-undo="1" title="撤销上一次评分 (Z)"' + (state.flashUndoStack.length ? '' : ' disabled') + '>' + undoSvg + '<span>撤销</span></button>' +
+          '<button type="button" class="study-ico-btn" data-anki-undo="1" title="撤销上一次评分' + (fcBindings.undo ? ' (' + esc(prettyFcKey(fcBindings.undo)) + ')' : '') + '"' + (state.flashUndoStack.length ? '' : ' disabled') + '>' + undoSvg + '<span>撤销</span></button>' +
         '</div>' +
       '</div>';
 
@@ -3647,6 +3745,7 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     state.yearId = btn.dataset.yearId;
     state.refVisible = false;
     state.unmasked = {};
+    clearSourceInk();
     renderExam();
   });
 
@@ -3943,10 +4042,301 @@ table.vtable tbody tr:hover{background:#fbf7f1}
     }, { passive: true });
   })();
 
+  /* ---------- Temporary source passage ink (ephemeral, never persisted) ---------- */
+  var sourceCard = $('full-source');
+  var sourceInkCanvas = $('source-ink');
+  var btnSourcePen = $('btn-source-pen');
+  var penModeOn = false;
+  var inkStrokes = [];
+  var inkActiveStroke = null;
+  var inkPointers = {};
+  var inkDrawing = false;
+  var inkScrolling = false;
+  var inkSuppressUntilEmpty = false;
+  var inkScrollStart = null;
+  var INK_COLOR = 'rgba(196, 48, 28, 0.9)';
+
+  function inkDpr() {
+    return window.devicePixelRatio || 1;
+  }
+
+  function inkPointFromEvent(e) {
+    if (!sourceInkCanvas) return null;
+    var rect = sourceInkCanvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return null;
+    var x = e.clientX - rect.left;
+    var y = e.clientY - rect.top;
+    if (x < -1 || y < -1 || x > rect.width + 1 || y > rect.height + 1) return null;
+    return { x: x, y: y };
+  }
+
+  function inkStyleContext(ctx, dpr) {
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = INK_COLOR;
+    ctx.fillStyle = INK_COLOR;
+    ctx.lineWidth = 2.4 * dpr;
+  }
+
+  function drawInkStroke(ctx, points, dpr) {
+    if (!points || !points.length) return;
+    inkStyleContext(ctx, dpr);
+    if (points.length === 1) {
+      ctx.beginPath();
+      ctx.arc(points[0].x * dpr, points[0].y * dpr, ctx.lineWidth / 2, 0, Math.PI * 2);
+      ctx.fill();
+      return;
+    }
+    ctx.beginPath();
+    ctx.moveTo(points[0].x * dpr, points[0].y * dpr);
+    for (var i = 1; i < points.length; i++) ctx.lineTo(points[i].x * dpr, points[i].y * dpr);
+    ctx.stroke();
+  }
+
+  function redrawSourceInk() {
+    if (!sourceInkCanvas) return;
+    var ctx = sourceInkCanvas.getContext('2d');
+    ctx.clearRect(0, 0, sourceInkCanvas.width, sourceInkCanvas.height);
+    var dpr = inkDpr();
+    for (var i = 0; i < inkStrokes.length; i++) drawInkStroke(ctx, inkStrokes[i], dpr);
+    if (inkActiveStroke && inkActiveStroke.length) drawInkStroke(ctx, inkActiveStroke, dpr);
+  }
+
+  function syncSourceInkCanvas() {
+    if (!sourceInkCanvas || !sourceCard) return;
+    var cssW = sourceCard.clientWidth;
+    var cssH = Math.max(sourceCard.scrollHeight, sourceCard.clientHeight);
+    if (cssW <= 0 || cssH <= 0) return;
+    var dpr = inkDpr();
+    var bufW = Math.max(1, Math.round(cssW * dpr));
+    var bufH = Math.max(1, Math.round(cssH * dpr));
+    if (sourceInkCanvas.width !== bufW || sourceInkCanvas.height !== bufH) {
+      sourceInkCanvas.width = bufW;
+      sourceInkCanvas.height = bufH;
+      sourceInkCanvas.style.width = cssW + 'px';
+      sourceInkCanvas.style.height = cssH + 'px';
+      redrawSourceInk();
+    }
+  }
+
+  function clearSourceInk() {
+    inkStrokes = [];
+    inkActiveStroke = null;
+    inkDrawing = false;
+    inkScrolling = false;
+    inkPointers = {};
+    inkSuppressUntilEmpty = false;
+    inkScrollStart = null;
+    if (sourceInkCanvas) {
+      var ctx = sourceInkCanvas.getContext('2d');
+      ctx.clearRect(0, 0, sourceInkCanvas.width, sourceInkCanvas.height);
+    }
+    requestAnimationFrame(syncSourceInkCanvas);
+  }
+
+  function countSourceInkPixels() {
+    if (!sourceInkCanvas || !sourceInkCanvas.width || !sourceInkCanvas.height) return 0;
+    var data = sourceInkCanvas.getContext('2d').getImageData(0, 0, sourceInkCanvas.width, sourceInkCanvas.height).data;
+    var n = 0;
+    for (var i = 3; i < data.length; i += 4) if (data[i] > 8) n++;
+    return n;
+  }
+
+  function setPenMode(on) {
+    penModeOn = !!on;
+    if (sourceCard) sourceCard.classList.toggle('pen-on', penModeOn);
+    if (btnSourcePen) {
+      btnSourcePen.classList.toggle('active', penModeOn);
+      btnSourcePen.setAttribute('aria-pressed', penModeOn ? 'true' : 'false');
+    }
+    if (!penModeOn) {
+      inkActiveStroke = null;
+      inkDrawing = false;
+      inkScrolling = false;
+      inkPointers = {};
+      inkSuppressUntilEmpty = false;
+      inkScrollStart = null;
+      redrawSourceInk();
+    } else {
+      syncSourceInkCanvas();
+    }
+  }
+
+  function inkPointerCount() {
+    return Object.keys(inkPointers).length;
+  }
+
+  function inkMidpoint() {
+    var ids = Object.keys(inkPointers);
+    var sx = 0, sy = 0;
+    for (var i = 0; i < ids.length; i++) {
+      var p = inkPointers[ids[i]];
+      sx += p.x;
+      sy += p.y;
+    }
+    return { x: sx / ids.length, y: sy / ids.length };
+  }
+
+  function beginInkStroke(pt) {
+    inkActiveStroke = [{ x: pt.x, y: pt.y }];
+    inkDrawing = true;
+    var ctx = sourceInkCanvas.getContext('2d');
+    drawInkStroke(ctx, inkActiveStroke, inkDpr());
+  }
+
+  function extendInkStroke(pt) {
+    if (!inkActiveStroke || !inkActiveStroke.length) return;
+    var last = inkActiveStroke[inkActiveStroke.length - 1];
+    var dx = pt.x - last.x, dy = pt.y - last.y;
+    if (dx * dx + dy * dy < 0.25) return;
+    inkActiveStroke.push(pt);
+    var ctx = sourceInkCanvas.getContext('2d');
+    var dpr = inkDpr();
+    inkStyleContext(ctx, dpr);
+    ctx.beginPath();
+    ctx.moveTo(last.x * dpr, last.y * dpr);
+    ctx.lineTo(pt.x * dpr, pt.y * dpr);
+    ctx.stroke();
+  }
+
+  function endInkStroke() {
+    if (inkActiveStroke && inkActiveStroke.length) inkStrokes.push(inkActiveStroke);
+    inkActiveStroke = null;
+    inkDrawing = false;
+  }
+
+  function cancelInkStroke() {
+    inkActiveStroke = null;
+    inkDrawing = false;
+    redrawSourceInk();
+  }
+
+  function getPageScroll() {
+    return {
+      x: window.scrollX !== undefined ? window.scrollX : (document.documentElement.scrollLeft || 0),
+      y: window.scrollY !== undefined ? window.scrollY : (document.documentElement.scrollTop || 0)
+    };
+  }
+
+  function startInkScroll() {
+    cancelInkStroke();
+    inkScrolling = true;
+    var mid = inkMidpoint();
+    var pos = getPageScroll();
+    inkScrollStart = { midX: mid.x, midY: mid.y, top: pos.y, left: pos.x };
+  }
+
+  function moveInkScroll() {
+    if (!inkScrolling || !inkScrollStart) return;
+    var mid = inkMidpoint();
+    window.scrollTo(
+      inkScrollStart.left - (mid.x - inkScrollStart.midX),
+      inkScrollStart.top - (mid.y - inkScrollStart.midY)
+    );
+  }
+
+  function stopInkScroll() {
+    inkScrolling = false;
+    inkScrollStart = null;
+  }
+
+  function onInkPointerDown(e) {
+    if (!penModeOn) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (btnSourcePen && btnSourcePen.contains(e.target)) return;
+    inkPointers[e.pointerId] = { x: e.clientX, y: e.clientY, type: e.pointerType };
+    var count = inkPointerCount();
+    if (e.pointerType !== 'mouse' && count >= 2) {
+      inkSuppressUntilEmpty = true;
+      startInkScroll();
+      if (e.cancelable) e.preventDefault();
+      return;
+    }
+    if (inkScrolling || inkSuppressUntilEmpty) {
+      if (e.cancelable) e.preventDefault();
+      return;
+    }
+    var pt = inkPointFromEvent(e);
+    if (!pt) return;
+    if (e.pointerType === 'mouse' && sourceInkCanvas.setPointerCapture) {
+      try { sourceInkCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    beginInkStroke(pt);
+    if (e.cancelable) e.preventDefault();
+  }
+
+  function onInkPointerMove(e) {
+    if (!inkPointers[e.pointerId]) return;
+    inkPointers[e.pointerId].x = e.clientX;
+    inkPointers[e.pointerId].y = e.clientY;
+    if (inkScrolling && inkPointerCount() >= 2) {
+      moveInkScroll();
+      if (e.cancelable) e.preventDefault();
+      return;
+    }
+    if (!inkDrawing || inkScrolling || inkSuppressUntilEmpty) return;
+    var pt = inkPointFromEvent(e);
+    if (pt) extendInkStroke(pt);
+    if (e.cancelable) e.preventDefault();
+  }
+
+  function onInkPointerUp(e) {
+    if (!inkPointers[e.pointerId]) return;
+    delete inkPointers[e.pointerId];
+    if (inkScrolling) {
+      if (inkPointerCount() < 2) stopInkScroll();
+      if (e.cancelable) e.preventDefault();
+    } else if (inkDrawing) {
+      endInkStroke();
+    }
+    if (inkPointerCount() === 0) inkSuppressUntilEmpty = false;
+    if (sourceInkCanvas && sourceInkCanvas.releasePointerCapture) {
+      try { if (sourceInkCanvas.hasPointerCapture && sourceInkCanvas.hasPointerCapture(e.pointerId)) sourceInkCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+    }
+  }
+
+  if (sourceInkCanvas) {
+    sourceInkCanvas.addEventListener('pointerdown', onInkPointerDown);
+    sourceInkCanvas.addEventListener('pointermove', onInkPointerMove);
+    sourceInkCanvas.addEventListener('pointerup', onInkPointerUp);
+    sourceInkCanvas.addEventListener('pointercancel', onInkPointerUp);
+    sourceInkCanvas.addEventListener('contextmenu', function (e) {
+      if (penModeOn) e.preventDefault();
+    });
+    sourceInkCanvas.addEventListener('touchmove', function (e) {
+      if (penModeOn && e.cancelable) e.preventDefault();
+    }, { passive: false });
+  }
+
+  if (btnSourcePen) {
+    btnSourcePen.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setPenMode(!penModeOn);
+    });
+  }
+
+  if (typeof ResizeObserver !== 'undefined' && sourceCard) {
+    var sourceInkResizeObs = new ResizeObserver(function () { syncSourceInkCanvas(); });
+    sourceInkResizeObs.observe(sourceCard);
+  }
+  window.addEventListener('resize', function () {
+    requestAnimationFrame(syncSourceInkCanvas);
+  });
+
+  window.__translationInk = {
+    isActive: function () { return !!penModeOn; },
+    strokeCount: function () { return inkStrokes.length + (inkActiveStroke && inkActiveStroke.length ? 1 : 0); },
+    pixelCount: countSourceInkPixels,
+    clear: clearSourceInk,
+    setActive: setPenMode,
+    sync: syncSourceInkCanvas
+  };
+
   bindSentenceAnalysisInteractions($('view-study'));
   bindSentenceAnalysisInteractions($('sent-list'));
   renderGuide();
   renderExam();
+  syncSourceInkCanvas();
 })();
 </script>
 </body>

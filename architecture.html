@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>考研英语架构图</title>
+<style>
+:root{--bg:#f4eee5;--card:#fdfbf8;--sub:#f6f0e6;--tx:#1f1914;--mut:#675b4f;--lt:#9c8f80;--ac:#a84a0c;--bd:rgba(45,34,22,.12);--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;--serif:Georgia,"Cambria","Times New Roman","Noto Serif SC",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 480px at 50% -160px,#fbf6ee 0,rgba(251,246,238,0) 72%),var(--bg);color:var(--tx);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.6}
+.wrap{max-width:1240px;margin:0 auto;padding:44px 28px 84px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.18em;color:var(--ac);font-weight:600;padding:5px 14px;border-radius:99px;background:var(--card);border:1px solid var(--bd);box-shadow:0 1px 2px rgba(31,25,20,.04)}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--ac);opacity:.75}
+h1{font-size:clamp(26px,3.6vw,38px);margin:16px 0 10px;letter-spacing:-.02em;font-weight:800;line-height:1.2}
+h1 .serif{font-family:var(--serif);font-style:italic;color:var(--ac)}
+.lead{max-width:780px;color:var(--mut);font-size:14px;line-height:1.9;margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{font-size:12px;color:var(--mut);background:var(--card);border:1px solid var(--bd);padding:5px 12px;border-radius:99px;font-weight:600}
+.chip b{color:var(--ac)}
+.board{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px 16px 6px;box-shadow:0 1px 2px rgba(31,25,20,.04),0 20px 44px -26px rgba(45,30,14,.24);overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center;padding:6px 4px 16px;font-size:12px;color:var(--mut)}
+.legend .k{display:inline-flex;align-items:center;gap:7px}
+.legend .sw{width:22px;height:3px;border-radius:2px;background:#b85412}
+.legend .sw.dash{background:none;border-top:2px dashed #8b5a8c}
+.legend .sw.ext{background:none;border:1.5px dashed #7a4c7b;height:0;width:16px;padding-top:2px}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:26px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px 22px;box-shadow:0 1px 2px rgba(31,25,20,.04)}
+.panel.full{grid-column:1 / -1}
+.panel h2{font-size:15px;margin:0 0 4px;font-weight:750;letter-spacing:-.01em}
+.panel .sub{font-size:11.5px;color:var(--lt);margin:0 0 14px;letter-spacing:.02em}
+pre{background:var(--sub);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:#3a2f25;overflow-x:auto;margin:0}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--lt);font-weight:700}
+td code,code.inl{font-family:var(--mono);font-size:11px;background:var(--sub);border:1px solid var(--bd);padding:1px 6px;border-radius:5px;color:#3a2f25;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{background:var(--sub);border:1px solid var(--bd);border-radius:11px;padding:13px 15px}
+.mini h3{font-size:12.5px;margin:0 0 5px;color:#3a2f25}
+.mini p{font-size:11.5px;color:var(--mut);margin:0;line-height:1.7}
+.mini .tag{display:inline-block;font-size:10px;font-weight:700;color:var(--ac);background:rgba(168,74,12,.08);border:1px solid rgba(168,74,12,.22);border-radius:5px;padding:1px 6px;margin-bottom:6px}
+.kv{display:flex;flex-direction:column;gap:9px;font-size:12px;color:var(--mut)}
+.kv .row{display:flex;gap:10px}
+.kv .row .n{flex:0 0 26px;height:26px;border-radius:8px;background:rgba(168,74,12,.08);color:var(--ac);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(168,74,12,.2)}
+.kv .row b{color:#3a2f25}
+footer{margin-top:34px;text-align:center;font-size:11.5px;color:var(--lt);border-top:1px solid var(--bd);padding-top:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="eyebrow"><span class="dot"></span>SYSTEM ARCHITECTURE · 零构建静态 PWA</span>
+<h1>考研英语 <span class="serif">N IN ONE</span> 架构图</h1>
+<p class="lead">一款零构建、可离线运行的考研英语一体化学习工具。四个静态页面共享一套运行时与数据层，借助 Service Worker 实现离线优先，并通过 GitHub Gist 在设备间做无冲突双向同步——全部由纯静态资源承载，无后端、无打包步骤。</p>
+<div class="chips"><span class="chip"><b>零构建</b> · 静态 HTML/JS</span><span class="chip"><b>离线优先</b> · PWA + SW</span><span class="chip"><b>无冲突同步</b> · LWW-CRDT</span><span class="chip"><b>单一数据源</b> · window 全局</span><span class="chip"><b>无后端</b> · Gist 即数据库</span></div>
+<div class="board">
+<div class="legend"><span class="k"><span class="sw"></span>依赖 / 数据流向</span><span class="k"><span class="sw dash"></span>双向读写</span><span class="k"><span class="sw ext"></span>外部服务</span></div>
+<svg viewBox="0 0 1180 1096" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="var(--sans)">
+<defs><linearGradient id="hd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b85412"/><stop offset="1" stop-color="#a84a0c"/></linearGradient></defs>
+<rect x="150" y="20" width="1006" height="200" rx="16" fill="rgba(253,251,248,.55)" stroke="rgba(45,34,22,.10)" stroke-width="1"/><rect x="150" y="20" width="6" height="200" rx="3" fill="#a84a0c"/><text x="34" y="50" font-size="15" font-weight="800" fill="#1f1914" font-family="var(--sans)">表现层</text><text x="34" y="67" font-size="10" letter-spacing="1" fill="#9c8f80" font-family="var(--serif)" font-style="italic">Presentation</text>
+<rect x="162" y="52" width="238" height="154" rx="12" fill="#fdfbf8" stroke="rgba(45,34,22,.14)" stroke-width="1"/><rect x="162" y="52" width="4" height="154" rx="2" fill="#a84a0c"/><text x="176" y="78" font-size="14" font-weight="700" fill="#1f1914" font-family="var(--sans)">index.html</text><text x="176" y="94" font-size="10.5" fill="#9c8f80" font-family="var(--sans)">学习中心 · 首页</text><text x="176" y="114" font-size="11.5" fill="#675b4f" font-family="var(--sans)">三模块统一入口</text><text x="176" y="131" font-size="11.5" fill="#675b4f" font-family="var(--sans)">首页进度总览</text><text x="176" y="148" font-size="11.5" fill="#675b4f" font-family="var(--sans)">同步 / 备份弹窗</text><text x="176" y="165" font-size="11.5" fill="#675b4f" font-family="var(--sans)">PWA 安装按钮</text>
+<rect x="412" y="52" width="238" height="154" rx="12" fill="#fdfbf8" stroke="rgba(45,34,22,.14)" stroke-width="1"/><rect x="412" y="52" width="4" height="154" rx="2" fill="#a84a0c"/><text x="426" y="78" font-size="14" font-weight="700" fill="#1f1914" font-family="var(--sans)">reading.html</text><text x="426" y="94" font-size="10.5" fill="#9c8f80" font-family="var(--sans)">阅读练习 · Intensive Reading</text><text x="426" y="114" font-size="11.5" fill="#675b4f" font-family="var(--sans)">17 篇真题 · 85 题精析</text><text x="426" y="131" font-size="11.5" fill="#675b4f" font-family="var(--sans)">自测 / 精读双模式</text><text x="426" y="148" font-size="11.5" fill="#675b4f" font-family="var(--sans)">18 分钟计时 · 划词查词</text><text x="426" y="165" font-size="11.5" fill="#675b4f" font-family="var(--sans)">单题笔记 · 进度记录</text>
+<rect x="662" y="52" width="238" height="154" rx="12" fill="#fdfbf8" stroke="rgba(45,34,22,.14)" stroke-width="1"/><rect x="662" y="52" width="4" height="154" rx="2" fill="#a84a0c"/><text x="676" y="78" font-size="14" font-weight="700" fill="#1f1914" font-family="var(--sans)">spelling.html</text><text x="676" y="94" font-size="10.5" fill="#9c8f80" font-family="var(--sans)">拼写练习 · Active Recall</text><text x="676" y="114" font-size="11.5" fill="#675b4f" font-family="var(--sans)">27 套 · 419 项题库</text><text x="676" y="131" font-size="11.5" fill="#675b4f" font-family="var(--sans)">A4 答题卡手写 · 逐词核对</text><text x="676" y="148" font-size="11.5" fill="#675b4f" font-family="var(--sans)">发音朗读 · 收藏专项</text><text x="676" y="165" font-size="11.5" fill="#675b4f" font-family="var(--sans)">导入文章 · 自定义快捷键</text>
+<rect x="912" y="52" width="238" height="154" rx="12" fill="#fdfbf8" stroke="rgba(45,34,22,.14)" stroke-width="1"/><rect x="912" y="52" width="4" height="154" rx="2" fill="#a84a0c"/><text x="926" y="78" font-size="14" font-weight="700" fill="#1f1914" font-family="var(--sans)">translation.html</text><text x="926" y="94" font-size="10.5" fill="#9c8f80" font-family="var(--sans)">翻译研习 · Translation</text><text x="926" y="114" font-size="11.5" fill="#675b4f" font-family="var(--sans)">6 年真题 · 48 句</text><text x="926" y="131" font-size="11.5" fill="#675b4f" font-family="var(--sans)">全篇自测 · 逐句精析</text><text x="926" y="148" font-size="11.5" fill="#675b4f" font-family="var(--sans)">八大句型 · 熟词僻义</text><text x="926" y="165" font-size="11.5" fill="#675b4f" font-family="var(--sans)">四步方法论 · 错译诊所</text>
+<line x1="300" y1="226" x2="300" y2="254" stroke="#b85412" stroke-width="1.6" stroke-dasharray="1 0"/><path d="M295 252 L300 261 L305 252 Z" fill="#b85412"/><text x="314" y="246" font-size="11.5" fill="#8b3b07" font-family="var(--sans)">页面依赖共享运行时 · sync.js 暴露 window.KaoyanSync</text>
+<rect x="150" y="264" width="1006" height="128" rx="16" fill="rgba(253,251,248,.55)" stroke="rgba(45,34,22,.10)" stroke-width="1"/><rect x="150" y="264" width="6" height="128" rx="3" fill="#8a6a34"/><text x="34" y="294" font-size="15" font-weight="800" fill="#1f1914" font-family="var(--sans)">共享运行时</text><text x="34" y="311" font-size="10" letter-spacing="1" fill="#9c8f80" font-family="var(--serif)" font-style="italic">Shared Runtime</text>
+<rect x="162" y="292" width="478" height="82" rx="12" fill="#fdfbf8" stroke="rgba(45,34,22,.14)" stroke-width="1"/><rect x="162" y="292" width="4" height="82" rx="2" fill="#8a6a34"/><text x="176" y="318" font-size="14" font-weight="700" fill="#1f1914" font-family="var(--sans)">sync.js · window.KaoyanSync</text><text x="176" y="338" font-size="11.5" fill="#675b4f" font-family="var(--sans)">LWW-CRDT 双向合并 · Payload v2 · 本地规范化</text><text x="176" y="355" font-size="11.5" fill="#675b4f" font-family="var(--sans)">GitHub Gist API · 防抖自动同步 · 备份导入导出</text>
+<rect x="652" y="292" width="248" height="82" rx="12" fill="#fdfbf8" stroke="rgba(45,34,22,.14)" stroke-width="1"/><rect x="652" y="292" width="4" height="82" rx="2" fill="#8a6a34"/><text x="666" y="318" font-size="14" font-weight="700" fill="#1f1914" font-family="var(--sans)">pwa.js</text><text x="666" y="338" font-size="11.5" fill="#675b4f" font-family="var(--sans)">Service Worker 注册</text><text x="666" y="355" font-size="11.5" fill="#675b4f" font-family="var(--sans)">安装提示 · 离线角标 · Toast</text>
+<rect x="912" y="292" width="238" height="82" rx="12" fill="#fdfbf8" stroke="rgba(45,34,22,.14)" stroke-width="1"/><rect x="912" y="292" width="4" height="82" rx="2" fill="#8a6a34"/><text x="926" y="318" font-size="14" font-weight="700" fill="#1f1914" font-family="var(--sans)">icons/lucide.js</text><text x="926" y="338" font-size="11.5" fill="#675b4f" font-family="var(--sans)">内联 SVG 图标集</text><text x="926" y="355" font-size="11.5" fill="#675b4f" font-family="var(--sans)">window.LucideIcons</text>
+<line x1="300" y1="398" x2="300" y2="426" stroke="#b85412" stroke-width="1.6" stroke-dasharray="1 0"/><path d="M295 424 L300 433 L305 424 Z" fill="#b85412"/><text x="314" y="418" font-size="11.5" fill="#8b3b07" font-family="var(--sans)">运行时读写数据全局与 localStorage 持久化</text>
+<rect x="150" y="436" width="1006" height="180" rx="16" fill="rgba(253,251,248,.55)" stroke="rgba(45,34,22,.10)" stroke-width="1"/><rect x="150" y="436" width="6" height="180" rx="3" fill="#6d7b45"/><text x="34" y="466" font-size="15" font-weight="800" fill="#1f1914" font-family="var(--sans)">数据层</text><text x="34" y="483" font-size="10" letter-spacing="1" fill="#9c8f80" font-family="var(--serif)" font-style="italic">Data Layer</text>
+<rect x="162" y="470" width="228" height="130" rx="12" fill="#fdfbf8" stroke="rgba(45,34,22,.14)" stroke-width="1"/><rect x="162" y="470" width="4" height="130" rx="2" fill="#6d7b45"/><text x="176" y="496" font-size="14" font-weight="700" fill="#1f1914" font-family="var(--sans)">reading-data.js</text><text x="176" y="512" font-size="10.5" fill="#9c8f80" font-family="var(--sans)">window.READING_DATA</text><text x="176" y="532" font-size="11.5" fill="#675b4f" font-family="var(--sans)">17 篇 / 85 题</text><text x="176" y="549" font-size="11.5" fill="#675b4f" font-family="var(--sans)">window.GLOSSARY · 85 词</text><text x="176" y="566" font-size="11.5" fill="#675b4f" font-family="var(--sans)">逐项解析 · 关键词</text>
+<rect x="404" y="470" width="228" height="130" rx="12" fill="#fdfbf8" stroke="rgba(45,34,22,.14)" stroke-width="1"/><rect x="404" y="470" width="4" height="130" rx="2" fill="#6d7b45"/><text x="418" y="496" font-size="14" font-weight="700" fill="#1f1914" font-family="var(--sans)">spelling-data.js</text><text x="418" y="512" font-size="10.5" fill="#9c8f80" font-family="var(--sans)">window.SPELLING_DATA</text><text x="418" y="532" font-size="11.5" fill="#675b4f" font-family="var(--sans)">27 套 / 419 项</text><text x="418" y="549" font-size="11.5" fill="#675b4f" font-family="var(--sans)">作文句子 + 主题词</text><text x="418" y="566" font-size="11.5" fill="#675b4f" font-family="var(--sans)">SETS · GROUPS 结构</text>
+<rect x="646" y="470" width="228" height="130" rx="12" fill="#fdfbf8" stroke="rgba(45,34,22,.14)" stroke-width="1"/><rect x="646" y="470" width="4" height="130" rx="2" fill="#6d7b45"/><text x="660" y="496" font-size="14" font-weight="700" fill="#1f1914" font-family="var(--sans)">translation-data.js</text><text x="660" y="512" font-size="10.5" fill="#9c8f80" font-family="var(--sans)">window.TRANSLATION_DATA</text><text x="660" y="532" font-size="11.5" fill="#675b4f" font-family="var(--sans)">6 年 / 48 句</text><text x="660" y="549" font-size="11.5" fill="#675b4f" font-family="var(--sans)">YEARS · ANALYSIS</text><text x="660" y="566" font-size="11.5" fill="#675b4f" font-family="var(--sans)">METHODS · PITFALLS</text>
+<rect x="888" y="470" width="262" height="130" rx="12" fill="#fdfbf8" stroke="rgba(45,34,22,.14)" stroke-width="1"/><rect x="888" y="470" width="4" height="130" rx="2" fill="#6d7b45"/><text x="902" y="496" font-size="14" font-weight="700" fill="#1f1914" font-family="var(--sans)">localStorage</text><text x="902" y="512" font-size="10.5" fill="#9c8f80" font-family="var(--sans)">浏览器本地持久化</text><text x="902" y="532" font-size="11.5" fill="#675b4f" font-family="var(--sans)">kaoyan_reading_notes_v1</text><text x="902" y="549" font-size="11.5" fill="#675b4f" font-family="var(--sans)">kaoyan_reading_log_v1 · translation_drafts</text><text x="902" y="566" font-size="11.5" fill="#675b4f" font-family="var(--sans)">zaowen-word-spell-v5</text><text x="902" y="583" font-size="11.5" fill="#675b4f" font-family="var(--sans)">piviaa-wseyrsmh-weo-j8</text><text x="902" y="600" font-size="11.5" fill="#675b4f" font-family="var(--sans)">kaoyan_gist_config · device_id</text>
+<line x1="300" y1="622" x2="300" y2="650" stroke="#b85412" stroke-width="1.6" stroke-dasharray="1 0"/><path d="M295 648 L300 657 L305 648 Z" fill="#b85412"/><text x="314" y="642" font-size="11.5" fill="#8b3b07" font-family="var(--sans)">页面 ⇄ Service Worker 缓存   |   运行时 ⇄ Gist 双向同步</text>
+<rect x="150" y="660" width="1006" height="210" rx="16" fill="rgba(253,251,248,.55)" stroke="rgba(45,34,22,.10)" stroke-width="1"/><rect x="150" y="660" width="6" height="210" rx="3" fill="#4f6d78"/><text x="34" y="690" font-size="15" font-weight="800" fill="#1f1914" font-family="var(--sans)">离线 · 同步</text><text x="34" y="707" font-size="10" letter-spacing="1" fill="#9c8f80" font-family="var(--serif)" font-style="italic">Offline &amp; Sync</text>
+<rect x="162" y="692" width="493" height="162" rx="12" fill="#fdfbf8" stroke="rgba(45,34,22,.14)"/>
+<rect x="162" y="692" width="4" height="162" rx="2" fill="#4f6d78"/>
+<text x="176" y="718" font-size="13.5" font-weight="700" fill="#1f1914">离线与设备能力 · Offline-First</text>
+<circle cx="182" cy="742" r="3" fill="#4f6d78"/>
+<text x="192" y="746" font-size="11.5" font-weight="700" fill="#3f5560">sw.js</text>
+<text x="192" y="761" font-size="11" fill="#675b4f">缓存 kaoyan-n-in-one-v20 · 预缓存 19 项 · Stale-While-Revalidate</text>
+<circle cx="182" cy="778" r="3" fill="#4f6d78"/>
+<text x="192" y="782" font-size="11.5" font-weight="700" fill="#3f5560">manifest.webmanifest</text>
+<text x="192" y="797" font-size="11" fill="#675b4f">安装元数据 · 192/512 图标 · 独立窗口 · zh-CN</text>
+<circle cx="182" cy="814" r="3" fill="#4f6d78"/>
+<text x="192" y="818" font-size="11.5" font-weight="700" fill="#3f5560">设备能力</text>
+<text x="192" y="833" font-size="11" fill="#675b4f">SpeechSynthesis 朗读 · File/Blob 备份 · Clipboard</text>
+<rect x="669" y="692" width="481" height="162" rx="12" fill="#fdfbf8" stroke="rgba(45,34,22,.14)"/>
+<rect x="669" y="692" width="4" height="162" rx="2" fill="#8b5a8c"/>
+<text x="683" y="718" font-size="13.5" font-weight="700" fill="#1f1914">多端同步 · GitHub Gist</text>
+<rect x="969" y="704" width="166" height="26" rx="13" fill="rgba(139,90,140,.08)" stroke="rgba(139,90,140,.35)" stroke-dasharray="4 3"/>
+<text x="1052" y="721" font-size="10.5" text-anchor="middle" fill="#7a4c7b">外部服务 · api.github.com</text>
+<circle cx="689" cy="742" r="3" fill="#8b5a8c"/>
+<text x="699" y="746" font-size="11.5" font-weight="700" fill="#6a4270">Gist API</text>
+<text x="699" y="761" font-size="11" fill="#675b4f">私有 Gist「kaoyan-study-data.json」· GET 先拉后 PATCH</text>
+<circle cx="689" cy="778" r="3" fill="#8b5a8c"/>
+<text x="699" y="782" font-size="11.5" font-weight="700" fill="#6a4270">mergePayloads</text>
+<text x="699" y="797" font-size="11" fill="#675b4f">updatedAt LWW + 逐设备计数元组合并（类 CRDT，无冲突）</text>
+<circle cx="689" cy="814" r="3" fill="#8b5a8c"/>
+<text x="699" y="818" font-size="11.5" font-weight="700" fill="#6a4270">触发时机</text>
+<text x="699" y="833" font-size="11" fill="#675b4f">变更防抖 4s · online / visibilitychange · 手动同步</text>
+<line x1="300" y1="876" x2="300" y2="904" stroke="#b85412" stroke-width="1.6" stroke-dasharray="1 0"/><path d="M295 902 L300 911 L305 902 Z" fill="#b85412"/><text x="314" y="896" font-size="11.5" fill="#8b3b07" font-family="var(--sans)">静态资源由 GitHub Actions 打包发布</text>
+<rect x="150" y="914" width="1006" height="140" rx="16" fill="rgba(253,251,248,.55)" stroke="rgba(45,34,22,.10)" stroke-width="1"/><rect x="150" y="914" width="6" height="140" rx="3" fill="#8a6a34"/><text x="34" y="944" font-size="15" font-weight="800" fill="#1f1914" font-family="var(--sans)">交付 · 部署</text><text x="34" y="961" font-size="10" letter-spacing="1" fill="#9c8f80" font-family="var(--serif)" font-style="italic">Delivery</text>
+<rect x="162" y="946" width="596" height="86" rx="12" fill="#fdfbf8" stroke="rgba(45,34,22,.14)" stroke-width="1"/><rect x="162" y="946" width="4" height="86" rx="2" fill="#8a6a34"/><text x="176" y="972" font-size="14" font-weight="700" fill="#1f1914" font-family="var(--sans)">GitHub Actions · deploy.yml</text><text x="176" y="992" font-size="11.5" fill="#675b4f" font-family="var(--sans)">push main → 构建 _site → GitHub Pages 静态托管</text><text x="176" y="1009" font-size="11.5" fill="#675b4f" font-family="var(--sans)">checkout · configure-pages · upload-pages-artifact · deploy-pages</text>
+<rect x="772" y="946" width="378" height="86" rx="12" fill="#fdfbf8" stroke="rgba(45,34,22,.14)" stroke-width="1"/><rect x="772" y="946" width="4" height="86" rx="2" fill="#8a6a34"/><text x="786" y="972" font-size="14" font-weight="700" fill="#1f1914" font-family="var(--sans)">本地直接运行</text><text x="786" y="992" font-size="11.5" fill="#675b4f" font-family="var(--sans)">file:// 双击 index.html 即可使用</text><text x="786" y="1009" font-size="11.5" fill="#675b4f" font-family="var(--sans)">零构建 / 零依赖 / 零后端</text>
+</svg>
+</div>
+<div class="grid">
+<div class="panel">
+<h2>数据契约 · Payload v2</h2>
+<p class="sub">所有模块共用一个 JSON 结构，既是本地状态也是云端 Gist 文件（kaoyan-study-data.json）</p>
+<pre>{
+  "app": "kaoyan-english-n-in-one",
+  "version": 2,
+  "updatedAt": "ISO 时间戳",
+  "reading":     { "notes": {...}, "log": { pid: { qn: {...} } } },
+  "spelling":    { "items": {...}, "words": {...},
+                   "favorites": {...}, "totals": {...},
+                   "results": {...}, "resetAt": 0 },
+  "translation": { "drafts": {...} }
+}</pre>
+</div>
+<div class="panel">
+<h2>本地存储键（localStorage）</h2>
+<p class="sub">sync.js 统一读写并做向后兼容规范化</p>
+<table>
+<tr><th>逻辑</th><th>键名</th></tr>
+<tr><td>阅读笔记</td><td><code>kaoyan_reading_notes_v1</code></td></tr>
+<tr><td>阅读作答记录</td><td><code>kaoyan_reading_log_v1</code></td></tr>
+<tr><td>拼写结果</td><td><code>zaowen-word-spell-v5</code></td></tr>
+<tr><td>拼写日志（新版）</td><td><code>piviaa-wseyrsmh-weo-j8</code></td></tr>
+<tr><td>翻译草稿</td><td><code>kaoyan_translation_drafts_v1</code></td></tr>
+<tr><td>同步配置 / 设备 ID</td><td><code>kaoyan_gist_config</code> · <code>kaoyan_device_id</code></td></tr>
+</table>
+</div>
+<div class="panel full">
+<h2>核心机制 · 同步与缓存</h2>
+<p class="sub">离线优先的读写路径与多端合并策略</p>
+<div class="two">
+<div class="mini"><span class="tag">SYNC</span><h3>先拉后并、按字段 LWW 合并</h3><p>同步永远先 GET 云端再快照本地，用 <code class="inl">mergePayloads</code> 合并：笔记/草稿按 <code class="inl">updatedAt</code> 取新；阅读记录按 <code class="inl">updatedAt</code> + attempts 决胜；拼写按逐设备计数元组求和（CRDT），删除用 updatedAt 覆盖、重置用 resetAt 过滤，永不整段覆盖。</p></div>
+<div class="mini"><span class="tag">OFFLINE</span><h3>Stale-While-Revalidate 缓存</h3><p><code class="inl">sw.js</code> 预缓存 19 个核心资源，命中即秒开并在后台静默更新缓存；离线时导航请求回退到 <code class="inl">index.html</code>。跨域请求（api.github.com）直接放行网络、不拦截。</p></div>
+<div class="mini"><span class="tag">AUTO</span><h3>变更触发的防抖同步</h3><p>页面改动调用 <code class="inl">markDirty()</code> 递增序号并 4s 防抖排程；<code class="inl">online</code>、<code class="inl">visibilitychange</code>（隐藏前/可见后）与页面 <code class="inl">load</code> 都会触发；离线只写本机、联网后补传。</p></div>
+<div class="mini"><span class="tag">PWA</span><h3>安装与多端一致性</h3><p><code class="inl">pwa.js</code> 注册 SW 并处理 <code class="inl">beforeinstallprompt</code>（含 iOS 添加到主屏引导）；同步完成后广播 <code class="inl">kaoyan:data-synced</code> 事件，各页面监听并重绘进度。</p></div>
+</div>
+</div>
+<div class="panel full">
+<h2>关键设计取舍</h2>
+<p class="sub">为什么这个项目能“零构建、离线可用、多端无损”</p>
+<div class="kv">
+<div class="row"><span class="n">1</span><div><b>数据即脚本</b>：每份题库以 <code class="inl">window.XXX_DATA = {...}</code> 直接挂载全局，<code class="inl">file://</code> 双击与 PWA 离线都能加载，无需 fetch/打包。</div></div>
+<div class="row"><span class="n">2</span><div><b>运行时收敛到 sync.js</b>：本地规范化、合并、云端 IO、备份、UI 绑定集中一处，四个页面只调用 <code class="inl">window.KaoyanSync</code>。</div></div>
+<div class="row"><span class="n">3</span><div><b>Gist 当数据库</b>：只需一个 gist 权限 Token，GitHub 托管私密 JSON，免自建后端；Token 仅存本机 localStorage。</div></div>
+<div class="row"><span class="n">4</span><div><b>静态托管</b>：GitHub Actions 仅做文件拷贝到 <code class="inl">_site</code>，无需 node_modules 构建，产物体积小、部署可预测。</div></div>
+</div>
+</div>
+</div>
+<footer>考研英语 · N IN ONE · 架构总览 · 基于源码梳理（页面 / sync.js / pwa.js / sw.js / data / deploy.yml）</footer>
+</div>
+</body>
+</html>

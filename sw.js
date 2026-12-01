@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kaoyan-n-in-one-v30';
+const CACHE_NAME = 'kaoyan-n-in-one-v31';
 const PRECACHE_URLS = [
   './',
   './index.html',
