@@ -3256,7 +3256,7 @@ table.vtable tbody tr:hover{background:#fbf7f1}
           fsrsPillHtml +
         '</div>' +
         '<div class="study-top-right">' +
-          '<button type="button" class="study-ico-btn" data-study-speak="1" title="朗读整句">' + speakSvg + '<span>朗读</span></button>' +
+          '<button type="button" class="study-ico-btn" data-study-speak="1" title="朗读整句' + (fcBindings.speak ? ' (' + esc(prettyFcKey(fcBindings.speak)) + ')' : '') + '">' + speakSvg + '<span>朗读</span></button>' +
         '</div>' +
       '</div>';
 
@@ -3271,7 +3271,7 @@ table.vtable tbody tr:hover{background:#fbf7f1}
             '<div class="sf-line sub"><span>先在脑中抓出主干、理清修饰关系（不逐字硬译）</span></div>' +
             '<div class="sf-line sub"><span class="sf-sos">SOS</span><span>遇到生词别慌！直接点上方虚线单词查义</span></div>' +
           '</div>' +
-          '<span class="sf-reveal-cue"><span>点击显示长难句批注与答案</span><span class="sf-kbd">Space</span></span>' +
+          '<span class="sf-reveal-cue"><span>点击显示长难句批注与答案</span>' + (fcBindings.reveal ? '<span class="sf-kbd">' + esc(prettyFcKey(fcBindings.reveal)) + '</span>' : '') + '</span>' +
         '</div>';
     } else {
       var noteVal = (notes[entry.key] && notes[entry.key].text) ? notes[entry.key].text : '';
@@ -3310,17 +3310,16 @@ table.vtable tbody tr:hover{background:#fbf7f1}
             ) : '') +
           '</div>' +
           '<div class="study-rate-tray">' +
-            '<button type="button" class="rate-btn r-again" data-study-rate="again"><span class="rate-top"><span>重来</span><span class="rk">1</span></span><span class="rate-int">' + esc(ivl.again) + '</span></button>' +
-            '<button type="button" class="rate-btn r-hard" data-study-rate="hard"><span class="rate-top"><span>困难</span><span class="rk">2</span></span><span class="rate-int">' + esc(ivl.hard) + '</span></button>' +
-            '<button type="button" class="rate-btn r-good" data-study-rate="good"><span class="rate-top"><span>良好</span><span class="rk">3</span></span><span class="rate-int">' + esc(ivl.good) + '</span></button>' +
-            '<button type="button" class="rate-btn r-easy" data-study-rate="easy"><span class="rate-top"><span>简单</span><span class="rk">4</span></span><span class="rate-int">' + esc(ivl.easy) + '</span></button>' +
+            '<button type="button" class="rate-btn r-again" data-study-rate="again"><span class="rate-top"><span>重来</span>' + (fcBindings.again ? '<span class="rk">' + esc(prettyFcKey(fcBindings.again)) + '</span>' : '') + '</span><span class="rate-int">' + esc(ivl.again) + '</span></button>' +
+            '<button type="button" class="rate-btn r-hard" data-study-rate="hard"><span class="rate-top"><span>困难</span>' + (fcBindings.hard ? '<span class="rk">' + esc(prettyFcKey(fcBindings.hard)) + '</span>' : '') + '</span><span class="rate-int">' + esc(ivl.hard) + '</span></button>' +
+            '<button type="button" class="rate-btn r-good" data-study-rate="good"><span class="rate-top"><span>良好</span>' + (fcBindings.good ? '<span class="rk">' + esc(prettyFcKey(fcBindings.good)) + '</span>' : '') + '</span><span class="rate-int">' + esc(ivl.good) + '</span></button>' +
+            '<button type="button" class="rate-btn r-easy" data-study-rate="easy"><span class="rate-top"><span>简单</span>' + (fcBindings.easy ? '<span class="rk">' + esc(prettyFcKey(fcBindings.easy)) + '</span>' : '') + '</span><span class="rate-int">' + esc(ivl.easy) + '</span></button>' +
           '</div>' +
         '</div>';
     }
 
     box.innerHTML = revHeadHtml + cramBanner +
-      '<article class="study-card">' + topHtml + enHtml + bodyHtml + '</article>' +
-      '<div class="study-kbd-hint">快捷键：Space 显示答案 · 1 重来 / 2 困难 / 3 良好 / 4 简单（FSRS 自动排期）· Z 撤销</div>';
+      '<article class="study-card">' + topHtml + enHtml + bodyHtml + '</article>';
   }
 
   function rateCurrentSentence(rating) {
@@ -3950,27 +3949,147 @@ table.vtable tbody tr:hover{background:#fbf7f1}
   window.addEventListener('scroll', closeWordPop, { passive: true });
   window.addEventListener('resize', closeWordPop);
 
+  /* ---------- Flashcard Shortcuts (aligned with spelling.html) ---------- */
+  var DEFAULT_FC_KEYS = { reveal: 'space', again: '1', hard: '2', good: '3', easy: '4', undo: 'z', speak: 'r' };
+  var FC_ACTIONS = [
+    { id: 'reveal', name: '显示答案', desc: '展开长难句批注与参考译文（默认亦支持 Enter）' },
+    { id: 'again', name: '评分：重来', desc: '未记住，短间隔后再次复习（FSRS）' },
+    { id: 'hard', name: '评分：困难', desc: '较吃力，缩短下次复习间隔' },
+    { id: 'good', name: '评分：良好', desc: '正常掌握，按标准 FSRS 间隔排期' },
+    { id: 'easy', name: '评分：简单', desc: '非常熟练，拉长下次复习间隔' },
+    { id: 'undo', name: '撤销评分', desc: '撤回上一次卡片评分记录' },
+    { id: 'speak', name: '朗读整句', desc: '朗读当前闪卡英文原句' }
+  ];
+  var FC_KEY_LS = 'kaoyan_tr_fc_keys_v1';
+  var fcBindings = {};
+  (function () {
+    try { fcBindings = JSON.parse(localStorage.getItem(FC_KEY_LS) || '{}') || {}; } catch (e) { fcBindings = {}; }
+    for (var dk in DEFAULT_FC_KEYS) if (fcBindings[dk] === undefined) fcBindings[dk] = DEFAULT_FC_KEYS[dk];
+  })();
+  function saveFcKeys() { try { localStorage.setItem(FC_KEY_LS, JSON.stringify(fcBindings)); } catch (e) {} }
+  function isFcModifierKey(k) { return k === 'Control' || k === 'Shift' || k === 'Alt' || k === 'Meta' || k === 'AltGraph'; }
+  function fcComboFromEvent(e) {
+    var parts = [];
+    if (e.ctrlKey) parts.push('ctrl');
+    if (e.altKey) parts.push('alt');
+    if (e.shiftKey) parts.push('shift');
+    if (e.metaKey) parts.push('meta');
+    if (isFcModifierKey(e.key)) return parts.join('+');
+    var k = String(e.key || '').toLowerCase();
+    if (k === ' ' || k === 'spacebar') k = 'space';
+    parts.push(k);
+    return parts.join('+');
+  }
+  function prettyFcKey(combo) {
+    if (!combo) return '未设置';
+    var label = { ctrl: 'Ctrl', alt: 'Alt', shift: 'Shift', meta: 'Cmd', enter: 'Enter', escape: 'Esc', space: 'Space', backspace: 'Backspace', delete: 'Delete', tab: 'Tab', arrowleft: '←', arrowright: '→', arrowup: '↑', arrowdown: '↓', '`': '`' };
+    return combo.split('+').map(function (p) {
+      if (label[p]) return label[p];
+      if (/^f\d+$/.test(p)) return p.toUpperCase();
+      return p.length === 1 ? p.toUpperCase() : p.charAt(0).toUpperCase() + p.slice(1);
+    }).join(' + ');
+  }
+  var fcRecording = null;
+  function renderFcKeyList() {
+    var wrap = $('fc-key-list');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    FC_ACTIONS.forEach(function (a) {
+      var row = document.createElement('div');
+      row.className = 'krow';
+      var left = document.createElement('div');
+      left.innerHTML = '<div class="kname">' + esc(a.name) + '</div><div class="kdesc">' + esc(a.desc) + '</div>';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'kbtn' + (fcRecording === a.id ? ' rec' : '');
+      btn.textContent = fcRecording === a.id ? '请按下新快捷键…' : prettyFcKey(fcBindings[a.id]);
+      btn.onclick = function () { fcRecording = a.id; renderFcKeyList(); };
+      row.appendChild(left);
+      row.appendChild(btn);
+      wrap.appendChild(row);
+    });
+  }
+  function openFcKeys() {
+    fcRecording = null;
+    renderFcKeyList();
+    var m = $('fc-keys-modal');
+    if (m) m.hidden = false;
+  }
+  function closeFcKeys() {
+    fcRecording = null;
+    var m = $('fc-keys-modal');
+    if (m) m.hidden = true;
+    if (state.mainTab === 'flashcards' && state.flashView === 'review') renderStudyView();
+  }
+  function setFcBinding(id, combo) {
+    for (var k in fcBindings) if (k !== id && fcBindings[k] === combo) fcBindings[k] = '';
+    fcBindings[id] = combo;
+    saveFcKeys();
+  }
+  if ($('btn-fc-keys')) $('btn-fc-keys').onclick = openFcKeys;
+  if ($('btn-fc-keys-close')) $('btn-fc-keys-close').onclick = closeFcKeys;
+  if ($('btn-fc-keys-reset')) {
+    $('btn-fc-keys-reset').onclick = function () {
+      fcBindings = {};
+      for (var dk in DEFAULT_FC_KEYS) fcBindings[dk] = DEFAULT_FC_KEYS[dk];
+      saveFcKeys();
+      renderFcKeyList();
+      if (state.mainTab === 'flashcards' && state.flashView === 'review') renderStudyView();
+    };
+  }
+  if ($('fc-keys-modal')) {
+    $('fc-keys-modal').addEventListener('click', function (e) { if (e.target === this) closeFcKeys(); });
+  }
+
   document.addEventListener('keydown', function (e) {
+    var keysModal = $('fc-keys-modal');
+    if (keysModal && !keysModal.hidden) {
+      if (fcRecording) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.key === 'Escape') { fcRecording = null; renderFcKeyList(); return; }
+        var recCombo = fcComboFromEvent(e);
+        if (!recCombo || isFcModifierKey(e.key)) return;
+        setFcBinding(fcRecording, recCombo);
+        fcRecording = null;
+        renderFcKeyList();
+        return;
+      }
+      if (e.key === 'Escape') closeFcKeys();
+      return;
+    }
     if (e.key === 'Escape' && wordPopEl) { closeWordPop(); return; }
     if (state.mainTab !== 'flashcards' || state.flashView !== 'review') return;
     var tag = e.target && e.target.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
-    if ((e.key === 'z' || e.key === 'Z') && state.flashUndoStack.length) {
+    var combo = fcComboFromEvent(e);
+    var actionId = null;
+    for (var k in fcBindings) {
+      if (fcBindings[k] && fcBindings[k] === combo) { actionId = k; break; }
+    }
+    if (!actionId && combo === 'enter' && fcBindings.reveal === 'space') actionId = 'reveal';
+    if (!actionId) return;
+
+    if (actionId === 'undo') {
+      if (!state.flashUndoStack.length) return;
       e.preventDefault();
       undoLastRating();
       return;
     }
     if (!state.flashCurrent || !state.flashCurrent.entry) return;
 
-    if ((e.key === ' ' || e.key === 'Enter') && !state.studyRevealed) {
+    if (actionId === 'speak') {
+      e.preventDefault();
+      var speakBtn = $('view-study') ? $('view-study').querySelector('[data-study-speak]') : null;
+      speakEnglish(state.flashCurrent.entry.sent.en, speakBtn);
+    } else if (actionId === 'reveal' && !state.studyRevealed) {
       e.preventDefault();
       state.studyRevealed = true;
       renderStudyView();
-    } else if (state.studyRevealed && (e.key === '1' || e.key === '2' || e.key === '3' || e.key === '4')) {
+    } else if (state.studyRevealed && (actionId === 'again' || actionId === 'hard' || actionId === 'good' || actionId === 'easy')) {
       e.preventDefault();
-      var rMap = { '1': 'again', '2': 'hard', '3': 'good', '4': 'easy' };
-      rateCurrentSentence(rMap[e.key]);
+      rateCurrentSentence(actionId);
     }
   });
 
