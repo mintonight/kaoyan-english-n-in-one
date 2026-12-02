@@ -1271,7 +1271,7 @@ button:disabled{opacity:.38;cursor:not-allowed}
     }
   }
   function saveCurrentDraft() {
-    if (state.view !== 'practice') return;
+    if (holdActive || state.view !== 'practice') return;
     var k = key();
     if (!k) return;
     var list = inputs();
@@ -1282,6 +1282,16 @@ button:disabled{opacity:.38;cursor:not-allowed}
       vals.push(v);
       if (v.trim()) hasAny = true;
       if (norm(v.trim()) !== list[i].getAttribute('data-norm')) allGood = false;
+    }
+    if (hasAny && allGood && !state.revealed && spell.results[k] !== 'ok') {
+      var now = Date.now();
+      var entry = ensureItemEntry(k);
+      entry.mastered = 'ok';
+      entry.masteredAt = now;
+      entry.lastResult = 'ok';
+      entry.lastAt = new Date(now).toISOString();
+      saveSpell();
+      state.allOk = true;
     }
     if (hasAny || state.allOk) {
       state.drafts[k] = { values: vals, hasAny: hasAny, allOk: !!(state.allOk || (hasAny && allGood)) };
@@ -1301,7 +1311,7 @@ button:disabled{opacity:.38;cursor:not-allowed}
         commit(list[i]);
       }
     }
-    if (d.allOk) state.allOk = true;
+    if (d.allOk && spell.results[k] === 'ok') state.allOk = true;
   }
   function buildPartialSentenceHtml(enText, vals) {
     var html = '', i = 0, wi = 0;
@@ -1724,8 +1734,11 @@ button:disabled{opacity:.38;cursor:not-allowed}
         inp.classList.remove('bad', 'ghost');
         fit(inp);
         var v = inp.value.trim();
-        if (!v) { inp.classList.remove('good'); updateSheetFrontier(); updateSheetMeta(curSet()); return; }
-        inp.classList.toggle('good', norm(v) === inp.getAttribute('data-norm'));
+        if (!v) { inp.classList.remove('good'); state.allOk = false; updateSheetFrontier(); updateSheetMeta(curSet()); return; }
+        var isGood = norm(v) === inp.getAttribute('data-norm');
+        inp.classList.toggle('good', isGood);
+        if (isGood) maybeComplete();
+        else state.allOk = false;
         updateSheetFrontier();
         updateSheetMeta(curSet());
       });
@@ -1765,12 +1778,13 @@ button:disabled{opacity:.38;cursor:not-allowed}
   }
 
   function maybeComplete() {
-    if (state.revealed || state.allOk) return;
+    var k = key();
+    if (holdActive || state.revealed || (state.allOk && spell.results[k] === 'ok')) return;
     var list = inputs(); if (!list.length) return;
     for (var i = 0; i < list.length; i++) if (!list[i].classList.contains('good')) return;
     state.allOk = true;
     var now = Date.now();
-    var entry = ensureItemEntry(key());
+    var entry = ensureItemEntry(k);
     entry.mastered = 'ok';
     entry.masteredAt = now;
     entry.lastResult = 'ok';
