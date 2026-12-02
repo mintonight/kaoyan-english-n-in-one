@@ -215,6 +215,12 @@ header {
   background: #fbf4e8; border: 1px solid var(--accent-border);
   padding: 1px 6px; border-radius: 99px;
 }
+.dir-alt-tag {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 10.5px; font-weight: 700; color: #24528a;
+  background: #eef4fa; border: 1px solid rgba(36, 82, 138, 0.2);
+  padding: 1px 6px; border-radius: 99px;
+}
 .dir-stats {
   display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
   font-variant-numeric: tabular-nums;
@@ -346,6 +352,31 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
   flex: 1; min-width: 260px; height: 100%; overflow-y: auto;
   background: var(--bg-main); padding: 24px 28px 40px; scroll-behavior: smooth;
 }
+.qset-bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 16px; padding: 10px 12px;
+  background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.qset-seg {
+  display: inline-flex; background: var(--bg-subtle); border: 1px solid var(--border-color);
+  border-radius: 9px; padding: 3px; gap: 3px;
+}
+.qset-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 0; background: transparent; color: var(--text-muted);
+  font-family: inherit; font-size: 12.5px; font-weight: 650;
+  padding: 5px 11px; border-radius: 7px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.qset-tab:hover { color: var(--text-main); }
+.qset-tab.active { background: var(--bg-card); color: var(--accent-color); box-shadow: var(--shadow-sm); }
+.qset-count {
+  font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
+  padding: 1px 6px; border-radius: 99px;
+  background: rgba(45, 34, 22, 0.06); color: var(--text-light);
+}
+.qset-tab.active .qset-count { background: var(--accent-light); color: var(--accent-color); }
+.qset-tip { font-size: 11.5px; color: var(--text-light); }
 .q-card {
   background: var(--bg-card); border: 1px solid var(--border-color);
   border-radius: 14px; padding: 20px 22px; margin-bottom: 20px;
@@ -564,7 +595,7 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
       </button>
       <div id="records-popover" class="popover records-popover" hidden>
         <div class="pop-title">学习记录</div>
-        <div class="rec-section-title">本篇</div>
+        <div class="rec-section-title" id="rec-p-title">本篇</div>
         <div class="rec-stats">
           <div class="rec-stat"><div class="k">已答</div><div class="v" id="rec-p-answered">0 / 5</div></div>
           <div class="rec-stat"><div class="k">正确率</div><div class="v" id="rec-p-acc">--</div></div>
@@ -637,6 +668,19 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
   </div>
 
   <div class="right-pane" id="questions-pane">
+    <div id="qset-bar" class="qset-bar" hidden>
+      <div class="qset-seg" role="tablist" aria-label="题目版本切换">
+        <button type="button" id="qset-btn-orig" class="qset-tab active" role="tab" aria-selected="true" data-qset="orig">
+          <span>原版真题</span>
+          <span class="qset-count" id="qset-cnt-orig">0/5</span>
+        </button>
+        <button type="button" id="qset-btn-alt" class="qset-tab" role="tab" aria-selected="false" data-qset="alt">
+          <span>新编刷题</span>
+          <span class="qset-count" id="qset-cnt-alt">0/5</span>
+        </button>
+      </div>
+      <span class="qset-tip" id="qset-tip">原版真题 · 答题与笔记独立保存</span>
+    </div>
     <div id="questions-container"></div>
   </div>
 </div>
@@ -675,6 +719,7 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
   var currentIndex = 0;
   var filteredData = READING_DATA.slice();
   var mode = 'practice'; // 'practice' | 'analysis'
+  var questionSet = 'orig'; // 'orig' | 'alt'
   var currentFontSize = parseFloat(localStorage.getItem(FONT_LS)) || 16.5;
   var timerSeconds = 18 * 60;
   var timerInterval = null;
@@ -709,6 +754,26 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
 
   /* ---------- Helpers ---------- */
   function currentItem() { return filteredData[currentIndex] || null; }
+
+  function hasAltSet(item) {
+    return !!(item && Array.isArray(item.alt_questions) && item.alt_questions.length > 0);
+  }
+
+  function effectiveSet(item) {
+    return (questionSet === 'alt' && hasAltSet(item)) ? 'alt' : 'orig';
+  }
+
+  function activeStorageId(item, setOverride) {
+    if (!item) return '';
+    var s = setOverride || effectiveSet(item);
+    return s === 'alt' ? (item.id + '__alt') : item.id;
+  }
+
+  function activeQuestions(item, setOverride) {
+    if (!item) return [];
+    var s = setOverride || effectiveSet(item);
+    return (s === 'alt' && hasAltSet(item)) ? item.alt_questions : (item.questions || []);
+  }
 
   function getActiveRecord(itemId, qNum) {
     var rec = (readingLog[itemId] || {})[qNum];
@@ -797,6 +862,7 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
 
   function openPassageAtFirstWrong(idx) {
     closePopovers();
+    questionSet = 'orig';
     currentIndex = idx;
     loadCurrentText();
     setMode('analysis');
@@ -810,6 +876,13 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
         break;
       }
     }
+  }
+
+  function buildDirAltTagHtml(item) {
+    if (!hasAltSet(item)) return '';
+    var altStats = computePassage(item, 'alt');
+    var label = altStats.answered ? ('新编 ' + altStats.answered + '/' + altStats.total) : '含新编5题';
+    return '<span class="dir-alt-tag" title="本篇支持切换原版真题 / 新编5题">' + label + '</span>';
   }
 
   function populateDirectory(filter) {
@@ -830,7 +903,7 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
       row.innerHTML =
         '<span class="dir-item-title">' + item.text_num + ' · ' + item.title + '</span>' +
         '<span class="dir-item-meta">' +
-          '<span class="dir-meta-left"><span>' + item.exam + ' · ' + item.year + ' · ' + item.difficulty + '</span>' + disputeTag + '</span>' +
+          '<span class="dir-meta-left"><span>' + item.exam + ' · ' + item.year + ' · ' + item.difficulty + '</span>' + disputeTag + '<span class="dir-alt-slot">' + buildDirAltTagHtml(item) + '</span></span>' +
           '<span class="dir-stats-slot">' + buildDirStatsHtml(item) + '</span>' +
         '</span>';
       row.addEventListener('click', function (e) {
@@ -864,6 +937,8 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
       var item = filteredData[idx];
       var slot = el.querySelector('.dir-stats-slot');
       if (item && slot) slot.innerHTML = buildDirStatsHtml(item);
+      var altSlot = el.querySelector('.dir-alt-slot');
+      if (item && altSlot) altSlot.innerHTML = buildDirAltTagHtml(item);
     });
   }
 
@@ -882,29 +957,68 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
   });
 
   /* ---------- Stats & Records ---------- */
-  function computePassage(item) {
+  function computePassage(item, setOverride) {
+    var setKey = setOverride || 'orig';
+    var sid = activeStorageId(item, setKey);
+    var qs = activeQuestions(item, setKey);
     var answered = 0, correct = 0, time = 0;
-    item.questions.forEach(function (q) {
-      var r = getActiveRecord(item.id, q.q_num);
+    qs.forEach(function (q) {
+      var r = getActiveRecord(sid, q.q_num);
       if (r) { answered++; if (r.answer === q.answer) correct++; time += r.timeMs || 0; }
     });
-    return { answered: answered, correct: correct, time: time, total: item.questions.length, acc: answered ? Math.round(correct / answered * 100) : 0 };
+    return { answered: answered, correct: correct, time: time, total: qs.length, acc: answered ? Math.round(correct / answered * 100) : 0 };
   }
 
   function computeGlobal() {
     var answered = 0, correct = 0, time = 0, total = 0;
     READING_DATA.forEach(function (item) {
       total += item.questions.length;
-      var s = computePassage(item);
+      var s = computePassage(item, 'orig');
       answered += s.answered; correct += s.correct; time += s.time;
     });
     return { answered: answered, correct: correct, time: time, total: total, acc: answered ? Math.round(correct / answered * 100) : 0 };
   }
 
+  function updateQsetBar() {
+    var bar = $('qset-bar');
+    if (!bar) return;
+    var item = currentItem();
+    if (!hasAltSet(item)) {
+      bar.hidden = true;
+      return;
+    }
+    bar.hidden = false;
+    var cur = effectiveSet(item);
+    var origS = computePassage(item, 'orig');
+    var altS = computePassage(item, 'alt');
+    var btnOrig = $('qset-btn-orig');
+    var btnAlt = $('qset-btn-alt');
+    if (btnOrig) {
+      btnOrig.classList.toggle('active', cur === 'orig');
+      btnOrig.setAttribute('aria-selected', cur === 'orig' ? 'true' : 'false');
+    }
+    if (btnAlt) {
+      btnAlt.classList.toggle('active', cur === 'alt');
+      btnAlt.setAttribute('aria-selected', cur === 'alt' ? 'true' : 'false');
+    }
+    if ($('qset-cnt-orig')) $('qset-cnt-orig').textContent = origS.answered + '/' + origS.total;
+    if ($('qset-cnt-alt')) $('qset-cnt-alt').textContent = altS.answered + '/' + altS.total;
+    if ($('qset-tip')) {
+      $('qset-tip').textContent = cur === 'alt'
+        ? '基于同篇文章新出 5 题，答题与笔记独立保存'
+        : '原版真题 · 可切换「新编刷题」二次检验理解';
+    }
+  }
+
   function renderRecords() {
     var item = currentItem();
-    var ps = item ? computePassage(item) : { answered: 0, correct: 0, time: 0, total: 0, acc: 0 };
+    var curSet = effectiveSet(item);
+    var ps = item ? computePassage(item, curSet) : { answered: 0, correct: 0, time: 0, total: 0, acc: 0 };
     var gs = computeGlobal();
+    var pTitle = $('rec-p-title');
+    if (pTitle) {
+      pTitle.textContent = hasAltSet(item) ? (curSet === 'alt' ? '本篇（新编刷题）' : '本篇（原版真题）') : '本篇';
+    }
     $('rec-p-answered').textContent = ps.answered + ' / ' + ps.total;
     $('rec-p-acc').textContent = ps.answered ? ps.acc + '%' : '--';
     $('rec-p-cw').textContent = ps.correct + ' / ' + (ps.answered - ps.correct);
@@ -918,10 +1032,11 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
   function refreshQuestionMeta() {
     var item = currentItem();
     if (!item) return;
-    item.questions.forEach(function (q) {
+    var sid = activeStorageId(item);
+    activeQuestions(item).forEach(function (q) {
       var el = $('q-meta-' + q.q_num);
       if (!el) return;
-      var r = getActiveRecord(item.id, q.q_num);
+      var r = getActiveRecord(sid, q.q_num);
       var t = (r && r.timeMs) ? ('用时 ' + fmtDur(r.timeMs)) : '用时 --';
       var s = ' · 未作答';
       if (r) {
@@ -983,9 +1098,24 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
     });
 
     // Questions
+    renderQuestions();
+    renderRecords();
+    resetTimer();
+    requestAnimationFrame(syncInkCanvas);
+  }
+
+  function renderQuestions() {
+    var item = currentItem();
+    if (!item) return;
+    var qs = activeQuestions(item);
+    var sid = activeStorageId(item);
+    var isAlt = effectiveSet(item) === 'alt';
+
+    updateQsetBar();
+
     var qBox = $('questions-container');
     qBox.innerHTML = '';
-    item.questions.forEach(function (q) {
+    qs.forEach(function (q) {
       var card = document.createElement('div');
       card.className = 'q-card' + (q.disputed ? ' q-card-disputed' : '');
       card.id = 'q-card-' + q.q_num;
@@ -1020,7 +1150,7 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
         if (!q.options || !q.options[letter]) return;
         var optItem = document.createElement('div');
         optItem.className = 'option-item';
-        optItem.id = 'opt-' + item.id + '-' + q.q_num + '-' + letter;
+        optItem.id = 'opt-' + sid + '-' + q.q_num + '-' + letter;
 
         var letterBadge = document.createElement('span');
         letterBadge.className = 'option-letter';
@@ -1038,7 +1168,7 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
           optItem.appendChild(dPill);
         }
         optItem.addEventListener('click', function () {
-          selectOption(item.id, q, letter);
+          selectOption(sid, q, letter);
         });
         optList.appendChild(optItem);
       });
@@ -1081,13 +1211,13 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
       var ansLabel = q.disputed
         ? '<span class="badge-ans badge-ans-disputed">' + q.answerPrimary + ' / 争议 ' + q.answerAlt + '</span>'
         : '<span class="badge-ans">' + q.answer + '</span>';
-      var ansTitle = q.disputed ? '主流参考答案:' : '官方标准答案:';
+      var ansTitle = q.disputed ? '主流参考答案:' : (isAlt ? '参考答案:' : '官方标准答案:');
       analysisBox.innerHTML = '<div class="analysis-header"><span>' + ansTitle + '</span>' + ansLabel + '</div>' +
         disputedHtml + hintHtml;
       card.appendChild(analysisBox);
 
       // Per-question Note
-      var nk = item.id + '::' + q.q_num;
+      var nk = sid + '::' + q.q_num;
       var noteWrap = document.createElement('div');
       noteWrap.className = 'q-note';
       noteWrap.id = 'q-note-wrap-' + q.q_num;
@@ -1132,10 +1262,24 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
 
     updateAnswerUI();
     refreshQuestionMeta();
-    renderRecords();
-    resetTimer();
-    requestAnimationFrame(syncInkCanvas);
   }
+
+  function setQuestionSet(nextSet) {
+    var item = currentItem();
+    if (!item) return;
+    var target = (nextSet === 'alt' && hasAltSet(item)) ? 'alt' : 'orig';
+    if (target === effectiveSet(item)) return;
+    questionSet = target;
+    passageSeenAt = Date.now();
+    qSeenAt = {};
+    renderQuestions();
+    renderRecords();
+    var qPane = $('questions-pane');
+    if (qPane) qPane.scrollTop = 0;
+  }
+
+  if ($('qset-btn-orig')) $('qset-btn-orig').addEventListener('click', function () { setQuestionSet('orig'); });
+  if ($('qset-btn-alt')) $('qset-btn-alt').addEventListener('click', function () { setQuestionSet('alt'); });
 
   function selectOption(itemId, q, letter) {
     var now = Date.now();
@@ -1153,6 +1297,7 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
     };
     Sync.saveReadingLog(readingLog);
     Sync.markDirty();
+    updateQsetBar();
     updateAnswerUI();
     refreshQuestionMeta();
     renderRecords();
@@ -1162,11 +1307,12 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
   function updateAnswerUI() {
     var item = currentItem();
     if (!item) return;
-    item.questions.forEach(function (q) {
-      var rec = getActiveRecord(item.id, q.q_num);
+    var sid = activeStorageId(item);
+    activeQuestions(item).forEach(function (q) {
+      var rec = getActiveRecord(sid, q.q_num);
       var chosen = rec ? rec.answer : '';
       ['A', 'B', 'C', 'D'].forEach(function (letter) {
-        var optEl = $('opt-' + item.id + '-' + q.q_num + '-' + letter);
+        var optEl = $('opt-' + sid + '-' + q.q_num + '-' + letter);
         if (!optEl) return;
         optEl.classList.remove('selected', 'correct', 'wrong', 'disputed-alt');
         if (chosen === letter) optEl.classList.add('selected');
@@ -1264,16 +1410,20 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
   $('btn-reset-answers').addEventListener('click', function () {
     var item = currentItem();
     if (!item) return;
-    if (!confirm('确认清空当前篇章的所有答题记录以重新练习吗？（笔记不会清空）')) return;
+    var isAlt = effectiveSet(item) === 'alt';
+    var setLabel = hasAltSet(item) ? (isAlt ? '「新编刷题」' : '「原版真题」') : '当前篇章';
+    if (!confirm('确认清空' + setLabel + '的所有答题记录以重新练习吗？（笔记不会清空）')) return;
     var now = Date.now();
-    if (!readingLog[item.id]) readingLog[item.id] = {};
-    item.questions.forEach(function (q) {
-      readingLog[item.id][q.q_num] = { deleted: true, updatedAt: now };
+    var sid = activeStorageId(item);
+    if (!readingLog[sid]) readingLog[sid] = {};
+    activeQuestions(item).forEach(function (q) {
+      readingLog[sid][q.q_num] = { deleted: true, updatedAt: now };
     });
     Sync.saveReadingLog(readingLog);
     Sync.markDirty();
     qSeenAt = {};
     passageSeenAt = now;
+    updateQsetBar();
     updateAnswerUI();
     refreshQuestionMeta();
     renderRecords();
@@ -1646,7 +1796,8 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
     if (['1', '2', '3', '4', '5'].includes(e.key)) {
       var item = currentItem();
-      var q = item && item.questions[parseInt(e.key, 10) - 1];
+      var qs = activeQuestions(item);
+      var q = qs[parseInt(e.key, 10) - 1];
       if (q) scrollToQuestion(q.q_num);
     }
   });
@@ -1656,17 +1807,19 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
     if (!ev.detail || !ev.detail.localChanged) return;
     readingNotes = Sync.loadReadingNotes();
     readingLog = Sync.loadReadingLog();
+    updateQsetBar();
     updateAnswerUI();
     refreshQuestionMeta();
     renderRecords();
     refreshDirectoryStats();
     var item = currentItem();
     if (item) {
-      item.questions.forEach(function (q) {
+      var sid = activeStorageId(item);
+      activeQuestions(item).forEach(function (q) {
         var ta = $('q-note-' + q.q_num);
         var wrap = $('q-note-wrap-' + q.q_num);
         if (!ta || document.activeElement === ta) return;
-        var entry = readingNotes[item.id + '::' + q.q_num];
+        var entry = readingNotes[sid + '::' + q.q_num];
         ta.value = entry ? (entry.text || '') : '';
         if (wrap) wrap.classList.toggle('saved', !!ta.value.trim());
       });
@@ -1675,19 +1828,23 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
 
   populateDirectory('all');
 
-  /* ---------- Deep-link support (?pid=...&q=...&mode=analysis) ---------- */
+  /* ---------- Deep-link support (?pid=...&q=...&mode=analysis&set=alt) ---------- */
   (function applyUrlParams() {
     try {
       var params = new URLSearchParams(window.location.search);
       var pid = params.get('pid');
       var qParam = params.get('q');
       var modeParam = params.get('mode');
+      var setParam = params.get('set');
       if (pid) {
         var targetIdx = filteredData.findIndex(function (x) { return x.id === pid; });
         if (targetIdx >= 0 && targetIdx !== currentIndex) {
           currentIndex = targetIdx;
           loadCurrentText();
         }
+      }
+      if (setParam === 'alt') {
+        setQuestionSet('alt');
       }
       if (modeParam === 'analysis' || modeParam === 'test') {
         setMode(modeParam);
