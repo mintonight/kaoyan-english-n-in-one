@@ -35,11 +35,11 @@
   --sheet-red:#c94633;
   --sheet-rule:#cf553b;
   --sheet-ink:#181818;
-  --sheet-lh:38px;
-  --sheet-font-size:21.5px;
+  --sheet-lh:31px;
+  --sheet-font-size:18px;
   --sheet-letter-spacing:0.02em;
   --sheet-word-spacing:0.08em;
-  --sheet-baseline:31px;
+  --sheet-baseline:25.5px;
   --sheet-rows:24;
   --nav-h:54px;
 }
@@ -264,35 +264,35 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
 }
 
 /* Authentic 24-Line Kaoyan Writing Answer Sheet (reused from spelling.html) */
-.exam-sheet-col{min-width:0;max-width:860px;width:100%;margin:0 auto}
+.exam-sheet-col{min-width:0;max-width:680px;width:100%;margin:0 auto}
 .sheet-top-bar{
   display:flex;justify-content:flex-end;align-items:baseline;
-  padding:0 16px 7px;
+  padding:0 14px 5px;
 }
 .sheet-name-field{
   display:inline-flex;align-items:baseline;gap:2px;
   font-family:"Songti SC","SimSun","STSong",Georgia,serif;
-  font-size:13px;font-weight:700;color:var(--sheet-red);letter-spacing:.04em;
+  font-size:12px;font-weight:700;color:var(--sheet-red);letter-spacing:.04em;
 }
 .sheet-name-field input{
-  width:136px;border:0;border-bottom:1.2px solid var(--sheet-red);
-  background:transparent;outline:none;padding:0 6px 1px;
+  width:118px;border:0;border-bottom:1.2px solid var(--sheet-red);
+  background:transparent;outline:none;padding:0 5px 1px;
   font-family:"ExamHand","Kaiti SC","STKaiti","KaiTi",cursive,sans-serif;
-  font-size:15px;color:#1a1a1a;text-align:center;
+  font-size:14px;color:#1a1a1a;text-align:center;
 }
 .sheet-name-field input:focus{background:rgba(201,70,51,.05)}
 
 .sheet-outer{
   background:#fffefb;
   border:1.5px solid var(--sheet-red);
-  border-radius:16px;
-  padding:14px 16px 8px;
+  border-radius:14px;
+  padding:10px 12px 6px;
   box-shadow:0 2px 4px rgba(31,25,20,.04),0 20px 48px -22px rgba(45,30,14,.24);
 }
 .sheet-inner{
   border:1.5px solid #1c1c1c;
   background:#fffefb;
-  padding:22px 34px 28px;
+  padding:16px 24px 20px;
   transition:border-color .18s,box-shadow .18s;
 }
 .sheet-inner.is-overflow{
@@ -300,18 +300,18 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
   box-shadow:inset 0 -3px 0 rgba(180,35,24,.18);
 }
 .sheet-header{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  margin-bottom:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:8px;
 }
 .sheet-section-title{
   font-family:"Times New Roman",Times,Georgia,serif;
-  font-size:15px;font-weight:700;color:#151515;letter-spacing:.01em;
+  font-size:13.5px;font-weight:700;color:#151515;letter-spacing:.01em;
 }
-.sheet-header-right{display:inline-flex;align-items:center;gap:10px}
-.sheet-save-hint{font-size:11.5px;color:#8a7e72;font-variant-numeric:tabular-nums;font-weight:500}
+.sheet-header-right{display:inline-flex;align-items:center;gap:8px}
+.sheet-save-hint{font-size:11px;color:#8a7e72;font-variant-numeric:tabular-nums;font-weight:500}
 .sheet-mini-btn{
   border:1px solid rgba(45,34,22,.14);background:rgba(246,240,230,.55);color:var(--muted);
-  font-family:inherit;font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;
+  font-family:inherit;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:99px;
   cursor:pointer;transition:all .15s;
 }
 .sheet-mini-btn:hover{color:var(--accent);border-color:var(--accent-border);background:var(--accent-soft)}
@@ -324,7 +324,7 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
 .sheet-qnum-pin{
   position:absolute;top:0;left:0;z-index:2;pointer-events:none;user-select:none;
   font-family:"Times New Roman",Times,Georgia,serif;
-  font-size:20px;font-weight:700;color:#151515;letter-spacing:0;
+  font-size:16.5px;font-weight:700;color:#151515;letter-spacing:0;
   line-height:var(--sheet-lh);
 }
 .sheet-limit-line{
@@ -334,7 +334,7 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
 .sheet-limit-line::after{
   content:"第 24 行答题框底线（下方为超出区域）";
   position:absolute;right:0;top:3px;
-  font-family:var(--sans);font-size:10.5px;font-weight:700;color:var(--warn);
+  font-family:var(--sans);font-size:10px;font-weight:700;color:var(--warn);
   background:rgba(253,242,241,.94);padding:1px 7px;border-radius:99px;
   border:1px solid var(--warn-border);
 }
@@ -348,7 +348,7 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
   line-height:var(--sheet-lh);
   letter-spacing:var(--sheet-letter-spacing);
   word-spacing:var(--sheet-word-spacing);
-  text-indent:34px;
+  text-indent:28px;
   word-wrap:break-word;
   overflow-wrap:break-word;
   white-space:pre-wrap;
@@ -534,16 +534,16 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
   .writing-stage{grid-template-columns:1fr;gap:16px}
   .prompt-card{position:static;max-height:none;overflow:visible}
   .prompt-head{position:static}
-  .exam-sheet-col{max-width:840px}
+  .exam-sheet-col{max-width:680px}
 }
 @media (max-width:640px){
-  :root{--sheet-lh:34px;--sheet-font-size:19px;--sheet-baseline:28px;--nav-h:48px}
+  :root{--sheet-lh:29px;--sheet-font-size:16.5px;--sheet-baseline:24px;--nav-h:48px}
   .topnav-inner{padding:8px 12px;min-height:48px}
   .nb-sub{display:none}
   .nav-links a span{display:none}
   .page{padding:16px 12px 76px}
   .year-strip{grid-template-columns:repeat(2,1fr);gap:8px}
-  .sheet-inner{padding:16px 16px 22px}
+  .sheet-inner{padding:13px 14px 18px}
   .word-fab{left:12px;bottom:12px;min-width:112px}
   .word-fab.is-open{width:min(248px,calc(100vw - 24px))}
   .wf-trigger{padding:7px 11px 8px}
@@ -658,9 +658,9 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
     <div class="wf-ctrl">
       <div class="wf-ctrl-top">
         <label class="wf-ctrl-lbl" for="rng-font-size">字体大小</label>
-        <span class="wf-ctrl-val" id="val-font-size">21.5px</span>
+        <span class="wf-ctrl-val" id="val-font-size">18px</span>
       </div>
-      <input type="range" class="wf-range" id="rng-font-size" min="16" max="30" step="0.5" value="21.5">
+      <input type="range" class="wf-range" id="rng-font-size" min="14" max="26" step="0.5" value="18">
     </div>
     <div class="wf-ctrl">
       <div class="wf-ctrl-top">
@@ -710,7 +710,7 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
 
   var NAME_KEY = 'zaowen-sheet-name-v1';
   var TYPO_KEY = 'kaoyan_writing_typo_v1';
-  var DEFAULT_TYPO = { fontSize: 21.5, letterSpacing: 0.02, wordSpacing: 0.08 };
+  var DEFAULT_TYPO = { fontSize: 18, letterSpacing: 0.02, wordSpacing: 0.08 };
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -959,7 +959,7 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
     var ta = $('writing-textarea');
     if (!mirror || !ta) return 0;
 
-    var lh = parseFloat(getComputedStyle(ta).lineHeight) || 38;
+    var lh = parseFloat(getComputedStyle(ta).lineHeight) || 31;
     var raw = String(text || '');
     if (!raw.trim()) {
       mirror.textContent = '';
@@ -967,7 +967,7 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
       return 0;
     }
 
-    mirror.style.textIndent = '34px';
+    mirror.style.textIndent = '28px';
     mirror.textContent = raw + (raw.endsWith('\n') ? '\u200b' : '');
     var exactTotalLines = Math.max(1, Math.round(mirror.offsetHeight / lh));
     var targetRows = Math.max(TOTAL_LINES, exactTotalLines + 1);
@@ -1251,7 +1251,7 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
       if (!raw) return Object.assign({}, DEFAULT_TYPO);
       var obj = JSON.parse(raw);
       return {
-        fontSize: clampNum(obj && obj.fontSize, 16, 30, DEFAULT_TYPO.fontSize),
+        fontSize: clampNum(obj && obj.fontSize, 14, 26, DEFAULT_TYPO.fontSize),
         letterSpacing: clampNum(obj && obj.letterSpacing, 0, 0.25, DEFAULT_TYPO.letterSpacing),
         wordSpacing: clampNum(obj && obj.wordSpacing, 0, 0.80, DEFAULT_TYPO.wordSpacing)
       };
@@ -1294,7 +1294,7 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
   });
 
   $('rng-font-size').addEventListener('input', function () {
-    typo.fontSize = clampNum(this.value, 16, 30, DEFAULT_TYPO.fontSize);
+    typo.fontSize = clampNum(this.value, 14, 26, DEFAULT_TYPO.fontSize);
     applyTypo(true);
   });
   $('rng-letter-spacing').addEventListener('input', function () {

@@ -92,7 +92,7 @@ def run() -> int:
                     el.value = String(v);
                     el.dispatchEvent(new Event('input', { bubbles: true }));
                   };
-                  setRange('rng-font-size', 26);
+                  setRange('rng-font-size', 23);
                   setRange('rng-letter-spacing', 0.12);
                   setRange('rng-word-spacing', 0.40);
                 }"""
@@ -105,7 +105,7 @@ def run() -> int:
                 }"""
             )
             assert_true(
-                css_vals["fs"] == "26px" and float(css_vals["ls"].replace("px", "")) > 2 and float(css_vals["ws"].replace("px", "")) > 8,
+                css_vals["fs"] == "23px" and float(css_vals["ls"].replace("px", "")) > 2 and float(css_vals["ws"].replace("px", "")) > 7,
                 f"typography sliders update textarea font-size, letter-spacing & word-spacing ({css_vals})",
                 failures,
             )
@@ -113,7 +113,7 @@ def run() -> int:
             page.locator("#btn-typo-reset").click()
             page.wait_for_timeout(40)
             assert_true(
-                page.evaluate("() => getComputedStyle(document.getElementById('writing-textarea')).fontSize") == "21.5px",
+                page.evaluate("() => getComputedStyle(document.getElementById('writing-textarea')).fontSize") == "18px",
                 "reset button restores default typography",
                 failures,
             )
