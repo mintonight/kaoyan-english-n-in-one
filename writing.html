@@ -37,6 +37,8 @@
   --sheet-ink:#181818;
   --sheet-lh:38px;
   --sheet-font-size:21.5px;
+  --sheet-letter-spacing:0.02em;
+  --sheet-word-spacing:0.08em;
   --sheet-baseline:31px;
   --sheet-rows:24;
   --nav-h:54px;
@@ -326,8 +328,8 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
   font-size:var(--sheet-font-size);
   font-weight:400;
   line-height:var(--sheet-lh);
-  letter-spacing:.02em;
-  word-spacing:.08em;
+  letter-spacing:var(--sheet-letter-spacing);
+  word-spacing:var(--sheet-word-spacing);
   text-indent:34px;
   word-wrap:break-word;
   overflow-wrap:break-word;
@@ -424,23 +426,62 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
   font-size:12px;line-height:1.6;color:var(--amber);
 }
 
-/* Floating Bottom-Left Word Count Panel */
+/* Floating Bottom-Left Word Count & Expandable Typography Panel */
 .word-fab{
-  position:fixed;left:18px;bottom:18px;z-index:50;
-  min-width:116px;padding:8px 13px 9px;
-  background:rgba(253,251,248,.92);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border:1px solid var(--line);border-radius:12px;
+  position:fixed;left:18px;bottom:18px;z-index:55;
+  min-width:124px;
+  background:rgba(253,251,248,.94);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line);border-radius:13px;
   box-shadow:var(--shadow-md);
   font-variant-numeric:tabular-nums;
-  pointer-events:none;user-select:none;
-  transition:border-color .18s ease;
+  user-select:none;
+  transition:border-color .18s ease,box-shadow .18s ease,width .18s ease;
 }
+.word-fab:hover{border-color:var(--line-strong)}
 .word-fab.is-ok{border-color:var(--ok-border)}
 .word-fab.is-warn{border-color:var(--warn-border)}
-.wf-row{
-  display:flex;align-items:baseline;justify-content:space-between;gap:6px;
+.word-fab.is-open{
+  width:248px;
+  border-color:var(--accent-border);
+  box-shadow:var(--shadow-lg);
 }
+.wf-drawer{
+  padding:11px 13px 10px;
+  border-bottom:1px solid var(--line);
+}
+.wf-drawer-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:10px;
+}
+.wf-drawer-title{font-size:11.5px;font-weight:750;color:var(--ink)}
+.wf-reset-btn{
+  border:0;background:transparent;color:var(--light);
+  font-family:inherit;font-size:11px;font-weight:600;padding:1px 4px;border-radius:5px;
+  cursor:pointer;transition:color .14s,background .14s;
+}
+.wf-reset-btn:hover{color:var(--accent);background:var(--accent-soft)}
+.wf-ctrl{margin-bottom:9px}
+.wf-ctrl:last-child{margin-bottom:0}
+.wf-ctrl-top{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:11.5px;margin-bottom:4px;
+}
+.wf-ctrl-lbl{color:var(--muted);font-weight:600}
+.wf-ctrl-val{color:var(--accent);font-weight:700;font-size:11px}
+.wf-range{
+  display:block;width:100%;margin:0;height:4px;
+  accent-color:var(--accent);cursor:pointer;
+}
+.wf-trigger{
+  display:block;width:100%;border:0;background:transparent;
+  padding:8px 13px 9px;text-align:left;font-family:inherit;cursor:pointer;
+  border-radius:12px;
+}
+.wf-row{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+}
+.wf-num-wrap{display:inline-flex;align-items:baseline;gap:5px}
 .wf-num{
   font-size:20px;font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--ink);
 }
@@ -448,6 +489,12 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
 .wf-num.is-amber{color:var(--amber)}
 .wf-num.is-warn{color:var(--warn)}
 .wf-target{font-size:11.5px;color:var(--light);font-weight:600;white-space:nowrap}
+.wf-tune-ico{
+  color:var(--light);opacity:.72;transition:color .15s,opacity .15s;
+  align-self:center;
+}
+.word-fab:hover .wf-tune-ico,
+.word-fab.is-open .wf-tune-ico{color:var(--accent);opacity:1}
 .wf-bar{
   margin-top:6px;height:3.5px;border-radius:99px;background:var(--subtle);overflow:hidden;
 }
@@ -476,7 +523,9 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
   .page{padding:16px 12px 76px}
   .year-strip{grid-template-columns:repeat(2,1fr);gap:8px}
   .sheet-inner{padding:16px 16px 22px}
-  .word-fab{left:12px;bottom:12px;min-width:104px;padding:7px 11px 8px}
+  .word-fab{left:12px;bottom:12px;min-width:112px}
+  .word-fab.is-open{width:min(248px,calc(100vw - 24px))}
+  .wf-trigger{padding:7px 11px 8px}
   .wf-num{font-size:18px}
 }
 </style>
@@ -577,13 +626,45 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
   <footer class="foot">2022–2026 考研英语（二）Section IV Writing · 24 行标准答题卡 · 作文草稿自动保存并支持 GitHub Gist 多端同步</footer>
 </main>
 
-<!-- Floating Bottom-Left Word Count Panel -->
-<div class="word-fab" id="word-fab" role="status" aria-live="polite" aria-label="实时单词数统计">
-  <div class="wf-row">
-    <span class="wf-num" id="meter-words">0</span>
-    <span class="wf-target" id="meter-target">/ 100 词</span>
+<!-- Floating Bottom-Left Word Count & Expandable Typography Panel -->
+<div class="word-fab" id="word-fab" aria-label="实时单词数与书写排版设置">
+  <div class="wf-drawer" id="wf-drawer" hidden>
+    <div class="wf-drawer-head">
+      <span class="wf-drawer-title">手写字号与间距</span>
+      <button type="button" class="wf-reset-btn" id="btn-typo-reset">恢复默认</button>
+    </div>
+    <div class="wf-ctrl">
+      <div class="wf-ctrl-top">
+        <label class="wf-ctrl-lbl" for="rng-font-size">字体大小</label>
+        <span class="wf-ctrl-val" id="val-font-size">21.5px</span>
+      </div>
+      <input type="range" class="wf-range" id="rng-font-size" min="16" max="30" step="0.5" value="21.5">
+    </div>
+    <div class="wf-ctrl">
+      <div class="wf-ctrl-top">
+        <label class="wf-ctrl-lbl" for="rng-letter-spacing">字母间距</label>
+        <span class="wf-ctrl-val" id="val-letter-spacing">0.02em</span>
+      </div>
+      <input type="range" class="wf-range" id="rng-letter-spacing" min="0" max="0.25" step="0.01" value="0.02">
+    </div>
+    <div class="wf-ctrl">
+      <div class="wf-ctrl-top">
+        <label class="wf-ctrl-lbl" for="rng-word-spacing">单词间距</label>
+        <span class="wf-ctrl-val" id="val-word-spacing">0.08em</span>
+      </div>
+      <input type="range" class="wf-range" id="rng-word-spacing" min="0" max="0.80" step="0.02" value="0.08">
+    </div>
   </div>
-  <div class="wf-bar" aria-hidden="true"><span class="wf-bar-fill" id="meter-word-bar"></span></div>
+  <button type="button" class="wf-trigger" id="btn-word-fab-toggle" aria-expanded="false" title="点击展开调节手写字号与间距">
+    <div class="wf-row" role="status" aria-live="polite">
+      <span class="wf-num-wrap">
+        <span class="wf-num" id="meter-words">0</span>
+        <span class="wf-target" id="meter-target">/ 100 词</span>
+      </span>
+      <i data-lucide="sliders-horizontal" data-size="12" class="wf-tune-ico"></i>
+    </div>
+    <div class="wf-bar" aria-hidden="true"><span class="wf-bar-fill" id="meter-word-bar"></span></div>
+  </button>
 </div>
 
 <script src="data/writing-data.js"></script>
@@ -601,6 +682,8 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
   var Sync = window.KaoyanSync;
 
   var NAME_KEY = 'zaowen-sheet-name-v1';
+  var TYPO_KEY = 'kaoyan_writing_typo_v1';
+  var DEFAULT_TYPO = { fontSize: 21.5, letterSpacing: 0.02, wordSpacing: 0.08 };
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -875,7 +958,8 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
     }
 
     var fab = $('word-fab');
-    fab.className = 'word-fab' + (tone === 'is-ok' || tone === 'is-warn' ? ' ' + tone : '');
+    fab.classList.toggle('is-ok', tone === 'is-ok');
+    fab.classList.toggle('is-warn', tone === 'is-warn');
 
     var numEl = $('meter-words');
     numEl.textContent = words;
@@ -1119,6 +1203,90 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
     this.textContent = willOpen ? '收起提示词' : '查看提示词';
   };
 
+  /* ---------- Expandable Bottom-Left Typography Controls ---------- */
+  function clampNum(v, min, max, fallback) {
+    var n = parseFloat(v);
+    if (!isFinite(n)) return fallback;
+    return Math.max(min, Math.min(max, n));
+  }
+
+  function loadTypo() {
+    try {
+      var raw = localStorage.getItem(TYPO_KEY);
+      if (!raw) return Object.assign({}, DEFAULT_TYPO);
+      var obj = JSON.parse(raw);
+      return {
+        fontSize: clampNum(obj && obj.fontSize, 16, 30, DEFAULT_TYPO.fontSize),
+        letterSpacing: clampNum(obj && obj.letterSpacing, 0, 0.25, DEFAULT_TYPO.letterSpacing),
+        wordSpacing: clampNum(obj && obj.wordSpacing, 0, 0.80, DEFAULT_TYPO.wordSpacing)
+      };
+    } catch (e) {
+      return Object.assign({}, DEFAULT_TYPO);
+    }
+  }
+
+  var typo = loadTypo();
+
+  function applyTypo(save) {
+    var rootStyle = document.documentElement.style;
+    rootStyle.setProperty('--sheet-font-size', typo.fontSize + 'px');
+    rootStyle.setProperty('--sheet-letter-spacing', typo.letterSpacing.toFixed(2) + 'em');
+    rootStyle.setProperty('--sheet-word-spacing', typo.wordSpacing.toFixed(2) + 'em');
+
+    if ($('rng-font-size')) $('rng-font-size').value = String(typo.fontSize);
+    if ($('val-font-size')) $('val-font-size').textContent = typo.fontSize + 'px';
+    if ($('rng-letter-spacing')) $('rng-letter-spacing').value = typo.letterSpacing.toFixed(2);
+    if ($('val-letter-spacing')) $('val-letter-spacing').textContent = typo.letterSpacing.toFixed(2) + 'em';
+    if ($('rng-word-spacing')) $('rng-word-spacing').value = typo.wordSpacing.toFixed(2);
+    if ($('val-word-spacing')) $('val-word-spacing').textContent = typo.wordSpacing.toFixed(2) + 'em';
+
+    if (save) savePref(TYPO_KEY, JSON.stringify(typo));
+    requestAnimationFrame(updateSheetMetrics);
+  }
+
+  function setWordFabOpen(open) {
+    var fab = $('word-fab');
+    var drawer = $('wf-drawer');
+    var trigger = $('btn-word-fab-toggle');
+    if (!fab || !drawer || !trigger) return;
+    drawer.hidden = !open;
+    fab.classList.toggle('is-open', open);
+    trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  $('btn-word-fab-toggle').addEventListener('click', function () {
+    setWordFabOpen($('wf-drawer').hidden);
+  });
+
+  $('rng-font-size').addEventListener('input', function () {
+    typo.fontSize = clampNum(this.value, 16, 30, DEFAULT_TYPO.fontSize);
+    applyTypo(true);
+  });
+  $('rng-letter-spacing').addEventListener('input', function () {
+    typo.letterSpacing = clampNum(this.value, 0, 0.25, DEFAULT_TYPO.letterSpacing);
+    applyTypo(true);
+  });
+  $('rng-word-spacing').addEventListener('input', function () {
+    typo.wordSpacing = clampNum(this.value, 0, 0.80, DEFAULT_TYPO.wordSpacing);
+    applyTypo(true);
+  });
+  $('btn-typo-reset').addEventListener('click', function () {
+    typo = Object.assign({}, DEFAULT_TYPO);
+    applyTypo(true);
+  });
+
+  document.addEventListener('click', function (e) {
+    var fab = $('word-fab');
+    if (fab && fab.classList.contains('is-open') && !fab.contains(e.target)) {
+      setWordFabOpen(false);
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && $('word-fab') && $('word-fab').classList.contains('is-open')) {
+      setWordFabOpen(false);
+    }
+  });
+
   var nameInput = $('sheet-name-input');
   if (nameInput) {
     nameInput.value = loadPref(NAME_KEY, '');
@@ -1147,6 +1315,7 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
 
   /* ---------- Init ---------- */
   state.timerSec = defaultTimerForTask(currentTask());
+  applyTypo(false);
   renderCurrentTask();
 })();
 </script>

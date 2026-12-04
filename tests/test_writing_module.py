@@ -80,6 +80,45 @@ def run() -> int:
                 f"word-fab is compact and fixed at bottom-left ({fab_geom})",
                 failures,
             )
+            assert_true(page.locator("#wf-drawer").is_hidden(), "typography drawer starts collapsed", failures)
+
+            # 2b. Click word-fab to expand typography panel and verify font-size, letter-spacing, word-spacing controls
+            page.locator("#btn-word-fab-toggle").click()
+            assert_true(page.locator("#wf-drawer").is_visible(), "clicking word-fab expands typography drawer", failures)
+            page.evaluate(
+                """() => {
+                  const setRange = (id, v) => {
+                    const el = document.getElementById(id);
+                    el.value = String(v);
+                    el.dispatchEvent(new Event('input', { bubbles: true }));
+                  };
+                  setRange('rng-font-size', 26);
+                  setRange('rng-letter-spacing', 0.12);
+                  setRange('rng-word-spacing', 0.40);
+                }"""
+            )
+            page.wait_for_timeout(60)
+            css_vals = page.evaluate(
+                """() => {
+                  const cs = getComputedStyle(document.getElementById('writing-textarea'));
+                  return { fs: cs.fontSize, ls: cs.letterSpacing, ws: cs.wordSpacing };
+                }"""
+            )
+            assert_true(
+                css_vals["fs"] == "26px" and float(css_vals["ls"].replace("px", "")) > 2 and float(css_vals["ws"].replace("px", "")) > 8,
+                f"typography sliders update textarea font-size, letter-spacing & word-spacing ({css_vals})",
+                failures,
+            )
+            # Reset and collapse via outside click
+            page.locator("#btn-typo-reset").click()
+            page.wait_for_timeout(40)
+            assert_true(
+                page.evaluate("() => getComputedStyle(document.getElementById('writing-textarea')).fontSize") == "21.5px",
+                "reset button restores default typography",
+                failures,
+            )
+            page.locator("header.page-hero").click()
+            assert_true(page.locator("#wf-drawer").is_hidden(), "clicking outside collapses typography drawer", failures)
 
             # 3. Verify all 5 Part B charts (2026-2022) load cleanly
             page.locator("#btn-part-b").click()
