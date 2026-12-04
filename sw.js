@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kaoyan-n-in-one-v35';
+const CACHE_NAME = 'kaoyan-n-in-one-v36';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const PRECACHE_URLS = [
   './sync.js',
   './pwa.js',
   './data/reading-data.js',
+  './data/cloze-data.js',
   './data/spelling-data.js',
   './data/translation-data.js',
   './fonts/playpen-sans-latin-400.woff2',
