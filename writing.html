@@ -96,7 +96,7 @@ svg.lucide,svg.ic{flex-shrink:0;display:block}
 .nav-links a:hover{color:var(--ink);border-color:var(--line-strong);background:#fff}
 
 /* Page Container */
-.page{max-width:1120px;margin:0 auto;padding:24px 22px 80px}
+.page{max-width:1360px;margin:0 auto;padding:24px 24px 84px}
 header.page-hero{padding:6px 2px 18px}
 .brand{
   display:inline-flex;align-items:center;gap:7px;
@@ -186,15 +186,28 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
 }
 .tbtn.primary:hover{filter:brightness(1.06);color:#fff}
 
-/* Prompt & Chart Card */
+/* Writing Stage: PC Split (Prompt Left + Answer Sheet Right), Mobile Stacked */
+.writing-stage{
+  display:grid;
+  grid-template-columns:minmax(340px,440px) minmax(0,1fr);
+  gap:22px;
+  align-items:start;
+}
+
+/* Prompt & Chart Card (Sticky Left on PC; Stacked Above Sheet on Mobile) */
 .prompt-card{
+  position:sticky;
+  top:calc(var(--nav-h) + 14px);
+  max-height:calc(100vh - var(--nav-h) - 86px);
+  overflow-y:auto;
   background:var(--card);border:1px solid var(--line);border-radius:16px;
-  margin-bottom:18px;box-shadow:var(--shadow-sm);overflow:hidden;
+  margin-bottom:0;box-shadow:var(--shadow-sm);
 }
 .prompt-head{
   width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:12px 18px;border:0;background:transparent;cursor:pointer;font-family:inherit;
+  padding:12px 16px;border:0;background:var(--card);cursor:pointer;font-family:inherit;
   text-align:left;color:var(--ink);transition:background .15s;
+  position:sticky;top:0;z-index:2;
 }
 .prompt-head:hover{background:rgba(246,240,230,.55)}
 .prompt-title-wrap{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
@@ -208,45 +221,50 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
   display:inline-flex;align-items:center;gap:4px;
 }
 .prompt-body{
-  padding:14px 18px 18px;border-top:1px solid var(--line);
+  padding:14px 16px 16px;border-top:1px solid var(--line);
 }
 .prompt-layout{
-  display:grid;grid-template-columns:1fr;gap:14px;
-}
-.prompt-layout.has-chart{
-  grid-template-columns:minmax(0,1fr) minmax(300px,430px);align-items:start;gap:18px;
+  display:flex;flex-direction:column;gap:14px;
 }
 .prompt-dir-box{
-  padding:13px 16px;border-radius:12px;
+  padding:13px 15px;border-radius:12px;
   background:var(--subtle);border:1px solid var(--line);
-  font-family:var(--serif);font-size:14.2px;line-height:1.78;color:#2c241d;
+  font-family:var(--serif);font-size:14px;line-height:1.75;color:#2c241d;
 }
 .prompt-dir-head{font-weight:700;color:var(--ink);margin-bottom:4px}
 .prompt-bullets{margin:8px 0 10px;padding-left:20px}
 .prompt-bullets li{margin:2px 0}
 .prompt-footer-note{
   margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-strong);
-  font-size:12.6px;color:var(--muted);
+  font-size:12.5px;color:var(--muted);
 }
 .prompt-img-wrap{
   display:flex;flex-direction:column;align-items:center;gap:6px;
   background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;
 }
 .prompt-img{
-  display:block;max-width:100%;max-height:300px;width:auto;height:auto;
-  border-radius:6px;cursor:zoom-in;transition:transform .16s;
+  display:block;max-width:100%;height:auto;
+  border-radius:6px;cursor:zoom-in;transition:opacity .15s;
 }
-.prompt-img.zoomed{max-height:none;cursor:zoom-out}
+.prompt-img:hover{opacity:.94}
 .prompt-img-hint{font-size:11px;color:var(--light)}
 
-/* Writing Stage: Centered 24-Line A4 Answer Sheet */
-.writing-stage{
-  max-width:840px;
-  margin:0 auto;
+/* Chart Lightbox Modal */
+.chart-lightbox{
+  position:fixed;inset:0;z-index:120;
+  background:rgba(20,16,12,.72);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;padding:24px;
+  cursor:zoom-out;
+}
+.chart-lightbox img{
+  max-width:min(960px,94vw);max-height:90vh;width:auto;height:auto;
+  background:#fff;padding:14px;border-radius:14px;
+  box-shadow:0 24px 64px rgba(0,0,0,.45);
 }
 
 /* Authentic 24-Line Kaoyan Writing Answer Sheet (reused from spelling.html) */
-.exam-sheet-col{min-width:0}
+.exam-sheet-col{min-width:0;max-width:860px;width:100%;margin:0 auto}
 .sheet-top-bar{
   display:flex;justify-content:flex-end;align-items:baseline;
   padding:0 16px 7px;
@@ -512,8 +530,11 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
   text-align:center;font-size:12px;color:var(--light);line-height:1.8;
 }
 
-@media (max-width:960px){
-  .prompt-layout.has-chart{grid-template-columns:1fr}
+@media (max-width:1024px){
+  .writing-stage{grid-template-columns:1fr;gap:16px}
+  .prompt-card{position:static;max-height:none;overflow:visible}
+  .prompt-head{position:static}
+  .exam-sheet-col{max-width:840px}
 }
 @media (max-width:640px){
   :root{--sheet-lh:34px;--sheet-font-size:19px;--sheet-baseline:28px;--nav-h:48px}
@@ -566,9 +587,10 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
 
   <div class="year-strip" id="year-strip"></div>
   <div class="exam-head" id="exam-head"></div>
-  <div class="prompt-card" id="prompt-card"></div>
 
   <div class="writing-stage">
+    <div class="prompt-card" id="prompt-card"></div>
+
     <div class="exam-sheet-col">
       <div class="sheet-top-bar">
         <label class="sheet-name-field">
@@ -665,6 +687,11 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
     </div>
     <div class="wf-bar" aria-hidden="true"><span class="wf-bar-fill" id="meter-word-bar"></span></div>
   </button>
+</div>
+
+<!-- Chart Lightbox -->
+<div class="chart-lightbox" id="chart-lightbox" hidden aria-label="放大查看真题图表">
+  <img id="chart-lightbox-img" src="" alt="">
 </div>
 
 <script src="data/writing-data.js"></script>
@@ -874,7 +901,7 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
         '<span class="prompt-toggle" id="prompt-toggle-lbl">' + (state.promptOpen ? '收起题干' : '展开题干') + '</span>' +
       '</button>' +
       '<div class="prompt-body" id="prompt-body"' + (state.promptOpen ? '' : ' hidden') + '>' +
-        '<div class="prompt-layout' + (hasChart ? ' has-chart' : '') + '">' +
+        '<div class="prompt-layout">' +
           '<div class="prompt-dir-box">' +
             '<div class="prompt-dir-head">' + esc(task.qnum) + ' Directions:</div>' +
             '<div>' + esc(task.directions) + '</div>' +
@@ -893,7 +920,15 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
     };
     var img = $('prompt-chart-img');
     if (img) {
-      img.onclick = function () { img.classList.toggle('zoomed'); };
+      img.onclick = function () {
+        var lb = $('chart-lightbox');
+        var lbImg = $('chart-lightbox-img');
+        if (lb && lbImg) {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lb.hidden = false;
+        }
+      };
     }
   }
 
@@ -1281,9 +1316,19 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
       setWordFabOpen(false);
     }
   });
+  var lightbox = $('chart-lightbox');
+  if (lightbox) {
+    lightbox.addEventListener('click', function () { lightbox.hidden = true; });
+  }
+
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && $('word-fab') && $('word-fab').classList.contains('is-open')) {
-      setWordFabOpen(false);
+    if (e.key === 'Escape') {
+      if ($('chart-lightbox') && !$('chart-lightbox').hidden) {
+        $('chart-lightbox').hidden = true;
+      }
+      if ($('word-fab') && $('word-fab').classList.contains('is-open')) {
+        setWordFabOpen(false);
+      }
     }
   });
 

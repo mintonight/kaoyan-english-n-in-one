@@ -120,7 +120,7 @@ def run() -> int:
             page.locator("header.page-hero").click()
             assert_true(page.locator("#wf-drawer").is_hidden(), "clicking outside collapses typography drawer", failures)
 
-            # 3. Verify all 5 Part B charts (2026-2022) load cleanly
+            # 3. Verify all 5 Part B charts (2026-2022) load cleanly & layout rules (PC split, vertical chart, lightbox)
             page.locator("#btn-part-b").click()
             for year in [2026, 2025, 2024, 2023, 2022]:
                 page.locator(f"#year-strip .year-pill[data-year='{year}']").click()
@@ -133,6 +133,30 @@ def run() -> int:
                     }"""
                 )
                 assert_true(ok, f"{year} Part B chart screenshot loaded cleanly", failures)
+
+            pc_layout = page.evaluate(
+                """() => {
+                  const p = document.getElementById('prompt-card').getBoundingClientRect();
+                  const s = document.querySelector('.exam-sheet-col').getBoundingClientRect();
+                  const d = document.querySelector('.prompt-dir-box').getBoundingClientRect();
+                  const iw = document.querySelector('.prompt-img-wrap').getBoundingClientRect();
+                  return { pRight: p.right, sLeft: s.left, pTop: p.top, sTop: s.top, dBottom: d.bottom, iwTop: iw.top };
+                }"""
+            )
+            assert_true(
+                pc_layout["pRight"] <= pc_layout["sLeft"] + 2 and abs(pc_layout["pTop"] - pc_layout["sTop"]) < 20,
+                f"PC layout puts prompt left and answer sheet right ({pc_layout})",
+                failures,
+            )
+            assert_true(
+                pc_layout["dBottom"] <= pc_layout["iwTop"] + 2,
+                f"Part B chart stacks vertically below directions ({pc_layout})",
+                failures,
+            )
+            page.locator("#prompt-chart-img").click()
+            assert_true(page.locator("#chart-lightbox").is_visible(), "clicking chart opens lightbox", failures)
+            page.locator("#chart-lightbox").click()
+            assert_true(page.locator("#chart-lightbox").is_hidden(), "clicking lightbox closes it", failures)
 
             # 4. Write a 2026 Part B essay and check word count & AI prompt
             essay_2026_b = (
@@ -226,6 +250,24 @@ def run() -> int:
 
             assert_true(len(page_errors) == 0, f"no page errors ({page_errors})", failures)
             assert_true(len(console_errors) == 0, f"no console errors ({console_errors})", failures)
+
+            # 8. Mobile viewport (390x844) stacks prompt vertically above answer sheet
+            page.set_viewport_size({"width": 390, "height": 844})
+            page.goto(f"{base_url}/writing.html", wait_until="domcontentloaded")
+            page.wait_for_selector("#writing-textarea")
+            mob_layout = page.evaluate(
+                """() => {
+                  const p = document.getElementById('prompt-card').getBoundingClientRect();
+                  const s = document.querySelector('.exam-sheet-col').getBoundingClientRect();
+                  return { pBottom: p.bottom, sTop: s.top };
+                }"""
+            )
+            assert_true(
+                mob_layout["pBottom"] <= mob_layout["sTop"] + 2,
+                f"mobile viewport stacks prompt above answer sheet ({mob_layout})",
+                failures,
+            )
+
             context.close()
             browser.close()
     finally:
