@@ -264,6 +264,7 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
 }
 .badge-eng1 { background: #f2eef9; color: #5b3ca8; border-color: rgba(91, 60, 168, 0.16); }
 .badge-eng2 { background: #eef4fa; color: #24528a; border-color: rgba(36, 82, 138, 0.16); }
+.badge-cloze { background: #edf7f1; color: #166534; border-color: #c5e4d1; }
 .badge-diff-5 { background: #fdf2f1; color: #b42318; border-color: rgba(180, 35, 24, 0.18); }
 .badge-diff-4 { background: var(--accent-light); color: var(--accent-color); border-color: var(--accent-border); }
 
@@ -331,6 +332,52 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
 }
 .para-text { text-align: justify; letter-spacing: -0.005em; color: #26201a; }
 .para-text::selection { background: rgba(168, 74, 12, 0.22); color: #1f1914; }
+
+/* Cloze Inline Blanks & Compact 2x2 Option Grid */
+.cloze-blank {
+  display: inline-flex; align-items: baseline; gap: 4px;
+  font-family: var(--font-family-sans); font-size: 0.86em; line-height: 1.35;
+  padding: 1px 8px; margin: 0 2px; border-radius: 6px;
+  border: 1px solid var(--border-strong); border-bottom: 2px solid var(--accent-color);
+  background: var(--bg-subtle); color: var(--text-muted);
+  cursor: pointer; vertical-align: baseline; transition: all .15s;
+}
+.cloze-blank:hover { border-color: var(--accent-color); background: var(--accent-light); color: var(--accent-color); }
+.cloze-blank.active {
+  box-shadow: 0 0 0 2.5px var(--accent-light); border-color: var(--accent-color); background: #fff;
+}
+.cloze-blank .cb-num {
+  font-size: 0.82em; font-weight: 800; color: var(--accent-color); font-variant-numeric: tabular-nums;
+}
+.cloze-blank .cb-word { font-family: var(--font-family-serif); font-weight: 650; color: var(--text-main); }
+.cloze-blank.empty .cb-word { color: var(--text-light); font-family: var(--font-family-sans); font-weight: 400; letter-spacing: 1px; }
+.cloze-blank.filled { background: var(--accent-light); border-color: var(--accent-border); border-bottom-color: var(--accent-color); }
+.cloze-blank.filled .cb-word { color: var(--accent-color); }
+.cloze-blank.correct, .cloze-blank.reveal {
+  background: var(--success-light); border-color: var(--success-border); border-bottom-color: var(--success-color);
+}
+.cloze-blank.correct .cb-num, .cloze-blank.correct .cb-word,
+.cloze-blank.reveal .cb-num, .cloze-blank.reveal .cb-word { color: var(--success-color); }
+.cloze-blank.wrong {
+  background: var(--danger-light); border-color: var(--danger-border); border-bottom-color: var(--danger-color);
+}
+.cloze-blank.wrong .cb-num { color: var(--danger-color); }
+.cloze-blank.wrong .cb-bad { color: var(--danger-color); text-decoration: line-through; opacity: .82; margin-right: 3px; }
+.cloze-blank.wrong .cb-ok { color: var(--success-color); font-weight: 700; }
+
+.q-card.q-card-cloze { padding: 13px 15px; margin-bottom: 12px; }
+.q-card-cloze .q-header { align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
+.q-card-cloze .q-badges { flex-direction: row; align-items: center; gap: 7px; }
+.q-cloze-locate {
+  border: 1px solid var(--border-color); background: var(--bg-subtle); color: var(--text-muted);
+  font-family: inherit; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 99px;
+  cursor: pointer; transition: all .14s; white-space: nowrap;
+}
+.q-cloze-locate:hover { color: var(--accent-color); border-color: var(--accent-border); background: var(--accent-light); }
+.q-card-cloze .options-list { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
+.q-card-cloze .option-item { padding: 7px 11px; gap: 8px; align-items: center; }
+.q-card-cloze .option-text { font-size: 14px; line-height: 1.35; }
+.q-card-cloze .q-note { margin-top: 10px; padding-top: 9px; }
 
 /* Sleek Splitter */
 .splitter {
@@ -564,9 +611,10 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
         </span>
       </div>
       <div class="filter-tab-group">
-        <button class="filter-tab active" data-filter="all">全部 (17篇)</button>
+        <button class="filter-tab active" data-filter="all">全部 (23篇)</button>
         <button class="filter-tab" data-filter="英语一">英语一 (8篇)</button>
         <button class="filter-tab" data-filter="英语二">英语二 (9篇)</button>
+        <button class="filter-tab" data-filter="完形填空">完形 (6篇)</button>
       </div>
       <div id="directory-list" class="directory-list"></div>
     </div>
@@ -602,7 +650,7 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
           <div class="rec-stat"><div class="k">正确 / 错误</div><div class="v" id="rec-p-cw">0 / 0</div></div>
           <div class="rec-stat"><div class="k">累计用时</div><div class="v" id="rec-p-time">0:00</div></div>
         </div>
-        <div class="rec-section-title">全部 17 篇</div>
+        <div class="rec-section-title" id="rec-g-title">全部阅读（17 篇）</div>
         <div class="rec-stats">
           <div class="rec-stat"><div class="k">已答</div><div class="v" id="rec-g-answered">0 / 85</div></div>
           <div class="rec-stat"><div class="k">正确率</div><div class="v" id="rec-g-acc">--</div></div>
@@ -688,6 +736,7 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
 <div id="word-popup"></div>
 
 <script src="data/reading-data.js"></script>
+<script src="data/cloze-data.js"></script>
 <script src="icons/lucide.js"></script>
 <script src="sync.js"></script>
 <script src="pwa.js" defer></script>
@@ -695,7 +744,7 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
 (function () {
   'use strict';
 
-  var READING_DATA = window.READING_DATA || [];
+  var READING_DATA = (window.READING_DATA || []).concat(window.CLOZE_DATA || []);
   var GLOSSARY = window.GLOSSARY || {};
   var Sync = window.KaoyanSync;
   var Ico = window.LucideIcons;
@@ -754,6 +803,10 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
 
   /* ---------- Helpers ---------- */
   function currentItem() { return filteredData[currentIndex] || null; }
+
+  function isClozeItem(item) {
+    return !!(item && item.kind === 'cloze');
+  }
 
   function hasAltSet(item) {
     return !!(item && Array.isArray(item.alt_questions) && item.alt_questions.length > 0);
@@ -900,10 +953,13 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
       var disputeTag = disputedQs.length
         ? '<span class="dir-dispute-tag">' + ic('alert-triangle', 11) + '含争议题 ' + disputedQs.join('/') + '</span>'
         : '';
+      var metaText = isClozeItem(item)
+        ? ((item.sub_exam || '英语二') + '完形 · ' + item.year + ' · ' + item.questions.length + ' 题')
+        : (item.exam + ' · ' + item.year + ' · ' + item.difficulty);
       row.innerHTML =
         '<span class="dir-item-title">' + item.text_num + ' · ' + item.title + '</span>' +
         '<span class="dir-item-meta">' +
-          '<span class="dir-meta-left"><span>' + item.exam + ' · ' + item.year + ' · ' + item.difficulty + '</span>' + disputeTag + '<span class="dir-alt-slot">' + buildDirAltTagHtml(item) + '</span></span>' +
+          '<span class="dir-meta-left"><span>' + metaText + '</span>' + disputeTag + '<span class="dir-alt-slot">' + buildDirAltTagHtml(item) + '</span></span>' +
           '<span class="dir-stats-slot">' + buildDirStatsHtml(item) + '</span>' +
         '</span>';
       row.addEventListener('click', function (e) {
@@ -969,14 +1025,16 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
     return { answered: answered, correct: correct, time: time, total: qs.length, acc: answered ? Math.round(correct / answered * 100) : 0 };
   }
 
-  function computeGlobal() {
-    var answered = 0, correct = 0, time = 0, total = 0;
+  function computeGlobal(onlyCloze) {
+    var answered = 0, correct = 0, time = 0, total = 0, count = 0;
     READING_DATA.forEach(function (item) {
+      if (!!onlyCloze !== isClozeItem(item)) return;
+      count++;
       total += item.questions.length;
       var s = computePassage(item, 'orig');
       answered += s.answered; correct += s.correct; time += s.time;
     });
-    return { answered: answered, correct: correct, time: time, total: total, acc: answered ? Math.round(correct / answered * 100) : 0 };
+    return { count: count, answered: answered, correct: correct, time: time, total: total, acc: answered ? Math.round(correct / answered * 100) : 0 };
   }
 
   function updateQsetBar() {
@@ -1012,12 +1070,17 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
 
   function renderRecords() {
     var item = currentItem();
+    var cloze = isClozeItem(item);
     var curSet = effectiveSet(item);
     var ps = item ? computePassage(item, curSet) : { answered: 0, correct: 0, time: 0, total: 0, acc: 0 };
-    var gs = computeGlobal();
+    var gs = computeGlobal(cloze);
     var pTitle = $('rec-p-title');
     if (pTitle) {
-      pTitle.textContent = hasAltSet(item) ? (curSet === 'alt' ? '本篇（新编刷题）' : '本篇（原版真题）') : '本篇';
+      pTitle.textContent = cloze ? '本篇（完形填空）' : (hasAltSet(item) ? (curSet === 'alt' ? '本篇（新编刷题）' : '本篇（原版真题）') : '本篇');
+    }
+    var gTitle = $('rec-g-title');
+    if (gTitle) {
+      gTitle.textContent = cloze ? ('全部完形（' + gs.count + ' 篇）') : ('全部阅读（' + gs.count + ' 篇）');
     }
     $('rec-p-answered').textContent = ps.answered + ' / ' + ps.total;
     $('rec-p-acc').textContent = ps.answered ? ps.acc + '%' : '--';
@@ -1065,15 +1128,18 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
     passageSeenAt = Date.now();
     qSeenAt = {};
 
+    var cloze = isClozeItem(item);
     var badgeExam = $('badge-exam');
-    badgeExam.textContent = item.exam;
-    badgeExam.className = 'badge-tag ' + (item.exam === '英语一' ? 'badge-eng1' : 'badge-eng2');
+    badgeExam.textContent = cloze ? ((item.sub_exam || '英语二') + ' · 完形填空') : item.exam;
+    badgeExam.className = 'badge-tag ' + (cloze ? 'badge-cloze' : (item.exam === '英语一' ? 'badge-eng1' : 'badge-eng2'));
     var badgeDiff = $('badge-diff');
     badgeDiff.textContent = item.difficulty;
     badgeDiff.className = 'badge-tag ' + (item.difficulty.includes('★★★★★') ? 'badge-diff-5' : 'badge-diff-4');
 
     $('passage-title').textContent = item.text_num + ': ' + item.title;
-    $('passage-meta-sub').textContent = item.year + '年真题 · ' + item.exam + ' · 难度评级: ' + item.difficulty;
+    $('passage-meta-sub').textContent = cloze
+      ? (item.year + '年真题 · ' + (item.sub_exam || '英语二') + '完形填空 · 共 20 题（10 分）· 建议 15 分钟')
+      : (item.year + '年真题 · ' + item.exam + ' · 难度评级: ' + item.difficulty);
     markActiveDirItem();
 
     // Paragraphs
@@ -1090,7 +1156,30 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
 
       var pContentSpan = document.createElement('span');
       pContentSpan.className = 'para-text';
-      pContentSpan.textContent = pText;
+      if (cloze) {
+        var parts = pText.split(/(\{\{\d+\}\})/g);
+        parts.forEach(function (part) {
+          var m = /^\{\{(\d+)\}\}$/.exec(part);
+          if (m) {
+            var qn = parseInt(m[1], 10);
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'cloze-blank empty';
+            b.id = 'cloze-blank-' + qn;
+            b.dataset.blank = String(qn);
+            b.title = '点击跳转到第 ' + qn + ' 题';
+            b.innerHTML = '<span class="cb-num">' + qn + '</span><span class="cb-word">___</span>';
+            b.addEventListener('click', function () {
+              scrollToQuestion(qn);
+            });
+            pContentSpan.appendChild(b);
+          } else if (part) {
+            pContentSpan.appendChild(document.createTextNode(part));
+          }
+        });
+      } else {
+        pContentSpan.textContent = pText;
+      }
 
       pDiv.appendChild(pIndexSpan);
       pDiv.appendChild(pContentSpan);
@@ -1107,6 +1196,7 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
   function renderQuestions() {
     var item = currentItem();
     if (!item) return;
+    var cloze = isClozeItem(item);
     var qs = activeQuestions(item);
     var sid = activeStorageId(item);
     var isAlt = effectiveSet(item) === 'alt';
@@ -1117,7 +1207,7 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
     qBox.innerHTML = '';
     qs.forEach(function (q) {
       var card = document.createElement('div');
-      card.className = 'q-card' + (q.disputed ? ' q-card-disputed' : '');
+      card.className = 'q-card' + (cloze ? ' q-card-cloze' : '') + (q.disputed ? ' q-card-disputed' : '');
       card.id = 'q-card-' + q.q_num;
       card.dataset.q = q.q_num;
 
@@ -1136,11 +1226,27 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
         dBadge.innerHTML = SVG_WARN + '<span>争议题</span>';
         badgesWrap.appendChild(dBadge);
       }
-      var stem = document.createElement('div');
-      stem.className = 'q-stem';
-      stem.textContent = q.stem;
       qHeader.appendChild(badgesWrap);
-      qHeader.appendChild(stem);
+      if (cloze) {
+        var locBtn = document.createElement('button');
+        locBtn.type = 'button';
+        locBtn.className = 'q-cloze-locate';
+        locBtn.textContent = '定位第 ' + q.q_num + ' 空';
+        locBtn.title = '在左侧原文中定位并高亮第 ' + q.q_num + ' 空';
+        locBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          focusClozeBlank(q.q_num, true);
+        });
+        qHeader.appendChild(locBtn);
+        card.addEventListener('click', function () {
+          focusClozeBlank(q.q_num, false);
+        });
+      } else {
+        var stem = document.createElement('div');
+        stem.className = 'q-stem';
+        stem.textContent = q.stem;
+        qHeader.appendChild(stem);
+      }
       card.appendChild(qHeader);
 
       // Options
@@ -1304,6 +1410,48 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
     refreshDirectoryStats();
   }
 
+  function updateClozeBlanks() {
+    var item = currentItem();
+    if (!isClozeItem(item)) return;
+    var sid = activeStorageId(item);
+    activeQuestions(item).forEach(function (q) {
+      var b = $('cloze-blank-' + q.q_num);
+      if (!b) return;
+      var rec = getActiveRecord(sid, q.q_num);
+      var chosen = rec ? rec.answer : '';
+      var chosenWord = chosen && q.options ? (q.options[chosen] || '') : '';
+      var rightWord = q.options ? (q.options[q.answer] || '') : '';
+      b.classList.remove('empty', 'filled', 'correct', 'wrong', 'reveal');
+      if (mode === 'analysis') {
+        if (chosen === q.answer) {
+          b.classList.add('correct');
+          b.innerHTML = '<span class="cb-num">' + q.q_num + '</span><span class="cb-word">' + rightWord + '</span>';
+        } else if (chosen) {
+          b.classList.add('wrong');
+          b.innerHTML = '<span class="cb-num">' + q.q_num + '</span><span class="cb-bad">' + chosenWord + '</span><span class="cb-ok">' + rightWord + '</span>';
+        } else {
+          b.classList.add('reveal');
+          b.innerHTML = '<span class="cb-num">' + q.q_num + '</span><span class="cb-word">' + rightWord + '</span>';
+        }
+      } else if (chosenWord) {
+        b.classList.add('filled');
+        b.innerHTML = '<span class="cb-num">' + q.q_num + '</span><span class="cb-word">' + chosenWord + '</span>';
+      } else {
+        b.classList.add('empty');
+        b.innerHTML = '<span class="cb-num">' + q.q_num + '</span><span class="cb-word">___</span>';
+      }
+    });
+    requestAnimationFrame(syncInkCanvas);
+  }
+
+  function focusClozeBlank(qNum, scrollIntoView) {
+    var b = $('cloze-blank-' + qNum);
+    if (!b) return;
+    document.querySelectorAll('.cloze-blank.active').forEach(function (el) { el.classList.remove('active'); });
+    b.classList.add('active');
+    if (scrollIntoView) b.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
   function updateAnswerUI() {
     var item = currentItem();
     if (!item) return;
@@ -1325,6 +1473,7 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
       var analysis = $('analysis-' + q.q_num);
       if (analysis) analysis.classList.toggle('show', mode === 'analysis');
     });
+    updateClozeBlanks();
   }
 
   function scrollToQuestion(qNum) {
@@ -1333,6 +1482,7 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     document.querySelectorAll('.q-card').forEach(function (c) { c.classList.remove('current'); });
     el.classList.add('current');
+    if (isClozeItem(currentItem())) focusClozeBlank(qNum, false);
   }
 
   /* ---------- Mode, Font Size, Timer, Actions ---------- */
@@ -1374,7 +1524,10 @@ button.ds-pill.ds-bad:hover { background: #fbe3e1; border-color: var(--danger-co
   function resetTimer() {
     clearInterval(timerInterval);
     timerRunning = false;
-    timerSeconds = 18 * 60;
+    var mins = isClozeItem(currentItem()) ? 15 : 18;
+    timerSeconds = mins * 60;
+    var resetBtn = $('btn-timer-reset');
+    if (resetBtn) resetBtn.title = '重置为' + mins + '分钟';
     btnTimerStart.innerHTML = SVG_PLAY + '<span>开始</span>';
     updateTimerUI();
   }
