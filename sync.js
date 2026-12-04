@@ -9,11 +9,12 @@
     TR_DRAFTS: 'kaoyan_translation_drafts_v1',
     TR_NOTES: 'kaoyan_translation_notes_v1',
     TR_STUDY: 'kaoyan_translation_study_v1',
+    WR_DRAFTS: 'kaoyan_writing_drafts_v1',
     CFG: 'kaoyan_gist_config',
     DEV: 'kaoyan_device_id'
   };
   var GIST_FILE = 'kaoyan-study-data.json';
-  var GIST_DESC = '考研英语学习记录（阅读 + 拼写 + 翻译，多端同步）';
+  var GIST_DESC = '考研英语学习记录（阅读 + 拼写 + 翻译 + 作文，多端同步）';
 
   var inFlight = null;
   var debounceTimer = null;
@@ -379,6 +380,14 @@
     writeLS(KEYS.TR_STUDY, study);
   }
 
+  function loadWritingDrafts() {
+    return normalizeNotes(readLS(KEYS.WR_DRAFTS, {}), 1);
+  }
+
+  function saveWritingDrafts(drafts) {
+    writeLS(KEYS.WR_DRAFTS, drafts);
+  }
+
   function saveSpellingNormalized(sp) {
     recomputeSpellingDerived(sp);
     writeLS(KEYS.SP_RES, sp.results);
@@ -413,6 +422,9 @@
         drafts: loadTranslationDrafts(),
         notes: loadTranslationNotes(),
         study: loadTranslationStudy()
+      },
+      writing: {
+        drafts: loadWritingDrafts()
       }
     };
   }
@@ -425,13 +437,15 @@
         updatedAt: '',
         reading: { notes: {}, log: {} },
         spelling: normalizeSpelling({}, {}, 0),
-        translation: { drafts: {}, notes: {}, study: {} }
+        translation: { drafts: {}, notes: {}, study: {} },
+        writing: { drafts: {} }
       };
     }
     var ts = toTs(raw.updatedAt, 1);
     var r = (raw.reading && typeof raw.reading === 'object') ? raw.reading : {};
     var s = (raw.spelling && typeof raw.spelling === 'object') ? raw.spelling : {};
     var t = (raw.translation && typeof raw.translation === 'object') ? raw.translation : {};
+    var w = (raw.writing && typeof raw.writing === 'object') ? raw.writing : {};
     return {
       app: 'kaoyan-english-n-in-one',
       version: 2,
@@ -445,6 +459,9 @@
         drafts: normalizeNotes(t.drafts, ts),
         notes: normalizeNotes(t.notes, ts),
         study: normalizeTranslationStudy(t.study, ts)
+      },
+      writing: {
+        drafts: normalizeNotes(w.drafts, ts)
       }
     };
   }
@@ -650,6 +667,9 @@
         drafts: mergeNotes(loc.translation.drafts, rem.translation.drafts),
         notes: mergeNotes(loc.translation.notes, rem.translation.notes),
         study: mergeTranslationStudy(loc.translation.study, rem.translation.study)
+      },
+      writing: {
+        drafts: mergeNotes(loc.writing.drafts, rem.writing.drafts)
       }
     };
   }
@@ -663,7 +683,7 @@
 
   function contentFingerprint(payload) {
     var norm = normalizePayload(payload);
-    return canonicalString({ reading: norm.reading, spelling: norm.spelling, translation: norm.translation });
+    return canonicalString({ reading: norm.reading, spelling: norm.spelling, translation: norm.translation, writing: norm.writing });
   }
 
   function persistMergedPayload(merged) {
@@ -673,6 +693,7 @@
     saveTranslationDrafts((merged.translation && merged.translation.drafts) || {});
     saveTranslationNotes((merged.translation && merged.translation.notes) || {});
     saveTranslationStudy((merged.translation && merged.translation.study) || {});
+    saveWritingDrafts((merged.writing && merged.writing.drafts) || {});
   }
 
   /* ---------- GitHub Gist API ---------- */
@@ -888,7 +909,7 @@
 
   function importBackup(jsonText) {
     var parsed = JSON.parse(jsonText);
-    if (!parsed || typeof parsed !== 'object' || (!parsed.reading && !parsed.spelling && !parsed.translation)) {
+    if (!parsed || typeof parsed !== 'object' || (!parsed.reading && !parsed.spelling && !parsed.translation && !parsed.writing)) {
       throw new Error('不是有效的考研英语备份文件');
     }
     var merged = mergePayloads(buildLocalPayload(), parsed);
@@ -1061,6 +1082,8 @@
     saveTranslationNotes: saveTranslationNotes,
     loadTranslationStudy: loadTranslationStudy,
     saveTranslationStudy: saveTranslationStudy,
+    loadWritingDrafts: loadWritingDrafts,
+    saveWritingDrafts: saveWritingDrafts,
     recomputeSpellingDerived: recomputeSpellingDerived,
     buildLocalPayload: buildLocalPayload,
     normalizePayload: normalizePayload,
