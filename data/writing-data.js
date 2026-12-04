@@ -1,4 +1,4 @@
-// 考研英语（二）近四年写作真题题库（2022–2025 · Part A 小作文 + Part B 图表大作文）
+// 考研英语（二）近五年写作真题题库（2022–2026 · Part A 小作文 + Part B 图表大作文）
 // 单一数据源：同时兼容 file:// 本地双击与 HTTPS / PWA / 单文件离线打包
 window.WRITING_DATA = {
   SHEET_LINES: 24,
@@ -37,6 +37,65 @@ window.WRITING_DATA = {
     }
   },
   EXAMS: [
+    {
+      year: 2026,
+      partA: {
+        id: 'w2026_a',
+        year: 2026,
+        part: 'A',
+        qnum: '47.',
+        section: 'Section IV Writing   Part A',
+        title: '回复 Jack 家庭中国行旅行视频',
+        type: '感受反馈 + 询问细节（Email）',
+        points: 10,
+        targetWords: 100,
+        minGood: 85,
+        maxGood: 130,
+        recommendedMin: 15,
+        directions: 'Suppose your friend Jack has shared with you a video of his family’s travel in China. Write an email to tell him',
+        bullets: [
+          '1) how you feel about the video, and',
+          '2) your wish to learn more about their travel.'
+        ],
+        footerNote: 'Write your answer in about 100 words on the ANSWER SHEET. Do not use your own name in your email. Use “Li Ming” instead. (10 points)',
+        sample: [
+          'Dear Jack,',
+          'I hope everything is going well with you. Thank you so much for sharing the wonderful video of your family’s trip in China.',
+          'I really enjoyed watching it from start to finish. The video is full of warm moments, especially the scenes where your family tried local food and visited historic places. Seeing how much fun you all had made me feel happy and proud of my country.',
+          'Since the video was quite short, I would love to learn more about your travel. Which city impressed your family the most, and what was your favorite dish along the way? If you have more photos or stories, please share them with me whenever you are free.',
+          'I look forward to your reply.',
+          'Best regards,\nLi Ming'
+        ]
+      },
+      partB: {
+        id: 'w2026_b',
+        year: 2026,
+        part: 'B',
+        qnum: '48.',
+        section: 'Section IV Writing   Part B',
+        title: '某项关于儿童户外活动看法的调查',
+        type: '柱状图（静态占比对比）',
+        points: 15,
+        targetWords: 150,
+        minGood: 140,
+        maxGood: 200,
+        recommendedMin: 30,
+        directions: 'Write an essay based on the chart below. In your essay, you should',
+        bullets: [
+          '1) describe and interpret the chart, and',
+          '2) give your comments.'
+        ],
+        footerNote: 'Write your answer in about 150 words on the ANSWER SHEET. (15 points)',
+        chart: './images/writing/w2026_b.png',
+        chartTitle: '某项关于儿童户外活动看法的调查',
+        chartSummary: '图表标题：某项关于儿童户外活动看法的调查（柱状图）。具体数据：满足好奇心 54.60%，促进观察力 54.50%，强身健体 37.20%，增强亲子互动 33.20%。',
+        sample: [
+          'The column chart clearly illustrates the results of a survey on people’s views regarding the benefits of children’s outdoor activities. According to the statistics, satisfying curiosity and enhancing observation ability top the list, accounting for 54.6% and 54.5% respectively. Meanwhile, building physical fitness and strengthening parent-child interaction also garner notable attention, at 37.2% and 33.2%.',
+          'The chart indicates that the public widely recognizes the crucial role of outdoor activities in children’s cognitive and physical development. Nowadays, an increasing number of children are confined to indoor spaces and electronic screens, which explains why parents value nature as an ideal classroom to stimulate curiosity and observation. Furthermore, compared with indoor study, outdoor exploration naturally encourages physical exercise and creates valuable opportunities for family bonding.',
+          'Based on the above analysis, we can safely conclude that outdoor activities are indispensable for children’s holistic growth. Therefore, parents should set aside more time to accompany their kids outdoors while communities provide safer recreational facilities. Only if children embrace nature can they achieve well-rounded development.'
+        ]
+      }
+    },
     {
       year: 2025,
       partA: {

@@ -544,12 +544,12 @@
           <span class="card-index">04 · WRITING</span>
         </div>
         <h2>作文实战</h2>
-        <div class="en">Section III · 2022–2025 英语二写作真题</div>
-        <p class="desc">收录近四年考研英语（二）小作文与图表大作文真题（附原题高清图表），复刻 24 行 A4 考研答题卡，侧边实时可视化单词数与纸面占用比例，并支持一键复制 AI 评分。</p>
+        <div class="en">Section IV · 2022–2026 英语二写作真题</div>
+        <p class="desc">收录近五年考研英语（二）小作文与图表大作文真题（附原题高清图表），复刻 24 行 A4 考研答题卡，左下角轻量化实时词数统计，并支持一键复制 AI 评分。</p>
         <div class="chips">
-          <span class="chip hi">4 年真题 · 8 篇</span>
+          <span class="chip hi">5 年真题 · 10 篇</span>
           <span class="chip hi">24 行 A4 答题卡</span>
-          <span class="chip">纸面占用可视化</span>
+          <span class="chip">一键 AI 评分</span>
         </div>
         <div class="card-foot">
           <span class="go">进入作文区 <i data-lucide="arrow-right" data-size="15" data-stroke="2"></i></span>
@@ -671,7 +671,7 @@
         Object.keys(wr).forEach(function (k) {
           if (wr[k] && String(wr[k].text || '').trim()) wrDone++;
         });
-        if (wEl) wEl.innerHTML = wrDone ? ('已写 <b>' + wrDone + '</b> / 8 篇') : '尚未开始';
+        if (wEl) wEl.innerHTML = wrDone ? ('已写 <b>' + wrDone + '</b> / 10 篇') : '尚未开始';
       } catch (e) {}
     }
 
@@ -1371,7 +1371,7 @@
       var wrPanel = wrItems.length
         ? ('<div class="st-panel">' +
             '<div class="st-sec-head">' +
-              '<div class="st-sec-title">作文真题进度（2022–2025 英语二）</div>' +
+              '<div class="st-sec-title">作文真题进度（2022–2026 英语二）</div>' +
               '<a class="st-sec-sub" href="writing.html" style="color:var(--accent-color);text-decoration:none;font-weight:600">进入作文区 →</a>' +
             '</div>' +
             '<div class="st-tr-grid">' + wrCards + '</div>' +

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf6f0">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>作文实战 · 2022–2025 考研英语（二）真题与 24 行答题卡 | 考研英语 N IN ONE</title>
+<title>作文实战 · 2022–2026 考研英语（二）真题与 24 行答题卡 | 考研英语 N IN ONE</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
@@ -108,7 +108,7 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
 
 /* Year Strip & Exam Head (aligned with translation.html) */
 .year-strip{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px;
 }
 .year-pill{
   text-align:left;background:var(--card);border:1px solid var(--line);
@@ -237,12 +237,10 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
 .prompt-img.zoomed{max-height:none;cursor:zoom-out}
 .prompt-img-hint{font-size:11px;color:var(--light)}
 
-/* Writing Stage: A4 Answer Sheet + Side Occupancy Visualizer */
+/* Writing Stage: Centered 24-Line A4 Answer Sheet */
 .writing-stage{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 244px;
-  gap:20px;
-  align-items:start;
+  max-width:840px;
+  margin:0 auto;
 }
 
 /* Authentic 24-Line Kaoyan Writing Answer Sheet (reused from spelling.html) */
@@ -426,138 +424,41 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
   font-size:12px;line-height:1.6;color:var(--amber);
 }
 
-/* Right Side Sticky Panel: Visual Word Count & Mini 24-Line Paper Map */
-.paper-meter{
-  position:sticky;top:calc(var(--nav-h) + 14px);
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:15px 15px 16px;box-shadow:var(--shadow-md);
+/* Floating Bottom-Left Word Count Panel */
+.word-fab{
+  position:fixed;left:18px;bottom:18px;z-index:50;
+  min-width:116px;padding:8px 13px 9px;
+  background:rgba(253,251,248,.92);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:12px;
+  box-shadow:var(--shadow-md);
+  font-variant-numeric:tabular-nums;
+  pointer-events:none;user-select:none;
+  transition:border-color .18s ease;
 }
-.pm-head{
-  display:flex;align-items:center;justify-content:space-between;gap:6px;
-  padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px;
+.word-fab.is-ok{border-color:var(--ok-border)}
+.word-fab.is-warn{border-color:var(--warn-border)}
+.wf-row{
+  display:flex;align-items:baseline;justify-content:space-between;gap:6px;
 }
-.pm-label{font-size:12px;font-weight:750;color:var(--ink);display:inline-flex;align-items:center;gap:5px}
-.pm-label svg{color:var(--accent)}
-
-.pm-word-hero{
-  display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;
+.wf-num{
+  font-size:20px;font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--ink);
 }
-.pm-word-num{
-  font-size:34px;font-weight:800;line-height:1;letter-spacing:-.03em;
-  color:var(--ink);font-variant-numeric:tabular-nums;
+.wf-num.is-ok{color:var(--ok)}
+.wf-num.is-amber{color:var(--amber)}
+.wf-num.is-warn{color:var(--warn)}
+.wf-target{font-size:11.5px;color:var(--light);font-weight:600;white-space:nowrap}
+.wf-bar{
+  margin-top:6px;height:3.5px;border-radius:99px;background:var(--subtle);overflow:hidden;
 }
-.pm-word-num.is-ok{color:var(--ok)}
-.pm-word-num.is-warn{color:var(--warn)}
-.pm-word-num.is-amber{color:var(--amber)}
-.pm-word-target{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-
-.pm-bar-track{
-  position:relative;height:7px;border-radius:99px;background:var(--subtle);
-  border:1px solid var(--line);overflow:hidden;margin-bottom:6px;
-}
-.pm-bar-fill{
-  height:100%;width:0;border-radius:99px;
+.wf-bar-fill{
+  display:block;height:100%;width:0;border-radius:99px;
   background:linear-gradient(90deg,#c46218,#a84a0c);
-  transition:width .22s ease,background .22s ease;
+  transition:width .2s ease,background .2s ease;
 }
-.pm-bar-fill.is-ok{background:linear-gradient(90deg,#22864b,#166534)}
-.pm-bar-fill.is-warn{background:linear-gradient(90deg,#d93829,#b42318)}
-.pm-bar-fill.is-amber{background:linear-gradient(90deg,#d97706,#b45309)}
-.pm-target-range{
-  display:flex;justify-content:space-between;font-size:10.5px;color:var(--light);
-  font-variant-numeric:tabular-nums;margin-bottom:14px;
-}
-
-/* Miniature 24-Line Answer Sheet Visualizer */
-.mini-sheet-section{
-  padding:12px 10px 11px;border-radius:12px;
-  background:var(--subtle);border:1px solid var(--line);
-  margin-bottom:13px;
-}
-.mini-sheet-cap{
-  display:flex;align-items:center;justify-content:space-between;
-  font-size:11px;font-weight:700;color:var(--muted);margin-bottom:9px;
-}
-.mini-sheet-pct{color:var(--accent);font-variant-numeric:tabular-nums}
-.mini-sheet-pct.is-ok{color:var(--ok)}
-.mini-sheet-pct.is-warn{color:var(--warn)}
-
-.mini-sheet-stage{
-  display:flex;align-items:stretch;justify-content:center;gap:8px;
-}
-.mini-sheet-outer{
-  width:118px;
-  background:#fffefb;
-  border:1.2px solid rgba(201,70,51,.78);
-  border-radius:7px;
-  padding:5px 6px 4px;
-  box-shadow:0 3px 10px -6px rgba(45,30,14,.25);
-}
-.mini-sheet-inner{
-  border:1px solid #2b2622;
-  padding:5px 6px 5px;
-  background:#fffefb;
-}
-.mini-sheet-inner.is-overflow{border-color:var(--warn)}
-.mini-sheet-hdr{
-  height:3px;width:44%;border-radius:2px;background:rgba(31,25,20,.26);
-  margin-bottom:5px;
-}
-.mini-rows{
-  display:flex;flex-direction:column;gap:3px;
-}
-.mini-row{
-  position:relative;height:3.5px;
-  border-bottom:0.75px solid rgba(207,85,59,.30);
-}
-.mini-row-ink{
-  position:absolute;left:0;top:0;height:2.4px;width:0;border-radius:2px;
-  background:rgba(31,25,20,.72);
-  transition:width .18s ease,background .18s ease;
-}
-.mini-row.is-active .mini-row-ink{background:var(--accent)}
-.mini-row.is-good-zone .mini-row-ink{background:#1d7440}
-.mini-row.is-over .mini-row-ink{background:var(--warn)}
-
-.mini-ruler{
-  display:flex;flex-direction:column;justify-content:space-between;
-  font-size:9.5px;color:var(--light);font-variant-numeric:tabular-nums;
-  padding:8px 0 4px;user-select:none;
-}
-.mini-overflow-badge{
-  margin-top:7px;text-align:center;font-size:11px;font-weight:700;
-  color:var(--warn);background:var(--warn-soft);border:1px solid var(--warn-border);
-  border-radius:7px;padding:3px 6px;
-}
-
-/* Quantified Metrics Grid */
-.pm-metrics{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:13px;
-}
-.pm-metric{
-  background:var(--subtle);border:1px solid var(--line);border-radius:9px;
-  padding:7px 5px;text-align:center;
-}
-.pm-metric-val{
-  font-size:13.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.25;
-}
-.pm-metric-lbl{font-size:10px;color:var(--light);margin-top:2px}
-
-/* Handwriting Size Simulator */
-.pm-size-row{
-  display:flex;align-items:center;justify-content:space-between;gap:6px;
-  padding-top:10px;border-top:1px solid var(--line);
-}
-.pm-size-lbl{font-size:11.5px;color:var(--muted);font-weight:600}
-.pm-size-seg{
-  display:inline-flex;background:var(--subtle);border:1px solid var(--line);
-  border-radius:8px;padding:2px;gap:2px;
-}
-.pm-size-btn{
-  border:0;background:transparent;color:var(--muted);font-family:inherit;
-  font-size:11px;font-weight:650;padding:3px 8px;border-radius:6px;cursor:pointer;
-}
-.pm-size-btn.active{background:var(--card);color:var(--accent);box-shadow:var(--shadow-sm)}
+.wf-bar-fill.is-ok{background:linear-gradient(90deg,#22864b,#166534)}
+.wf-bar-fill.is-amber{background:linear-gradient(90deg,#d97706,#b45309)}
+.wf-bar-fill.is-warn{background:linear-gradient(90deg,#d93829,#b42318)}
 
 .foot{
   margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
@@ -565,10 +466,6 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
 }
 
 @media (max-width:960px){
-  .writing-stage{grid-template-columns:1fr;gap:14px}
-  .paper-meter{position:static;order:-1;padding:13px 14px}
-  .pm-compact-row{display:grid;grid-template-columns:1fr 148px;gap:14px;align-items:center}
-  .mini-sheet-section{margin-bottom:0}
   .prompt-layout.has-chart{grid-template-columns:1fr}
 }
 @media (max-width:640px){
@@ -576,10 +473,11 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
   .topnav-inner{padding:8px 12px;min-height:48px}
   .nb-sub{display:none}
   .nav-links a span{display:none}
-  .page{padding:16px 12px 60px}
+  .page{padding:16px 12px 76px}
   .year-strip{grid-template-columns:repeat(2,1fr);gap:8px}
   .sheet-inner{padding:16px 16px 22px}
-  .pm-compact-row{grid-template-columns:1fr}
+  .word-fab{left:12px;bottom:12px;min-width:104px;padding:7px 11px 8px}
+  .wf-num{font-size:18px}
 }
 </style>
 </head>
@@ -591,7 +489,7 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
       <span>首页</span>
     </a>
     <span class="nb-badge"><span class="nb-badge-dot" aria-hidden="true"></span>作文实战</span>
-    <span class="nb-sub">英语二 2022–2025 · 24 行答题卡</span>
+    <span class="nb-sub">英语二 2022–2026 · 24 行答题卡</span>
     <span class="net-pill" data-net-badge hidden>离线模式</span>
   </div>
   <div class="nav-links">
@@ -612,9 +510,9 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
 
 <main class="page">
   <header class="page-hero">
-    <div class="brand"><span class="brand-dot" aria-hidden="true"></span>SECTION III · WRITING · PART A &amp; PART B</div>
-    <h1>考研英语（二）近四年作文真题实战</h1>
-    <p class="hero-sub">收录 2022–2025 全部 8 道写作真题（附原卷高清图表），统一 24 行高仿真 A4 考研答题卡，实时可视化单词数与纸面占用比例。</p>
+    <div class="brand"><span class="brand-dot" aria-hidden="true"></span>SECTION IV · WRITING · PART A &amp; PART B</div>
+    <h1>考研英语（二）近五年作文真题实战</h1>
+    <p class="hero-sub">收录 2022–2026 全部 10 道写作真题（附原卷高清图表），统一 24 行高仿真 A4 考研答题卡，左下角轻量化悬浮统计单词数，支持一键复制 AI 评分。</p>
   </header>
 
   <div class="year-strip" id="year-strip"></div>
@@ -674,82 +572,19 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
 
       <div id="writing-ref-box" class="ref-box" hidden></div>
     </div>
-
-    <!-- Side Sticky Visual Word Count & Paper Occupancy Meter -->
-    <aside class="paper-meter" id="paper-meter" aria-label="字数与答题卡占纸可视化">
-      <div class="pm-head">
-        <span class="pm-label">
-          <i data-lucide="bar-chart-3" data-size="14"></i>
-          <span>占纸与词数监测</span>
-        </span>
-        <span class="pill" id="meter-status">未开始</span>
-      </div>
-
-      <div class="pm-compact-row">
-        <div>
-          <div class="pm-word-hero">
-            <span class="pm-word-num" id="meter-words">0</span>
-            <span class="pm-word-target" id="meter-target">目标约 100 词</span>
-          </div>
-          <div class="pm-bar-track" aria-hidden="true">
-            <div class="pm-bar-fill" id="meter-word-bar"></div>
-          </div>
-          <div class="pm-target-range" id="meter-range-labels">
-            <span>0</span>
-            <span>黄金区 85–130</span>
-          </div>
-
-          <div class="pm-metrics">
-            <div class="pm-metric">
-              <div class="pm-metric-val" id="meter-lines">0/24</div>
-              <div class="pm-metric-lbl">已占行数</div>
-            </div>
-            <div class="pm-metric">
-              <div class="pm-metric-val" id="meter-pct">0%</div>
-              <div class="pm-metric-lbl">纸面占比</div>
-            </div>
-            <div class="pm-metric">
-              <div class="pm-metric-val" id="meter-paras">0 段</div>
-              <div class="pm-metric-lbl">段落数</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="mini-sheet-section">
-          <div class="mini-sheet-cap">
-            <span>24 行纸面预览</span>
-            <span class="mini-sheet-pct" id="mini-sheet-pct">0%</span>
-          </div>
-          <div class="mini-sheet-stage">
-            <div class="mini-sheet-outer">
-              <div class="mini-sheet-inner" id="mini-sheet-inner">
-                <div class="mini-sheet-hdr"></div>
-                <div class="mini-rows" id="mini-rows"></div>
-              </div>
-            </div>
-            <div class="mini-ruler" aria-hidden="true">
-              <span>1</span>
-              <span>12</span>
-              <span>24</span>
-            </div>
-          </div>
-          <div id="mini-overflow-badge" class="mini-overflow-badge" hidden></div>
-        </div>
-      </div>
-
-      <div class="pm-size-row">
-        <span class="pm-size-lbl">手写字号</span>
-        <div class="pm-size-seg" id="size-seg" role="group" aria-label="模拟手写字号">
-          <button type="button" class="pm-size-btn" data-size="sm">小</button>
-          <button type="button" class="pm-size-btn active" data-size="md">标准</button>
-          <button type="button" class="pm-size-btn" data-size="lg">大</button>
-        </div>
-      </div>
-    </aside>
   </div>
 
-  <footer class="foot">2022–2025 考研英语（二）Section III Writing · 24 行标准答题卡 · 作文草稿自动保存并支持 GitHub Gist 多端同步</footer>
+  <footer class="foot">2022–2026 考研英语（二）Section IV Writing · 24 行标准答题卡 · 作文草稿自动保存并支持 GitHub Gist 多端同步</footer>
 </main>
+
+<!-- Floating Bottom-Left Word Count Panel -->
+<div class="word-fab" id="word-fab" role="status" aria-live="polite" aria-label="实时单词数统计">
+  <div class="wf-row">
+    <span class="wf-num" id="meter-words">0</span>
+    <span class="wf-target" id="meter-target">/ 100 词</span>
+  </div>
+  <div class="wf-bar" aria-hidden="true"><span class="wf-bar-fill" id="meter-word-bar"></span></div>
+</div>
 
 <script src="data/writing-data.js"></script>
 <script src="icons/lucide.js"></script>
@@ -766,12 +601,6 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
   var Sync = window.KaoyanSync;
 
   var NAME_KEY = 'zaowen-sheet-name-v1';
-  var SIZE_KEY = 'kaoyan_writing_fontsize_v1';
-  var FONT_SIZES = {
-    sm: { desktop: '19px', mobile: '17px' },
-    md: { desktop: '21.5px', mobile: '19px' },
-    lg: { desktop: '24.5px', mobile: '21px' }
-  };
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -795,11 +624,10 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
   }
 
   var state = {
-    year: EXAMS[0] ? EXAMS[0].year : 2025,
+    year: EXAMS[0] ? EXAMS[0].year : 2026,
     part: 'A', // 'A' | 'B'
     promptOpen: true,
     refVisible: false,
-    fontSize: FONT_SIZES[loadPref(SIZE_KEY, 'md')] ? loadPref(SIZE_KEY, 'md') : 'md',
     timerSec: 15 * 60,
     timerRunning: false,
     timerId: null
@@ -835,12 +663,6 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
   function countWords(text) {
     var matches = String(text || '').match(/[A-Za-z0-9]+(?:['’.-][A-Za-z0-9]+)*/g);
     return matches ? matches.length : 0;
-  }
-
-  function countParagraphs(text) {
-    var trimmed = String(text || '').trim();
-    if (!trimmed) return 0;
-    return trimmed.split(/\n+/).filter(function (p) { return p.trim().length > 0; }).length;
   }
 
   function fmtTime(sec) {
@@ -886,28 +708,6 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
       btn.classList.remove('active');
       btn.textContent = '计时 ' + fmtTime(state.timerSec);
     }
-  }
-
-  function applyFontSize(sizeKey) {
-    var key = FONT_SIZES[sizeKey] ? sizeKey : 'md';
-    state.fontSize = key;
-    savePref(SIZE_KEY, key);
-    var isMobile = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
-    var val = isMobile ? FONT_SIZES[key].mobile : FONT_SIZES[key].desktop;
-    document.documentElement.style.setProperty('--sheet-font-size', val);
-    var btns = $('size-seg').querySelectorAll('.pm-size-btn');
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].classList.toggle('active', btns[i].getAttribute('data-size') === key);
-    }
-    requestAnimationFrame(updateSheetMetrics);
-  }
-
-  function buildMiniRows() {
-    var html = '';
-    for (var i = 0; i < TOTAL_LINES; i++) {
-      html += '<div class="mini-row" data-row="' + i + '"><span class="mini-row-ink"></span></div>';
-    }
-    $('mini-rows').innerHTML = html;
   }
 
   function renderYearStrip() {
@@ -1035,58 +835,26 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
     $('btn-toggle-ref').textContent = state.refVisible ? '收起参考范文' : '展开参考范文';
   }
 
-  /* ---------- Exact Line & Mini-Paper Measurement ---------- */
-  function measureVisualLines(text) {
+  /* ---------- Sheet Height & Floating Word Count ---------- */
+  function syncSheetHeight(text) {
     var mirror = $('sheet-mirror');
     var ta = $('writing-textarea');
-    if (!mirror || !ta) return { totalLines: 0, rowFills: [] };
+    if (!mirror || !ta) return 0;
 
     var lh = parseFloat(getComputedStyle(ta).lineHeight) || 38;
     var raw = String(text || '');
     if (!raw.trim()) {
       mirror.textContent = '';
       ta.style.height = (lh * TOTAL_LINES) + 'px';
-      return { totalLines: 0, rowFills: [] };
+      return 0;
     }
 
-    // Measure full text height for exact textarea auto-sizing
     mirror.style.textIndent = '34px';
     mirror.textContent = raw + (raw.endsWith('\n') ? '\u200b' : '');
-    var fullHeight = mirror.offsetHeight;
-    var exactTotalLines = Math.max(1, Math.round(fullHeight / lh));
-
-    // Grow textarea cleanly if user spills past 24 lines so text is never clipped
+    var exactTotalLines = Math.max(1, Math.round(mirror.offsetHeight / lh));
     var targetRows = Math.max(TOTAL_LINES, exactTotalLines + 1);
     ta.style.height = (lh * targetRows) + 'px';
-
-    // Compute per-line fill widths for the 24-row miniature paper map
-    var rawLines = raw.split('\n');
-    var rowFills = [];
-    for (var i = 0; i < rawLines.length; i++) {
-      var line = rawLines[i];
-      if (!line.trim()) {
-        rowFills.push(0);
-        continue;
-      }
-      mirror.style.textIndent = (i === 0) ? '34px' : '0px';
-      mirror.textContent = line;
-      var lineCount = Math.max(1, Math.round(mirror.offsetHeight / lh));
-      for (var k = 0; k < lineCount; k++) {
-        if (k < lineCount - 1) {
-          rowFills.push(94);
-        } else {
-          // Estimate fill ratio of the last wrapped line of this paragraph
-          var avgCharsPerLine = Math.max(24, Math.round(ta.clientWidth / 11.5));
-          var remChars = line.length - (lineCount - 1) * avgCharsPerLine;
-          var pct = Math.max(22, Math.min(94, Math.round((remChars / avgCharsPerLine) * 100)));
-          rowFills.push(pct);
-        }
-      }
-    }
-
-    // Align totalLines with actual rendered block height
-    var usedLines = Math.max(exactTotalLines, rowFills.length);
-    return { totalLines: usedLines, rowFills: rowFills };
+    return exactTotalLines;
   }
 
   function updateSheetMetrics() {
@@ -1095,85 +863,32 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
     var ta = $('writing-textarea');
     var text = ta ? ta.value : '';
     var words = countWords(text);
-    var paras = countParagraphs(text);
-    var measured = measureVisualLines(text);
-    var usedLines = measured.totalLines;
-    var pct = Math.round((usedLines / TOTAL_LINES) * 100);
-    var overflowLines = Math.max(0, usedLines - TOTAL_LINES);
+    var usedLines = syncSheetHeight(text);
+    var overflow = usedLines > TOTAL_LINES;
 
-    // Determine status tone
-    var statusText = '未开始';
-    var statusCls = '';
-    var numCls = '';
-    if (words > 0 || usedLines > 0) {
-      if (overflowLines > 0) {
-        statusText = '超出 24 行';
-        statusCls = 'warn';
-        numCls = 'is-warn';
-      } else if (words < task.minGood) {
-        statusText = '字数偏少';
-        statusCls = 'amber';
-        numCls = 'is-amber';
-      } else if (words <= task.maxGood) {
-        statusText = '篇幅理想';
-        statusCls = 'ok';
-        numCls = 'is-ok';
-      } else {
-        statusText = '字数偏多';
-        statusCls = 'amber';
-        numCls = 'is-amber';
-      }
+    var tone = '';
+    if (overflow) {
+      tone = 'is-warn';
+    } else if (words > 0) {
+      if (words >= task.minGood && words <= task.maxGood) tone = 'is-ok';
+      else if (words > task.maxGood) tone = 'is-amber';
     }
 
-    // Word hero + bar
+    var fab = $('word-fab');
+    fab.className = 'word-fab' + (tone === 'is-ok' || tone === 'is-warn' ? ' ' + tone : '');
+
     var numEl = $('meter-words');
     numEl.textContent = words;
-    numEl.className = 'pm-word-num' + (numCls ? ' ' + numCls : '');
-    $('meter-target').textContent = '目标约 ' + task.targetWords + ' 词';
-    $('meter-range-labels').innerHTML = '<span>0</span><span>黄金区 ' + task.minGood + '–' + task.maxGood + ' 词</span>';
-
-    var stEl = $('meter-status');
-    stEl.textContent = statusText;
-    stEl.className = 'pill' + (statusCls ? ' ' + statusCls : '');
+    numEl.className = 'wf-num' + (tone ? ' ' + tone : '');
+    $('meter-target').textContent = '/ ' + task.targetWords + ' 词';
 
     var barFill = $('meter-word-bar');
-    var wordBarPct = Math.min(100, Math.round((words / task.maxGood) * 100));
-    barFill.style.width = wordBarPct + '%';
-    barFill.className = 'pm-bar-fill' + (numCls ? ' ' + numCls : '');
+    var pct = Math.min(100, Math.round((words / task.targetWords) * 100));
+    barFill.style.width = pct + '%';
+    barFill.className = 'wf-bar-fill' + (tone ? ' ' + tone : '');
 
-    // Metrics
-    $('meter-lines').textContent = usedLines + '/' + TOTAL_LINES;
-    $('meter-pct').textContent = pct + '%';
-    $('meter-paras').textContent = paras + ' 段';
-
-    var pctEl = $('mini-sheet-pct');
-    pctEl.textContent = pct + '%';
-    pctEl.className = 'mini-sheet-pct' + (overflowLines > 0 ? ' is-warn' : (pct >= 55 && pct <= 96 ? ' is-ok' : ''));
-
-    // Overflow cues on answer sheet + mini sheet
-    $('sheet-inner').classList.toggle('is-overflow', overflowLines > 0);
-    $('sheet-limit-line').hidden = overflowLines <= 0;
-    $('mini-sheet-inner').classList.toggle('is-overflow', overflowLines > 0);
-
-    var ob = $('mini-overflow-badge');
-    if (overflowLines > 0) {
-      ob.hidden = false;
-      ob.textContent = '已超出答题框 +' + overflowLines + ' 行';
-    } else {
-      ob.hidden = true;
-    }
-
-    // Paint the 24 miniature lines
-    var rows = $('mini-rows').children;
-    for (var i = 0; i < rows.length; i++) {
-      var fill = i < measured.rowFills.length ? measured.rowFills[i] : 0;
-      var rowEl = rows[i];
-      var inkEl = rowEl.firstChild;
-      inkEl.style.width = fill + '%';
-      rowEl.classList.toggle('is-active', fill > 0 && overflowLines === 0 && !(words >= task.minGood && words <= task.maxGood));
-      rowEl.classList.toggle('is-good-zone', fill > 0 && overflowLines === 0 && words >= task.minGood && words <= task.maxGood);
-      rowEl.classList.toggle('is-over', fill > 0 && overflowLines > 0);
-    }
+    $('sheet-inner').classList.toggle('is-overflow', overflow);
+    $('sheet-limit-line').hidden = !overflow;
   }
 
   /* ---------- AI Grading Prompt Copy (aligned with translation.html) ---------- */
@@ -1404,12 +1119,6 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
     this.textContent = willOpen ? '收起提示词' : '查看提示词';
   };
 
-  $('size-seg').addEventListener('click', function (e) {
-    var btn = e.target.closest ? e.target.closest('.pm-size-btn') : null;
-    if (!btn || !btn.dataset.size) return;
-    applyFontSize(btn.dataset.size);
-  });
-
   var nameInput = $('sheet-name-input');
   if (nameInput) {
     nameInput.value = loadPref(NAME_KEY, '');
@@ -1419,7 +1128,7 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
   }
 
   window.addEventListener('resize', function () {
-    applyFontSize(state.fontSize);
+    requestAnimationFrame(updateSheetMetrics);
   });
 
   window.addEventListener('kaoyan:data-synced', function () {
@@ -1437,9 +1146,7 @@ header.page-hero h1{margin:10px 0 4px;font-size:clamp(22px,3vw,29px);font-weight
   });
 
   /* ---------- Init ---------- */
-  buildMiniRows();
   state.timerSec = defaultTimerForTask(currentTask());
-  applyFontSize(state.fontSize);
   renderCurrentTask();
 })();
 </script>

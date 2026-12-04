@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kaoyan-n-in-one-v37';
+const CACHE_NAME = 'kaoyan-n-in-one-v38';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -21,6 +21,7 @@ const PRECACHE_URLS = [
   './images/writing/w2023_b.png',
   './images/writing/w2024_b.png',
   './images/writing/w2025_b.png',
+  './images/writing/w2026_b.png',
   './manifest.webmanifest',
   './icons/lucide.js',
   './icons/icon.svg',
