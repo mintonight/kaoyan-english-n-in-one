@@ -605,6 +605,27 @@ button:disabled{opacity:.38;cursor:not-allowed}
 .kbtn.rec{color:var(--warn);border-color:rgba(180,35,24,.35);background:rgba(180,35,24,.07)}
 .modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .modal-actions button{padding:8px 15px;font-size:13px}
+.modal-card.modal-confirm{max-width:440px}
+.finish-summary{
+  display:flex;flex-direction:column;gap:8px;
+  padding:12px 14px;border-radius:12px;
+  background:var(--subtle);border:1px solid var(--line);
+  margin:2px 0 4px;
+}
+.finish-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:13px;line-height:1.5;
+}
+.finish-row + .finish-row{padding-top:8px;border-top:1px dashed var(--line)}
+.finish-lbl{font-size:12px;color:var(--muted);white-space:nowrap}
+.finish-val{font-weight:700;color:var(--ink);text-align:right;word-break:break-word}
+.finish-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;
+  margin-left:6px;vertical-align:1px;font-variant-numeric:tabular-nums;
+}
+.finish-badge.ok{color:var(--ok);background:rgba(22,101,52,.09);border:1px solid rgba(22,101,52,.22)}
+.finish-badge.warn{color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-border)}
 
 .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0 4px}
 .stat-cell{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:11px 13px}
@@ -920,6 +941,19 @@ button:disabled{opacity:.38;cursor:not-allowed}
     <div class="modal-actions">
       <button type="button" class="ghost2" id="btnImportCancel">取消</button>
       <button type="button" class="primary" id="btnImportSubmit" disabled>导入并开始练习</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="setFinishModal" hidden role="dialog" aria-modal="true" aria-labelledby="setFinishTitle">
+  <div class="modal-card modal-confirm">
+    <h3 id="setFinishTitle"><i data-lucide="check-circle-2" data-size="18"></i><span id="setFinishHeading">本篇文章已拼写完成</span></h3>
+    <p class="modal-tip" id="setFinishDesc"></p>
+    <div class="finish-summary" id="setFinishSummary"></div>
+    <div class="modal-actions">
+      <button type="button" class="ghost2" id="btnFinishStay">留在本篇</button>
+      <button type="button" class="ghost2" id="btnFinishHome">返回目录</button>
+      <button type="button" class="primary" id="btnFinishNext">进入下一篇</button>
     </div>
   </div>
 </div>
@@ -1528,6 +1562,7 @@ button:disabled{opacity:.38;cursor:not-allowed}
 
   /* ---------- Home ---------- */
   function renderHome() {
+    closeSetFinishModal();
     saveCurrentDraft();
     rendering = true;
     state.view = 'home';
@@ -1658,6 +1693,7 @@ button:disabled{opacity:.38;cursor:not-allowed}
   }
 
   function openSet(id) {
+    closeSetFinishModal();
     var target = (id && id.indexOf('fav:') === 0) ? buildFavSet(id) : (BY_ID[id] || null);
     if (!target || !target.items.length) { renderHome(); return; }
     state.setId = id;
@@ -1713,8 +1749,10 @@ button:disabled{opacity:.38;cursor:not-allowed}
     if ($('btnFloatPrev')) $('btnFloatPrev').disabled = state.pos === 0;
     var isLastOfSet = state.pos + 1 >= set.items.length;
     var idx = SETS.indexOf(set);
-    var hasNextSet = idx >= 0 && idx + 1 < SETS.length;
-    var nextLabel = isLastOfSet ? (hasNextSet ? '下一组' : '返回目录') : '下一句';
+    var nextSet = (idx >= 0 && idx + 1 < SETS.length) ? SETS[idx + 1] : null;
+    var nextLabel = isLastOfSet
+      ? (nextSet ? (isEssaySet(nextSet) ? '下一篇' : '下一组') : '返回目录')
+      : '下一句';
     $('btnNext').innerHTML = '<span>' + nextLabel + '</span>' + (window.LucideIcons ? window.LucideIcons.svg('arrow-right', { size: 14 }) : '');
     if ($('btnFloatNext')) $('btnFloatNext').textContent = nextLabel;
 
@@ -1938,6 +1976,110 @@ button:disabled{opacity:.38;cursor:not-allowed}
     focusFirst();
   }
 
+  var pendingNextSetId = null;
+
+  function getSetCompletionStats(set) {
+    var totalItems = set ? set.items.length : 0;
+    var totalWords = 0, completedItems = 0;
+    var resetThisSet = !!(set && state.sheetResetSets[set.id]);
+    for (var i = 0; i < totalItems; i++) {
+      var it = set.items[i];
+      totalWords += countWordsInText(it.en);
+      var k = itemKey(set, i);
+      var d = state.drafts[k];
+      if (i === state.pos) {
+        var list = inputs();
+        var good = 0;
+        list.forEach(function (inp) {
+          var v = String(inp.value || '').trim();
+          if (v && norm(v) === inp.getAttribute('data-norm')) good++;
+        });
+        if (list.length && good === list.length) completedItems++;
+      } else if (d && d.allOk) {
+        completedItems++;
+      } else if (!resetThisSet && spell.results[k] === 'ok') {
+        completedItems++;
+      }
+    }
+    return {
+      totalItems: totalItems,
+      totalWords: totalWords,
+      completedItems: completedItems,
+      allDone: totalItems > 0 && completedItems === totalItems
+    };
+  }
+
+  function closeSetFinishModal() {
+    var modal = $('setFinishModal');
+    if (modal) modal.hidden = true;
+    pendingNextSetId = null;
+  }
+
+  function openSetFinishModal(set, nextSet) {
+    if (!set) return;
+    if (holdActive) hideAnswerHold();
+    var modal = $('setFinishModal');
+    if (!modal) {
+      if (nextSet) openSet(nextSet.id);
+      else renderHome();
+      return;
+    }
+
+    var essay = isEssaySet(set);
+    var nextIsEssay = !!(nextSet && isEssaySet(nextSet));
+    var stats = getSetCompletionStats(set);
+    var unit = essay ? '句' : '项';
+    var remaining = Math.max(0, stats.totalItems - stats.completedItems);
+
+    pendingNextSetId = nextSet ? nextSet.id : null;
+
+    var heading = essay
+      ? (stats.allDone ? '本篇文章已拼写完成' : '已到本篇文章最后一句')
+      : (stats.allDone ? '本组练习已完成' : '已到本组最后一项');
+    $('setFinishHeading').textContent = heading;
+
+    var desc = '';
+    if (nextSet) {
+      if (stats.allDone) {
+        desc = '你已完成《' + set.name + '》的全部拼写，确认进入下一' + (nextIsEssay ? '篇文章' : '组练习') + '吗？';
+      } else {
+        desc = '当前已完成 ' + stats.completedItems + ' / ' + stats.totalItems + ' ' + unit + '，还有 ' + remaining + ' ' + unit + '未完成。确认要切换到下一' + (nextIsEssay ? '篇文章' : '组练习') + '吗？';
+      }
+    } else {
+      if (stats.allDone) {
+        desc = '你已完成《' + set.name + '》的全部拼写，已是最后一组，确认返回目录吗？';
+      } else {
+        desc = '当前已完成 ' + stats.completedItems + ' / ' + stats.totalItems + ' ' + unit + '，已是最后一项，确认返回目录吗？';
+      }
+    }
+    $('setFinishDesc').textContent = desc;
+
+    var curBadgeCls = stats.allDone ? 'ok' : 'warn';
+    var curBadgeText = stats.completedItems + ' / ' + stats.totalItems + ' ' + unit + (essay ? (' · ' + stats.totalWords + ' 词') : '');
+    var summaryHtml =
+      '<div class="finish-row">' +
+        '<span class="finish-lbl">' + (essay ? '当前文章' : '当前分组') + '</span>' +
+        '<span class="finish-val">' + esc(set.name) + '<span class="finish-badge ' + curBadgeCls + '">' + esc(curBadgeText) + '</span></span>' +
+      '</div>';
+    if (nextSet) {
+      var nextTitle = (nextSet.group && nextSet.group !== set.group ? (nextSet.group + ' · ') : '') + nextSet.name;
+      var nextUnit = nextIsEssay ? '句' : '项';
+      summaryHtml +=
+        '<div class="finish-row">' +
+          '<span class="finish-lbl">' + (nextIsEssay ? '下一篇' : '下一组') + '</span>' +
+          '<span class="finish-val">' + esc(nextTitle) + '<span class="finish-badge warn">' + nextSet.items.length + ' ' + nextUnit + '</span></span>' +
+        '</div>';
+    }
+    $('setFinishSummary').innerHTML = summaryHtml;
+
+    $('btnFinishStay').textContent = essay ? '留在本篇' : '留在当前';
+    $('btnFinishHome').hidden = !nextSet;
+    $('btnFinishNext').textContent = nextSet ? (nextIsEssay ? '进入下一篇' : '进入下一组') : '返回目录';
+
+    modal.hidden = false;
+    try { $('btnFinishStay').focus(); } catch (e) {}
+  }
+
   function goPrev() {
     if (state.pos === 0) return;
     saveCurrentDraft();
@@ -1948,6 +2090,7 @@ button:disabled{opacity:.38;cursor:not-allowed}
   function goNext() {
     saveCurrentDraft();
     var set = curSet();
+    if (!set) return;
     if (state.pos + 1 < set.items.length) {
       state.pos++;
       renderPractice(state.mode === 'sheet');
@@ -1955,8 +2098,8 @@ button:disabled{opacity:.38;cursor:not-allowed}
       return;
     }
     var idx = SETS.indexOf(set);
-    if (idx >= 0 && idx + 1 < SETS.length) { openSet(SETS[idx + 1].id); return; }
-    renderHome();
+    var nextSet = (idx >= 0 && idx + 1 < SETS.length) ? SETS[idx + 1] : null;
+    openSetFinishModal(set, nextSet);
   }
 
   function updateFooter() {
@@ -2001,7 +2144,7 @@ button:disabled{opacity:.38;cursor:not-allowed}
     { id: 'reveal', name: '按住显示答案', desc: '按住生效，松开后清空当前单词以便重拼' },
     { id: 'check', name: '检查本句', desc: '批改整句，全部正确记入掌握' },
     { id: 'prev', name: '上一句', desc: '回到上一项' },
-    { id: 'next', name: '下一句 / 下一组', desc: '进入下一项，本组最后一项进入下一组' },
+    { id: 'next', name: '下一句 / 下一篇', desc: '进入下一项；本篇/本组最后一项时弹出确认窗口' },
     { id: 'clear', name: '清空本句', desc: '清空所有横线' },
     { id: 'speak', name: '朗读答案', desc: '朗读英文原句' },
     { id: 'fav', name: '收藏 / 取消收藏', desc: '将当前句子或词组加入或移出收藏分类' },
@@ -2109,6 +2252,10 @@ button:disabled{opacity:.38;cursor:not-allowed}
       if (e.key === 'Escape') closeImport();
       return;
     }
+    if (!$('setFinishModal').hidden) {
+      if (e.key === 'Escape') { e.preventDefault(); closeSetFinishModal(); }
+      return;
+    }
     if (e.defaultPrevented) return;
     var combo = comboFromEvent(e);
     var id = null;
@@ -2120,9 +2267,19 @@ button:disabled{opacity:.38;cursor:not-allowed}
     runShortcut(id);
   }, true);
   document.addEventListener('keyup', function (e) {
-    if (!$('keysModal').hidden || !$('importModal').hidden) return;
+    if (!$('keysModal').hidden || !$('importModal').hidden || !$('setFinishModal').hidden) return;
     if (bindings.reveal && comboFromEvent(e) === bindings.reveal) hideAnswerHold();
   }, true);
+
+  $('btnFinishStay').onclick = closeSetFinishModal;
+  $('btnFinishHome').onclick = function () { closeSetFinishModal(); renderHome(); };
+  $('btnFinishNext').onclick = function () {
+    var nextId = pendingNextSetId;
+    closeSetFinishModal();
+    if (nextId) openSet(nextId);
+    else renderHome();
+  };
+  $('setFinishModal').addEventListener('click', function (e) { if (e.target === this) closeSetFinishModal(); });
 
   $('btnKeys').onclick = openKeys;
   $('btnKeysClose').onclick = closeKeys;
