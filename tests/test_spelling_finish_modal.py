@@ -215,6 +215,40 @@ def run() -> int:
                 failures,
             )
 
+            # 7. Verify 27-prediction topic word sets replaced old topic sets while keeping 2010-2025 past-exam sets
+            expected_p27 = [
+                ("p27_social", 86),
+                ("p27_edu", 32),
+                ("p27_career", 26),
+                ("p27_daily", 26),
+                ("p27_trait", 36),
+                ("p27_life", 78),
+                ("p27_lowfreq", 14),
+            ]
+            for sid, cnt in expected_p27:
+                card = page.locator(f".dcard[data-id='{sid}']")
+                assert_true(
+                    card.is_visible() and f"0 / {cnt}" in card.inner_text(),
+                    f"27-prediction topic set {sid} renders with {cnt} items",
+                    failures,
+                )
+            assert_true(
+                page.locator(".dcard[data-id='y2025']").is_visible()
+                and page.locator(".dcard[data-id='t0']").count() == 0,
+                "past-exam topic words preserved and old t0-t6 replaced",
+                failures,
+            )
+            page.locator(".dcard[data-id='p27_social']").click()
+            page.wait_for_timeout(40)
+            fill_current_sentence_correctly(page)
+            page.wait_for_timeout(30)
+            assert_true(
+                "社会发展" in page.locator("#crumbText").inner_text()
+                and "全部正确" in page.locator("#feedback").inner_text(),
+                "p27_social opens and validates spelling cleanly",
+                failures,
+            )
+
             assert_true(len(page_errors) == 0, f"no page errors ({page_errors})", failures)
             assert_true(len(console_errors) == 0, f"no console errors ({console_errors})", failures)
             browser.close()
