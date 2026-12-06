@@ -249,6 +249,32 @@ def run() -> int:
                 failures,
             )
 
+            # 8. Verify 易错练习 category and phrase sets render and validate spelling
+            page.locator("#btnHome").click()
+            page.wait_for_selector(".dcard[data-id='err_2024_spelling']")
+            for sid, cnt in [("err_2024_spelling", 14), ("err_2024_phrases", 10)]:
+                card = page.locator(f".dcard[data-id='{sid}']")
+                assert_true(
+                    card.is_visible() and f"0 / {cnt}" in card.inner_text(),
+                    f"易错练习 set {sid} renders with {cnt} items",
+                    failures,
+                )
+            assert_true(
+                "2 组易错练习" in page.locator("#hstats").inner_text(),
+                "hstats includes 2 组易错练习",
+                failures,
+            )
+            page.locator(".dcard[data-id='err_2024_spelling']").click()
+            page.wait_for_timeout(40)
+            fill_current_sentence_correctly(page)
+            page.wait_for_timeout(30)
+            assert_true(
+                "易错练习 / 2024 作文错拼词组" in page.locator("#crumbText").inner_text()
+                and "全部正确" in page.locator("#feedback").inner_text(),
+                "err_2024_spelling opens and validates phrase spelling cleanly",
+                failures,
+            )
+
             assert_true(len(page_errors) == 0, f"no page errors ({page_errors})", failures)
             assert_true(len(console_errors) == 0, f"no console errors ({console_errors})", failures)
             browser.close()

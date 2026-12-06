@@ -1577,10 +1577,16 @@ button:disabled{opacity:.38;cursor:not-allowed}
     SETS.forEach(function (s) { totalItems += s.items.length; totalMastered += masteredCount(s); });
     var allFavs = collectFavItems(null);
     var favCount = allFavs.length;
-    $('hstats').innerHTML = '<b>' + GROUPS[0].ids.length + '</b> 组作文句子' +
-      (CUSTOM_SETS.length ? (' · <b>' + CUSTOM_SETS.length + '</b> 篇导入文章') : '') + ' · <b>' +
-      GROUPS[1].ids.length + '</b> 年真题主题词 · <b>' + GROUPS[2].ids.length +
-      '</b> 类 27 预测主题词 ｜ 共 <b>' + totalItems + '</b> 个练习项 · 已掌握 <b>' + totalMastered + '</b> · 收藏 <b>' + favCount + '</b>';
+    var groupStats = GROUPS.map(function (g) {
+      if (g.title === '作文句子') {
+        return '<b>' + g.ids.length + '</b> 组作文句子' +
+          (CUSTOM_SETS.length ? (' · <b>' + CUSTOM_SETS.length + '</b> 篇导入文章') : '');
+      }
+      if (g.title === '历年真题主题词') return '<b>' + g.ids.length + '</b> 年真题主题词';
+      if (g.title === '27 预测必备主题词') return '<b>' + g.ids.length + '</b> 类 27 预测主题词';
+      return '<b>' + g.ids.length + '</b> 组' + esc(g.title);
+    }).join(' · ');
+    $('hstats').innerHTML = groupStats + ' ｜ 共 <b>' + totalItems + '</b> 个练习项 · 已掌握 <b>' + totalMastered + '</b> · 收藏 <b>' + favCount + '</b>';
 
     var starIco = starSvg(15);
     var starSmall = starSvg(14);
