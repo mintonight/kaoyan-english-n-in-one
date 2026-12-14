@@ -482,10 +482,10 @@
         </div>
         <h2>阅读练习</h2>
         <div class="en">Intensive Reading · 历年巅峰难度真题</div>
-        <p class="desc">近五年最难的 17 篇真题阅读，85 道题全配逐选项精读解析。左原文右题目分栏同屏，支持自测 / 精读双模式、18 分钟倒计时、划词查词与单题笔记。</p>
+        <p class="desc">2021–2026 共 21 篇真题阅读（含 2026 英语二全套 4 篇），105 道题全配逐选项精读解析。左原文右题目分栏同屏，支持自测 / 精读双模式、18 分钟倒计时、划词查词与单题笔记。</p>
         <div class="chips">
-          <span class="chip hi">17 篇真题</span>
-          <span class="chip hi">85 题精析</span>
+          <span class="chip hi">21 篇真题</span>
+          <span class="chip hi">105 题精析</span>
           <span class="chip">英语一 · 英语二</span>
         </div>
         <div class="card-foot">
@@ -651,14 +651,14 @@
             if (pm[qn] && !pm[qn].deleted && pm[qn].answer) rAns++;
           });
         });
-        if (rEl) rEl.innerHTML = rAns ? ('已答 <b>' + rAns + '</b> / 85 题') : '尚未开始';
+        if (rEl) rEl.innerHTML = rAns ? ('已答 <b>' + rAns + '</b> / 105 题') : '尚未开始';
 
         var sp = Sync.loadSpellingNormalized() || { items: {} };
         var spOk = 0;
         Object.keys(sp.items || {}).forEach(function (k) {
           if (sp.items[k] && sp.items[k].mastered === 'ok') spOk++;
         });
-        if (sEl) sEl.innerHTML = spOk ? ('已掌握 <b>' + spOk + '</b> / 472 项') : '尚未开始';
+        if (sEl) sEl.innerHTML = spOk ? ('已掌握 <b>' + spOk + '</b> / 554 项') : '尚未开始';
 
         var tr = Sync.loadTranslationDrafts ? (Sync.loadTranslationDrafts() || {}) : {};
         var trDone = 0;
@@ -1260,7 +1260,7 @@
           '</div>' +
           '<div class="st-panel">' +
             '<div class="st-kpi-label">拼写练习（已掌握 / 总项）</div>' +
-            '<div class="st-kpi-val">' + spMastered + '<span>/ ' + (spTotalItems || 472) + ' 项</span></div>' +
+            '<div class="st-kpi-val">' + spMastered + '<span>/ ' + (spTotalItems || 554) + ' 项</span></div>' +
             '<div class="st-kpi-sub">单词正确率 <b>' + (wordTotal ? (wordAcc.toFixed(1) + '%') : '--') + '</b> · 检查 ' + (sp.totals.checks || 0) + ' 次 · 收藏 ' + spFavCount + ' 项</div>' +
           '</div>' +
           '<div class="st-panel">' +
